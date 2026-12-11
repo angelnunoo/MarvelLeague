@@ -1,0 +1,432 @@
+[
+  {
+    "id": "iron-man",
+    "name": "Iron Man",
+    "alias": "Tony Stark",
+    "actor": "Robert Downey Jr.",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Iron Man",
+    "year": 2008,
+    "phase": 1,
+    "teams": [
+      "Vengadores"
+    ],
+    "skills": [
+      "Vuelo",
+      "Armadura"
+    ],
+    "works": [
+      "Iron Man",
+      "The Avengers",
+      "Avengers: Endgame"
+    ],
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe%3A_Phase_One"
+  },
+  {
+    "id": "hulk",
+    "name": "Hulk",
+    "alias": "Bruce Banner",
+    "actor": "Edward Norton",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "The Incredible Hulk",
+    "year": 2008,
+    "phase": 1,
+    "teams": [
+      "Vengadores"
+    ],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Transformación"
+    ],
+    "works": [
+      "The Incredible Hulk",
+      "The Avengers",
+      "Avengers: Endgame"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe%3A_Phase_One"
+  },
+  {
+    "id": "black-widow",
+    "name": "Black Widow",
+    "alias": "Natasha Romanoff",
+    "actor": "Scarlett Johansson",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Iron Man 2",
+    "year": 2010,
+    "phase": 1,
+    "teams": [
+      "Vengadores",
+      "S.H.I.E.L.D."
+    ],
+    "skills": [
+      "Combate",
+      "Espionaje"
+    ],
+    "works": [
+      "Iron Man 2",
+      "The Avengers",
+      "Avengers: Endgame"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe%3A_Phase_One"
+  },
+  {
+    "id": "captain-america",
+    "name": "Captain America",
+    "alias": "Steve Rogers",
+    "actor": "Chris Evans",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Captain America: The First Avenger",
+    "year": 2011,
+    "phase": 1,
+    "teams": [
+      "Vengadores"
+    ],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Combate"
+    ],
+    "works": [
+      "Captain America: The First Avenger",
+      "The Avengers",
+      "Avengers: Endgame"
+    ],
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe%3A_Phase_One"
+  },
+  {
+    "id": "thor",
+    "name": "Thor",
+    "alias": "Thor Odinson",
+    "actor": "Chris Hemsworth",
+    "species": "Asgardiano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Thor",
+    "year": 2011,
+    "phase": 1,
+    "teams": [
+      "Vengadores"
+    ],
+    "skills": [
+      "Vuelo",
+      "Fuerza sobrehumana",
+      "Relámpagos"
+    ],
+    "works": [
+      "Thor",
+      "The Avengers",
+      "Avengers: Endgame"
+    ],
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe%3A_Phase_One"
+  },
+  {
+    "id": "loki",
+    "name": "Loki",
+    "alias": "Loki Laufeyson",
+    "actor": "Tom Hiddleston",
+    "species": "Gigante de hielo",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Thor",
+    "year": 2011,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Ilusión",
+      "Magia"
+    ],
+    "works": [
+      "Thor",
+      "The Avengers",
+      "Loki"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe%3A_Phase_One"
+  },
+  {
+    "id": "hawkeye",
+    "name": "Hawkeye",
+    "alias": "Clint Barton",
+    "actor": "Jeremy Renner",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Thor",
+    "year": 2011,
+    "phase": 1,
+    "teams": [
+      "Vengadores",
+      "S.H.I.E.L.D."
+    ],
+    "skills": [
+      "Tiro con arco",
+      "Combate"
+    ],
+    "works": [
+      "Thor",
+      "The Avengers",
+      "Hawkeye"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe%3A_Phase_One"
+  },
+  {
+    "id": "nick-fury",
+    "name": "Nick Fury",
+    "alias": "Nicholas Fury",
+    "actor": "Samuel L. Jackson",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Iron Man",
+    "year": 2008,
+    "phase": 1,
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "skills": [
+      "Espionaje"
+    ],
+    "works": [
+      "Iron Man",
+      "The Avengers",
+      "Secret Invasion"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe%3A_Phase_One"
+  },
+  {
+    "id": "star-lord",
+    "name": "Star-Lord",
+    "alias": "Peter Quill",
+    "actor": "Chris Pratt",
+    "species": "Híbrido humano y celestial",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Guardians of the Galaxy",
+    "year": 2014,
+    "phase": 2,
+    "teams": [
+      "Guardianes de la Galaxia"
+    ],
+    "skills": [
+      "Pilotaje"
+    ],
+    "works": [
+      "Guardians of the Galaxy",
+      "Guardians of the Galaxy Vol. 2",
+      "Avengers: Infinity War"
+    ],
+    "tier": 0,
+    "source": "https://movies.disney.com/marvels-guardians-of-the-galaxy"
+  },
+  {
+    "id": "gamora",
+    "name": "Gamora",
+    "alias": "Gamora",
+    "actor": "Zoë Saldaña",
+    "species": "Zehoberei",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Guardians of the Galaxy",
+    "year": 2014,
+    "phase": 2,
+    "teams": [
+      "Guardianes de la Galaxia"
+    ],
+    "skills": [
+      "Combate"
+    ],
+    "works": [
+      "Guardians of the Galaxy",
+      "Guardians of the Galaxy Vol. 2",
+      "Avengers: Infinity War"
+    ],
+    "tier": 2,
+    "source": "https://movies.disney.com/marvels-guardians-of-the-galaxy"
+  },
+  {
+    "id": "rocket",
+    "name": "Rocket",
+    "alias": "Rocket Raccoon",
+    "actor": "Bradley Cooper",
+    "species": "Mapache modificado",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Guardians of the Galaxy",
+    "year": 2014,
+    "phase": 2,
+    "teams": [
+      "Guardianes de la Galaxia"
+    ],
+    "skills": [
+      "Ingeniería",
+      "Pilotaje"
+    ],
+    "works": [
+      "Guardians of the Galaxy",
+      "Guardians of the Galaxy Vol. 2",
+      "Avengers: Infinity War"
+    ],
+    "tier": 2,
+    "source": "https://movies.disney.com/marvels-guardians-of-the-galaxy"
+  },
+  {
+    "id": "groot",
+    "name": "Groot",
+    "alias": "Groot",
+    "actor": "Vin Diesel",
+    "species": "Humanoide arbóreo",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Guardians of the Galaxy",
+    "year": 2014,
+    "phase": 2,
+    "teams": [
+      "Guardianes de la Galaxia"
+    ],
+    "skills": [
+      "Extensión de ramas"
+    ],
+    "works": [
+      "Guardians of the Galaxy"
+    ],
+    "tier": 1,
+    "source": "https://movies.disney.com/marvels-guardians-of-the-galaxy"
+  },
+  {
+    "id": "drax",
+    "name": "Drax",
+    "alias": "Drax el Destructor",
+    "actor": "Dave Bautista",
+    "species": "Extraterrestre",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Guardians of the Galaxy",
+    "year": 2014,
+    "phase": 2,
+    "teams": [
+      "Guardianes de la Galaxia"
+    ],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Combate"
+    ],
+    "works": [
+      "Guardians of the Galaxy",
+      "Guardians of the Galaxy Vol. 2",
+      "Avengers: Infinity War"
+    ],
+    "tier": 3,
+    "source": "https://movies.disney.com/marvels-guardians-of-the-galaxy"
+  },
+  {
+    "id": "doctor-strange",
+    "name": "Doctor Strange",
+    "alias": "Stephen Strange",
+    "actor": "Benedict Cumberbatch",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Doctor Strange",
+    "year": 2016,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Magia",
+      "Portales"
+    ],
+    "works": [
+      "Doctor Strange",
+      "Avengers: Infinity War",
+      "Avengers: Endgame"
+    ],
+    "tier": 1,
+    "source": "https://www.disneyplus.com/explore/articles/marvel-movies-in-order"
+  },
+  {
+    "id": "black-panther",
+    "name": "Black Panther",
+    "alias": "T'Challa",
+    "actor": "Chadwick Boseman",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Captain America: Civil War",
+    "year": 2016,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Combate"
+    ],
+    "works": [
+      "Captain America: Civil War",
+      "Black Panther",
+      "Avengers: Infinity War"
+    ],
+    "tier": 1,
+    "source": "https://www.disneyplus.com/explore/articles/marvel-movies-in-order"
+  },
+  {
+    "id": "spider-man",
+    "name": "Spider-Man",
+    "alias": "Peter Parker",
+    "actor": "Tom Holland",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Captain America: Civil War",
+    "year": 2016,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Sentido arácnido",
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Captain America: Civil War",
+      "Spider-Man: Homecoming",
+      "Avengers: Infinity War"
+    ],
+    "tier": 0,
+    "source": "https://www.disneyplus.com/explore/articles/marvel-movies-in-order"
+  },
+  {
+    "id": "captain-marvel",
+    "name": "Captain Marvel",
+    "alias": "Carol Danvers",
+    "actor": "Brie Larson",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Captain Marvel",
+    "year": 2019,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Vuelo",
+      "Energía",
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Captain Marvel",
+      "Avengers: Endgame",
+      "The Marvels"
+    ],
+    "tier": 2,
+    "source": "https://www.disneyplus.com/explore/articles/marvel-movies-in-order"
+  }
+]

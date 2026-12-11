@@ -1,0 +1,284 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { test } from 'node:test'
+import { PGlite } from '@electric-sql/pglite'
+
+test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación única', async () => {
+  const db = new PGlite()
+  try {
+    await db.exec(`
+      create role anon;
+      create role authenticated;
+      create publication supabase_realtime;
+      create schema auth;
+      create table auth.users (id uuid primary key, email text, email_confirmed_at timestamptz);
+      create function auth.uid() returns uuid language sql stable as $$
+        select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+      $$;
+      create function auth.jwt() returns jsonb language sql stable as $$
+        select jsonb_build_object('aal', current_setting('request.jwt.claim.aal', true))
+      $$;
+    `)
+    for (const migration of ['202612110001_core.sql', '202612110002_films.sql', '202612110004_friends.sql', '202612110005_player_summary.sql', '202612110006_catalogue.sql', '202612110007_profiles.sql', '202612110008_daily_modes.sql', '202612110010_rooms.sql', '202612110011_messages.sql', '202612110012_profile_stats.sql', '202612110013_admin.sql', '202612110014_daily_guesser.sql', '202612110017_alliances.sql', '202612110018_alliance_wars.sql', '202612110019_rewards.sql', '202612110020_profile_guesser.sql', '202612110021_tournaments.sql', '202612110022_daily_validation.sql']) {
+      await db.exec(await readFile(new URL('../supabase/migrations/' + migration, import.meta.url), 'utf8'))
+    }
+    const ids = ['a', 'b', 'c'].map(letter => `00000000-0000-0000-0000-00000000000${letter}`)
+    await db.query('insert into auth.users values ($1, $4, now()), ($2, $5, now()), ($3, $6, now())', [
+      ...ids, 'angelnuunoo@gmail.com', 'other@example.test', 'third@example.test',
+    ])
+    await db.query('insert into marvelleague.admins values ($1)', [ids[0]])
+    const sql = async (statement, args) => (await db.query(statement, args)).rows
+    const [[first, second]] = (await sql(`
+      select marvelleague.prepare_quiz(marvelleague.madrid_day(now())) as first,
+        marvelleague.prepare_quiz(marvelleague.madrid_day(now())) as second
+    `)).map(Object.values)
+    assert.equal(first, 8)
+    assert.equal(second, 0)
+    const [simulation] = await sql(`
+      select count(*) as days, count(distinct q) as distinct_days,
+        bool_and(n = 10 and valid) as valid
+      from (
+        select q, count(*) as n, bool_and(
+          exists(select from marvelleague.films f
+            where item->>'prompt' = '¿A qué fase pertenece ' || f.title || '?'
+            and item->>'answer' = 'Fase ' || f.phase)
+        ) as valid
+        from generate_series(0, 364) offset_days
+        cross join lateral (select marvelleague.generate_quiz(date '2026-01-01' + offset_days) q) snapshot
+        cross join lateral jsonb_array_elements(q) item
+        group by offset_days, q
+      ) verified
+    `)
+    assert.equal(Number(simulation.days), 365)
+    assert.equal(Number(simulation.distinct_days), 365)
+    assert.equal(simulation.valid, true)
+    const [{ questions, day }] = await sql('select questions, day::text from marvelleague.daily order by day limit 1')
+    const assume = async (id, aal = 'aal1') => {
+      await db.exec('set role authenticated')
+      await sql("select set_config('request.jwt.claim.sub', $1, false), set_config('request.jwt.claim.aal', $2, false)", [id, aal])
+    }
+    await db.exec('set role anon')
+    await assert.rejects(sql('select public.ml_quiz_start()'), /permission denied/)
+    await db.exec('reset role')
+    const [{ valid }] = await sql('select marvelleague.valid_mode($1::jsonb,1) as valid',
+      [JSON.stringify([{ prompt: 'P', answer: 'A', options: null }])])
+    assert.equal(valid,false)
+    const [{ same }] = await sql('select marvelleague.mode_fingerprint($1) = marvelleague.mode_fingerprint($2) as same', [
+      JSON.stringify([{ prompt: 'P', answer: 'A', options: ['A','B'] }]),
+      JSON.stringify([{ prompt: 'P', answer: 'A', options: ['B','A'] }]),
+    ])
+    assert.equal(same,true)
+    const simulatedModes = await sql(`
+      with samples as materialized (
+        select game, rounds, marvelleague.generate_mode(game, date '2026-01-01' + day) as challenge
+          from marvelleague.daily_modes cross join generate_series(0, 364) day
+      )
+      select game, count(*) as days, bool_and(marvelleague.valid_mode(challenge, rounds)) as valid,
+        count(distinct challenge) as distinct_days
+      from samples group by game
+    `)
+    assert.equal(simulatedModes.length, 13)
+    for (const mode of simulatedModes) {
+      assert.equal(Number(mode.days), 365, mode.game)
+      assert.equal(mode.valid, true, mode.game)
+      assert.ok(Number(mode.distinct_days) >= 360, mode.game)
+    }
+    await sql('select marvelleague.prepare_modes(marvelleague.madrid_day(now()))')
+    assert.equal(Number((await sql("select count(*) from marvelleague.mode_runs where outcome = 'error'"))[0].count), 0)
+    const [{snap: emoji}] = await sql("select snap from marvelleague.mode_challenges where game = 'emoji' and day = marvelleague.madrid_day(now())")
+    await assume(ids[2])
+    await assert.rejects(sql('select public.ml_quiz_start()'), /invitación/)
+    await assume(ids[0])
+    await assert.rejects(sql('select public.ml_create_invite()'), /MFA/)
+    await assume(ids[0], 'aal2')
+    const [{ token }] = await sql('select public.ml_create_invite() as token')
+    await assume(ids[1], 'aal2')
+    await assert.rejects(sql('select public.ml_create_invite()'), /MFA/)
+    await assert.rejects(sql('select questions from marvelleague.daily'), /permission denied/)
+    await sql('select public.ml_join($1, $2)', [token, 'Beta'])
+    await assume(ids[2])
+    await assert.rejects(sql('select public.ml_join($1, $2)', [token, 'Gamma']), /caducada/)
+    await assume(ids[1])
+    const start = async () => (await sql('select public.ml_quiz_start() as state'))[0].state
+    const answer = async (index, choice, date = day) => (await sql('select public.ml_quiz_answer($1, $2, $3) as state', [date, index, choice]))[0].state
+    assert.deepEqual(await start(), await start())
+    assert.equal((await start()).answer, undefined)
+    await assert.rejects(answer(0, 'Fase 1', '2020-01-01'), /cambiado/)
+    await assert.rejects(answer(0, 'inválida'), /inválida/)
+    for (const [index, question] of questions.entries()) {
+      const state = await answer(index, question.answer)
+      assert.equal(state.index, index + 1)
+      assert.equal(state.answer, undefined)
+      assert.equal((await answer(index, question.answer)).index, index + 1)
+    }
+    const [{ state: emojiStart }] = await sql("select public.ml_daily_mode('emoji') as state")
+    assert.equal(emojiStart.answer, undefined)
+    for (const [index, round] of emoji.entries()) {
+      const modeAnswer = () => sql("select public.ml_daily_mode_answer('emoji', $1, $2, $3) as state", [day, index, round.answer])
+      assert.equal((await modeAnswer())[0].state.index, index + 1)
+      assert.equal((await modeAnswer())[0].state.index, index + 1)
+    }
+    assert.equal((await sql("select public.ml_daily_mode('emoji') as state"))[0].state.score, 1000)
+    await assert.rejects(sql("select public.ml_daily_archive('emoji', $1)", [day]), /días anteriores/)
+    assert.equal((await start()).score, 1000)
+    const [leader] = await sql('select * from public.ml_ranking()')
+    assert.equal(leader.handle, 'Beta')
+    assert.equal(Number(leader.points), 1000)
+    assert.deepEqual(await sql('select public.ml_player_summary() as summary'), [{ summary: { handle: 'Beta', points: 1000, completedToday: true, friends: 0 } }])
+    await assume(ids[0], 'aal2')
+    const [{ secondToken }] = await sql('select public.ml_create_invite() as "secondToken"')
+    await assume(ids[2])
+    await sql('select public.ml_join($1, $2)', [secondToken, 'Gamma'])
+    assert.deepEqual(await sql("select * from public.ml_find_players('Bet')"), [{ handle: 'Beta' }])
+    await sql("select public.ml_friend_action('Beta', 'request')")
+    assert.deepEqual(await sql('select * from public.ml_friends()'), [{ handle: 'Beta', state: 'sent' }])
+    await assume(ids[1])
+    assert.deepEqual(await sql('select * from public.ml_friends()'), [{ handle: 'Gamma', state: 'received' }])
+    await sql("select public.ml_friend_action('Gamma', 'accept')")
+    assert.deepEqual(await sql('select * from public.ml_friends()'), [{ handle: 'Gamma', state: 'friend' }])
+    await sql("select public.ml_friend_action('Gamma', 'block')")
+    await assume(ids[2])
+    assert.deepEqual(await sql('select * from public.ml_friends()'), [])
+    assert.deepEqual(await sql("select * from public.ml_find_players('Bet')"), [])
+    await assert.rejects(sql("select public.ml_friend_action('Beta', 'request')"), /no disponible/)
+    await assume(ids[1])
+    await sql("select public.ml_friend_action('Gamma', 'unblock')")
+    assert.deepEqual(await sql("select * from public.ml_find_players('Gam')"), [{ handle: 'Gamma' }])
+    await assert.rejects(sql("select public.ml_profile('Gamma')"), /Perfil no disponible/)
+    await sql("select public.ml_friend_action('Gamma', 'request')")
+    await assume(ids[2])
+    await sql("select public.ml_friend_action('Beta', 'accept')")
+    await sql("select public.ml_update_profile('moon','cosmic','Un perfil de prueba','thor','Thor','Loki',true)")
+    await assume(ids[1])
+    assert.equal((await sql("select public.ml_profile('Gamma') as p"))[0].p.avatar, 'moon')
+    assert.equal((await sql('select public.ml_profile() as p'))[0].p.xp, 250)
+    const [{ room }] = await sql("select public.ml_create_room('duel',2::smallint,false) as room")
+    const action = async (command, round = null, choice = null) =>
+      (await sql('select public.ml_room_action($1, $2, $3, $4) as room', [room.id, command, round, choice]))[0].room
+    await assert.rejects(action('start'), /preparados/)
+    await action('ready')
+    await assume(ids[2])
+    await assert.rejects(action('state'), /Sala no disponible/)
+    assert.equal(Number((await sql('select count(*) from public.ml_room_updates'))[0].count), 0)
+    await sql('select public.ml_join_room($1)', [room.code])
+    await action('ready')
+    await assume(ids[1])
+    assert.equal((await action('start')).status, 'playing')
+    await db.exec('reset role')
+    const [{questions: roomQuestions}] = await sql('select questions from marvelleague.rooms where id = $1', [room.id])
+    for (const [index, round] of roomQuestions.entries()) {
+      await assume(ids[1])
+      assert.equal((await action('state')).answer, undefined)
+      assert.equal((await action('answer', index, round.answer)).answered, true)
+      assert.equal((await action('answer', index, round.answer)).members[0].hits, index + 1)
+      await assume(ids[2])
+      const alternative = round.options.find(option => option !== round.answer)
+      assert.equal((await action('answer', index, alternative)).status, index === 4 ? 'finished' : 'playing')
+    }
+    await assume(ids[1])
+    const rematch = await action('rematch')
+    await assume(ids[2])
+    assert.equal((await action('join-rematch')).id, rematch.id)
+    const [{ messageId }] = await sql("select public.ml_message('Beta','Mensaje privado de prueba') as \"messageId\"")
+    await assume(ids[1])
+    const [{ messages }] = await sql("select public.ml_chat('Gamma') as messages")
+    assert.equal(messages[0].body,'Mensaje privado de prueba')
+    await sql('select public.ml_report_message($1,$2)', [messageId,'Reporte de prueba'])
+    await assume(ids[0],'aal1')
+    await assert.rejects(sql('select public.ml_admin_overview()'), /MFA/)
+    await assume(ids[0],'aal2')
+    const [{ overview }] = await sql('select public.ml_admin_overview() as overview')
+    assert.equal(overview.reports.length, 1)
+    await sql("select public.ml_admin_action('resolve',$1)", [{ id: overview.reports[0].id }])
+    await db.exec("reset role; do $$ begin for n in 0..45 loop perform marvelleague.prepare_guesser(date '2020-01-01' + n * 8); end loop; end $$")
+    const [{ generated, repeat }] = await sql(`
+      select count(*) as generated,
+        exists(select from marvelleague.guesser_days a join marvelleague.guesser_days b
+          on a.target = b.target and b.day > a.day and b.day <= a.day + 14) as repeat
+      from marvelleague.guesser_days
+    `)
+    assert.equal(Number(generated),368)
+    assert.equal(repeat,false)
+    await sql('select marvelleague.prepare_guesser(marvelleague.madrid_day(now()))')
+    const [{ target }] = await sql('select target from marvelleague.guesser_days where day = marvelleague.madrid_day(now())')
+    await assume(ids[1])
+    const guess = (command, character = null, attempts = null) =>
+      sql('select public.ml_guesser_daily($1,$2,$3,$4) as state', [command,day,attempts,character]).then(rows => rows[0].state)
+    const initial = await guess('state')
+    assert.equal(initial.target,undefined)
+    assert.equal(initial.finished,false)
+    assert.equal((await guess('hint','0',0)).points,880)
+    assert.equal((await guess('hint','0',0)).hints,1)
+    const outcome = await guess('guess',target,0)
+    assert.equal(outcome.finished,true)
+    assert.equal(outcome.points,880)
+    assert.equal((await guess('guess',target,0)).rows.length,1)
+    const [{ rewards }] = await sql('select public.ml_rewards() as rewards')
+    assert.ok(rewards.earned.includes('first-game'))
+    assert.equal(rewards.daily,3)
+    const [{ rewards: retried }] = await sql('select public.ml_rewards() as rewards')
+    assert.deepEqual(retried,rewards)
+    assert.equal((await sql('select public.ml_profile() as p'))[0].p.xp,310)
+    const alliance = async (command, payload) =>
+      (await sql('select public.ml_alliance_action($1,$2) as id',[command,payload]))[0].id
+    const attack = await alliance('create',{ name: 'Alianza Alfa' })
+    const [{ group }] = await sql('select public.ml_alliance($1) as "group"',[attack])
+    await sql('select public.ml_alliance_chat($1,$2)', [attack,'Mensaje de grupo'])
+    for (let index = 1; index < 8; index++) await alliance('create',{ name: 'Grupo ' + index })
+    await assert.rejects(alliance('create',{ name: 'Novena alianza' }), /ocho alianzas/)
+    await assume(ids[2])
+    assert.equal(Number((await sql('select count(*) from public.ml_alliance_messages'))[0].count),0)
+    const defense = await alliance('create',{ name: 'Alianza Beta' })
+    const [{ group: rival }] = await sql('select public.ml_alliance($1) as "group"',[defense])
+    await assume(ids[1])
+    const [{ warId }] = await sql("select public.ml_war_action($1,'propose',$2) as \"warId\"", [attack,{ code: rival.warCode,duration:1 }])
+    await assume(ids[2])
+    await sql("select public.ml_war_action($1,'accept',$2)",[defense,{war:warId}])
+    const [{ wars }] = await sql('select public.ml_alliance_wars($1) as wars',[defense])
+    assert.equal(wars[0].status,'scheduled')
+    assert.equal(wars[0].challenger,group.name)
+    const tourney = (operation, payload) => sql('select public.ml_tournament_action($1,$2) as result', [operation,payload]).then(rows => rows[0].result)
+    const tournament = await tourney('create',{ name: 'Copa de prueba',bestOf:3 })
+    const fetchTournament = () => sql('select public.ml_tournament($1) as t',[tournament.id]).then(rows => rows[0].t)
+    const privateCode = (await fetchTournament()).code
+    await assume(ids[1])
+    await tourney('join',{ code: privateCode })
+    await assume(ids[2])
+    await tourney('start',tournament)
+    const nextMatch = await tourney('match',tournament)
+    await assume(ids[1])
+    assert.equal((await tourney('match',tournament)).room,nextMatch.room)
+    await sql("select public.ml_room_action($1,'leave')",[nextMatch.room])
+    await assume(ids[2])
+    const completed = await fetchTournament()
+    assert.equal(completed.champion,'Gamma')
+    assert.equal(completed.phase,'finished')
+    async function playMode(mode, host, partner, rounds, cooperation) {
+      await assume(host)
+      const [{ state }] = await sql('select public.ml_create_room($1,2::smallint,false) as state',[mode])
+      const step = (command, index = null, choice = null) =>
+        sql('select public.ml_room_action($1,$2,$3,$4) as state',[state.id,command,index,choice]).then(rows => rows[0].state)
+      await step('ready')
+      await assume(partner)
+      await sql('select public.ml_join_room($1)',[state.code])
+      await step('ready')
+      await assume(host)
+      await step('start')
+      await db.exec('reset role')
+      const [{ questions }] = await sql('select questions from marvelleague.rooms where id = $1',[state.id])
+      for (let index = 0; index < rounds; index++) {
+        const { answer, options } = questions[index]
+        await assume(host)
+        await step('answer',index,answer)
+        await assume(partner)
+        const stateAfter = await step('answer',index,cooperation ? answer : options.find(option => option !== answer))
+        assert.equal(stateAfter.status,index === rounds - 1 ? 'finished' : 'playing')
+        if (!cooperation) assert.equal(stateAfter.members.filter(member => member.active).length,1)
+        if (cooperation && index === rounds - 1) assert.equal(stateAfter.members.reduce((total, member) => total + member.hits,0),6)
+      }
+    }
+    await db.exec("reset role; update marvelleague.rooms set created_at = now() - interval '2 minutes'")
+    await playMode('last-standing',ids[1],ids[2],1,false)
+    await playMode('boss-battle',ids[2],ids[1],3,true)
+  } finally { await db.close() }
+})

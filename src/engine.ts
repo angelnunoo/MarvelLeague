@@ -1,0 +1,81 @@
+import type { GameId } from './catalog'
+import { films } from './films.ts'
+
+export const madridDay = (date: Date) => new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(date)
+
+export function nextMadridDay(date: Date) {
+  const day = madridDay(date)
+  let start = date.getTime()
+  let end = start + 26 * 3600000
+  while (end - start > 1) {
+    const middle = Math.floor((start + end) / 2)
+    if (madridDay(new Date(middle)) === day) start = middle
+    else end = middle
+  }
+  return end
+}
+
+export function randomFrom(seed: string) {
+  let state = 2166136261
+  for (const point of seed) state = Math.imul(state ^ point.codePointAt(0)!, 16777619)
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0
+    return state / 4294967296
+  }
+}
+
+export function shuffle<T>(values: readonly T[], random: () => number) {
+  const result = [...values]
+  for (let index = result.length - 1; index > 0; index--) {
+    const other = Math.floor(random() * (index + 1))
+    ;[result[index], result[other]] = [result[other], result[index]]
+  }
+  return result
+}
+
+export type Question = { prompt: string; options: string[]; answer: string }
+
+export function questions(game: GameId, random: () => number): Question[] {
+  const ordered = shuffle(films, random)
+  const counts: Partial<Record<GameId, number>> = { impostor: 5, 'true-false': 15, survival: 23, speedrun: 23 }
+  return ordered.slice(0, counts[game] ?? 10).map(([title, date, phase], index) => {
+    if (game === 'impostor') {
+      const shared = phase % 3 + 1
+      const group = shuffle(films.filter(film => film[2] === shared), random).slice(0, 3)
+      return { prompt: '¿Qué película pertenece a una fase distinta de las otras tres?', options: shuffle([...group.map(film => film[0]), title], random), answer: title }
+    }
+    if (game === 'higher-lower') {
+      const [other, otherDate] = ordered[index + 1]
+      return { prompt: `¿Cuándo se estrenó ${title} respecto a ${other}?`, options: ['Antes', 'Después'], answer: date < otherDate ? 'Antes' : 'Después' }
+    }
+    if (game === 'true-false') {
+      const claim = random() < 0.5 ? phase : phase % 3 + 1
+      return { prompt: `${title} pertenece a la fase ${claim}.`, options: ['Verdadero', 'Falso'], answer: claim === phase ? 'Verdadero' : 'Falso' }
+    }
+    return { prompt: `¿A qué fase pertenece ${title}?`, options: ['Fase 1', 'Fase 2', 'Fase 3'], answer: `Fase ${phase}` }
+  })
+}
+
+export const normalizeWord = (value: string) => value.normalize('NFD').replace(/\p{M}|\s/gu, '').toUpperCase()
+
+export function gradeWord(attempt: string, answer: string) {
+  const remaining = [...answer]
+  const grades: ("miss" | "exact" | "partial")[] = [...attempt].map((letter, index) => {
+    if (letter !== answer[index]) return 'miss'
+    remaining[index] = ''
+    return 'exact'
+  })
+  for (const [index, letter] of [...attempt].entries()) {
+    if (grades[index] === 'exact') continue
+    const match = remaining.indexOf(letter)
+    if (match === -1) continue
+    grades[index] = 'partial'
+    remaining[match] = ''
+  }
+  return grades
+}
+
+export const words = ['THOR', 'LOKI', 'HULK', 'ODIN', 'WANDA', 'GROOT', 'STARK', 'ROCKET']
+

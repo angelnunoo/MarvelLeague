@@ -1,0 +1,317 @@
+[
+  {
+    "title": "Black Widow",
+    "kind": "film",
+    "released": "2021-07-09",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Shang-Chi and the Legend of the Ten Rings",
+    "kind": "film",
+    "released": "2021-09-03",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Eternals",
+    "kind": "film",
+    "released": "2021-11-05",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Spider-Man: No Way Home",
+    "kind": "film",
+    "released": "2021-12-17",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "kind": "film",
+    "released": "2022-05-06",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Thor: Love and Thunder",
+    "kind": "film",
+    "released": "2022-07-08",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Black Panther: Wakanda Forever",
+    "kind": "film",
+    "released": "2022-11-11",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Ant-Man and the Wasp: Quantumania",
+    "kind": "film",
+    "released": "2023-02-17",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Guardians of the Galaxy Vol. 3",
+    "kind": "film",
+    "released": "2023-05-05",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "The Marvels",
+    "kind": "film",
+    "released": "2023-11-10",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Deadpool & Wolverine",
+    "kind": "film",
+    "released": "2024-07-26",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Captain America: Brave New World",
+    "kind": "film",
+    "released": "2025-02-14",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Thunderbolts*",
+    "kind": "film",
+    "released": "2025-05-02",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "The Fantastic Four: First Steps",
+    "kind": "film",
+    "released": "2025-07-25",
+    "phase": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "Spider-Man: Brand New Day",
+    "kind": "film",
+    "released": "2026-07-31",
+    "phase": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+    "title": "WandaVision",
+    "kind": "series",
+    "released": "2021-01-15",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "The Falcon and the Winter Soldier",
+    "kind": "series",
+    "released": "2021-03-19",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Loki",
+    "kind": "series",
+    "released": "2021-06-09",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "What If...?",
+    "kind": "series",
+    "released": "2021-08-11",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Hawkeye",
+    "kind": "series",
+    "released": "2021-11-24",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Moon Knight",
+    "kind": "series",
+    "released": "2022-03-30",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Ms. Marvel",
+    "kind": "series",
+    "released": "2022-06-08",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "I Am Groot",
+    "kind": "series",
+    "released": "2022-08-10",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "She-Hulk: Attorney at Law",
+    "kind": "series",
+    "released": "2022-08-18",
+    "phase": 4,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Secret Invasion",
+    "kind": "series",
+    "released": "2023-06-21",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Echo",
+    "kind": "series",
+    "released": "2024-01-09",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Agatha All Along",
+    "kind": "series",
+    "released": "2024-09-18",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Your Friendly Neighborhood Spider-Man",
+    "kind": "series",
+    "released": "2025-01-29",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Daredevil: Born Again",
+    "kind": "series",
+    "released": "2025-03-04",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Ironheart",
+    "kind": "series",
+    "released": "2025-06-24",
+    "phase": 5,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Eyes of Wakanda",
+    "kind": "series",
+    "released": "2025-08-01",
+    "phase": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Marvel Zombies",
+    "kind": "series",
+    "released": "2025-09-24",
+    "phase": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Wonder Man",
+    "kind": "series",
+    "released": "2026-01-27",
+    "phase": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "VisionQuest",
+    "kind": "series",
+    "released": "2026-10-13",
+    "phase": 6,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Studios)"
+  },
+  {
+    "title": "Agents of S.H.I.E.L.D.",
+    "kind": "series",
+    "released": "2013-09-24",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  },
+  {
+    "title": "Agent Carter",
+    "kind": "series",
+    "released": "2015-01-06",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  },
+  {
+    "title": "Daredevil",
+    "kind": "series",
+    "released": "2015-04-10",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  },
+  {
+    "title": "Jessica Jones",
+    "kind": "series",
+    "released": "2015-11-20",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  },
+  {
+    "title": "Luke Cage",
+    "kind": "series",
+    "released": "2016-09-30",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  },
+  {
+    "title": "Iron Fist",
+    "kind": "series",
+    "released": "2017-03-17",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  },
+  {
+    "title": "The Defenders",
+    "kind": "series",
+    "released": "2017-08-18",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  },
+  {
+    "title": "Inhumans",
+    "kind": "series",
+    "released": "2017-09-29",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  },
+  {
+    "title": "The Punisher",
+    "kind": "series",
+    "released": "2017-11-17",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  },
+  {
+    "title": "Runaways",
+    "kind": "series",
+    "released": "2017-11-21",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  },
+  {
+    "title": "Cloak & Dagger",
+    "kind": "series",
+    "released": "2018-06-07",
+    "phase": null,
+    "source": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_television_series_(Marvel_Television)"
+  }
+]

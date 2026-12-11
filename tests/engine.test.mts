@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict'
+import { test } from 'vitest'
+import { gradeWord, madridDay, nextMadridDay, normalizeWord, questions, randomFrom, shuffle } from '../src/engine.ts'
+import { films } from '../src/films.ts'
+
+test('Madrid cambia de día a la hora UTC correcta en invierno y verano', () => {
+  for (const [input, expected] of [
+    ['2026-01-30T12:00:00Z', '2026-01-30T23:00:00.000Z'],
+    ['2026-03-29T12:00:00Z', '2026-03-29T22:00:00.000Z'],
+    ['2026-10-25T12:00:00Z', '2026-10-25T23:00:00.000Z'],
+  ]) {
+    const current = new Date(input)
+    const boundary = nextMadridDay(current)
+    assert.equal(new Date(boundary).toISOString(), expected)
+    assert.equal(madridDay(new Date(boundary - 1)), madridDay(current))
+    assert.notEqual(madridDay(new Date(boundary)), madridDay(current))
+  }
+})
+
+test('Wordle consume primero las coincidencias exactas y luego las parciales', () => {
+  assert.deepEqual(gradeWord('LOOOO', 'GROOT'), ['miss', 'miss', 'exact', 'exact', 'miss'])
+  assert.deepEqual(gradeWord('ORGAN', 'GROOT'), ['partial', 'exact', 'partial', 'miss', 'miss'])
+  assert.equal(normalizeWord('  Ánt Mán '), 'ANTMAN')
+})
+
+test('365 semillas generan rondas reproducibles con una solución por pregunta', () => {
+  for (let day = 0; day < 365; day++) {
+    for (const game of ['quiz', 'impostor', 'true-false', 'higher-lower', 'survival', 'speedrun'] as const) {
+      const seed = `${day}:${game}`
+      const rounds = questions(game, randomFrom(seed))
+      assert.deepEqual(rounds, questions(game, randomFrom(seed)))
+      for (const round of rounds) assert.equal(round.options.filter(option => option === round.answer).length, 1)
+    }
+    const selected = shuffle(films, randomFrom(String(day))).slice(0, 8)
+    assert.equal(new Set(selected.map(film => film[1])).size, 8)
+  }
+})
+
+import { characterPool, difficulties } from '../src/content/catalogue'
+import { compareSet, guesserScore, guesserCells } from '../src/Guesser'
+import { emojiRounds, acceptsEmojiAnswer } from '../src/content/emoji'
+import { buildDraft, buildGrid, solveAssignments } from '../src/content/grid'
+import { contentGames, contentRounds } from '../src/content/trivia'
+
+test('Guesser distingue exactas, parciales y ordinales y limita la puntuación', () => {
+  assert.equal(compareSet(['a', 'b'], ['b', 'a']), 'exact')
+  assert.equal(compareSet(['a', 'b'], ['b', 'c']), 'partial')
+  assert.equal(compareSet(['a'], ['c']), 'miss')
+  const candidates = characterPool('Media')
+  const thor = candidates.find(character => character.id === 'thor')!
+  const ironMan = candidates.find(character => character.id === 'iron-man')!
+  assert.equal(guesserCells(ironMan, thor).at(-1)?.[1], 'up')
+  assert.equal(guesserCells(thor, ironMan).at(-1)?.[1], 'down')
+  assert.equal(guesserScore(3, 1), 670)
+  assert.equal(guesserScore(100, 8), 0)
+})
+
+test('365 semillas y cuatro dificultades respetan las reglas de los nuevos juegos', () => {
+  for (let day = 0; day < 365; day++) {
+    for (const difficulty of difficulties) {
+      const seed = `${day}:${difficulty}`
+      const grid = buildGrid(seed, difficulty)
+      const gridPlan = solveAssignments(grid.slots)
+      assert.equal(new Set(gridPlan).size, 9)
+      assert.ok(gridPlan?.every((id, index) => grid.slots[index].includes(id)))
+      assert.equal(new Set(solveAssignments(buildDraft(seed, difficulty).map(item => item.accepts))).size, 5)
+      assert.ok(characterPool(difficulty).length >= 5)
+      const emoji = emojiRounds(seed, difficulty)
+      assert.equal(emoji.length, 5)
+      assert.equal(new Set(emoji.map(round => round.symbols.join(''))).size, 5)
+      for (const round of emoji) {
+        assert.ok(acceptsEmojiAnswer(round, round.alias))
+        assert.deepEqual(round.options.filter(choice => acceptsEmojiAnswer(round, choice)), [round.answer])
+      }
+      for (const game of contentGames) {
+        const rounds = contentRounds(game, seed, difficulty)
+        assert.equal(rounds.length, 5, game)
+        for (const round of rounds) {
+          assert.equal(round.options.filter(option => option === round.answer).length, 1, game)
+          assert.ok(round.options.length >= 2, game)
+        }
+      }
+    }
+  }
+})
+test('Emoji limita pistas y alternativas a las obras marcadas como vistas', () => {
+  const watched = new Set(['Captain America: Civil War','Thor','Iron Man','Guardians of the Galaxy','Black Panther'])
+  const allowed = new Set(['Spider-Man','Thor','Iron Man','Rocket','Black Panther','Guardians of the Galaxy','Drax'])
+  assert.deepEqual(emojiRounds('insuficiente','Media',new Set(['Thor'])), [])
+  for (const round of emojiRounds('compatible','Media',watched)) {
+    assert.ok(allowed.has(round.answer))
+    assert.ok(round.options.every(option => allowed.has(option)))
+  }
+})

@@ -1,0 +1,30 @@
+export const catalog = [
+  ['guesser', 'Guesser', 'Deduce el personaje a partir de sus atributos.', 'Deducción'],
+  ['grid', 'Grid', 'Cruza categorías en un tablero de nueve casillas.', 'Lógica'],
+  ['frames', 'Frames', 'Reconoce la obra en fotogramas progresivos.', 'Visual'],
+  ['connections', 'Connections', 'Encuentra cuatro grupos de cuatro elementos.', 'Lógica'],
+  ['timeline', 'Timeline', 'Ordena ocho películas por fecha de estreno.', 'Cronología'],
+  ['impostor', 'Impostor', 'Detecta el título que pertenece a otra fase.', 'Deducción'],
+  ['quotes', 'Quotes', 'Identifica quién interviene en cada diálogo.', 'Trivia'],
+  ['quiz', 'Quiz', 'Responde diez preguntas sobre las fases del UCM.', 'Trivia'],
+  ['higher-lower', 'Higher or Lower', 'Decide si la siguiente película se estrenó antes o después.', 'Cronología'],
+  ['wordle', 'Wordle', 'Descifra un nombre en seis intentos.', 'Lógica'],
+  ['cast', 'Cast', 'Relaciona intérpretes con sus personajes.', 'Trivia'],
+  ['survival', 'Survival', 'Encadena aciertos hasta el primer fallo.', 'Trivia'],
+  ['speedrun', 'Speedrun', 'Responde tantas preguntas como puedas en un minuto.', 'Trivia'],
+  ['missing-hero', 'Missing Hero', 'Completa el equipo o acontecimiento.', 'Deducción'],
+  ['movie-link', 'Movie Link', 'Encuentra la obra que conecta a dos personajes.', 'Deducción'],
+  ['endgame', 'Endgame', 'Supera cinco pruebas en una sola partida.', 'Mixto'],
+  ['who-am-i', 'Who Am I?', 'Identifica al personaje a partir de seis pistas.', 'Deducción'],
+  ['true-false', 'True or False', 'Evalúa quince afirmaciones sobre los estrenos.', 'Trivia'],
+  ['last-standing', 'Last Standing', 'Sobrevive a las eliminatorias contra otros jugadores.', 'Multijugador'],
+  ['boss-battle', 'Boss Battle', 'Supera rondas con tu equipo.', 'Multijugador'],
+  ['draft', 'Draft', 'Ficha personajes que cumplan los requisitos.', 'Lógica'],
+  ['locations', 'Locations', 'Identifica localizaciones y planetas.', 'Trivia'],
+  ['memory', 'Memory', 'Encuentra ocho parejas relacionadas.', 'Lógica'],
+  ['post-credits', 'Post-Credits', 'Reconoce escenas poscréditos.', 'Trivia'],
+  ['emoji', 'Emoji', 'Interpreta las pistas representadas con emojis.', 'Visual'],
+] as const
+
+export type GameId = (typeof catalog)[number][0]
+export const playable = new Set<GameId>(['last-standing', 'boss-battle', 'guesser', 'grid', 'quotes', 'cast', 'missing-hero', 'movie-link', 'endgame', 'who-am-i', 'draft', 'locations', 'post-credits', 'emoji', 'connections', 'timeline', 'impostor', 'quiz', 'higher-lower', 'wordle', 'survival', 'speedrun', 'true-false', 'memory'])
