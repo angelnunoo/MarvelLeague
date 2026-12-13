@@ -1,0 +1,77 @@
+/* Shared game surfaces */
+body{background:radial-gradient(ellipse at 86% 0%,#301721 0,transparent 42rem),#0f0d13}
+.hero{background:radial-gradient(ellipse at 84% 38%,#ab392d 0%,#561929 29%,#1d0f1c 68%);isolation:isolate}
+.hero h1{letter-spacing:-.055em}
+.hero h1 em{color:#ffd591}
+.hero-actions .primary,.story .primary{background:#ffcf80;color:#271407;border-color:#ffc364}
+.hero-actions .primary:hover,.story .primary:hover{background:#ffe0a6}
+.card{--glow:#a74c59;position:relative;overflow:hidden;isolation:isolate;border-top:2px solid var(--glow);background:linear-gradient(135deg,#251b26,#16131b)}
+.card[data-genre="Deducción"]{--glow:#577fcf}
+.card[data-genre="Lógica"]{--glow:#548e88}
+.card[data-genre="Visual"]{--glow:#bd854c}
+.card[data-genre="Multijugador"]{--glow:#9461b5}
+.card::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background:repeating-radial-gradient(circle at 0 0,transparent 0 22px,var(--glow) 23px,transparent 24px 35px);mask-image:linear-gradient(140deg,#0009,transparent 64%)}
+.card .card-icon{background:#16111a;color:#ffdcaa;border:1px solid var(--glow);box-shadow:0 0 25px color-mix(in srgb,var(--glow) 35%,transparent)}
+.game-panel{background:linear-gradient(140deg,#231923,#15121b 70%);box-shadow:0 16px 38px #0002}
+.game-panel h2{line-height:1.2;text-wrap:pretty;overflow-wrap:anywhere}
+.story h2{font-size:clamp(1.35rem,3vw,2.1rem);max-width:38ch;margin-block:16px}
+.story .choices button{display:flex;align-items:center;text-align:left;gap:12px;min-height:60px}
+.story .choices button span{display:grid;place-items:center;min-width:30px;height:30px;border-radius:8px;background:#472532;color:#ffda99;font-weight:bold}
+.story .choices button:hover,.story .choices button:focus-visible{background:#46212e;border-color:#ff9968}
+.review{display:grid;gap:12px;margin:20px 0;padding:0;list-style:none}
+.review li{padding:14px;border:1px solid #513241;border-radius:12px;background:#160f19;overflow-wrap:anywhere}
+.review small,.attempt-count{display:block;color:#e1cdd7;font-size:.88rem;line-height:1.5;margin:6px 0}
+.emoji-panel{background:radial-gradient(ellipse at center,#512336,#1b141f);border:1px solid #904c4b;border-radius:16px;line-height:1.55;text-align:center;padding:clamp(12px,4vw,36px);font-size:clamp(1.55rem,5vw,3.8rem)}
+.game-form input{font-size:1rem;scroll-margin-block:110px 180px}
+.game-panel [role=status]:not(:empty){border-left:3px solid var(--gold);padding:10px 12px;background:#31222a;line-height:1.45}
+@media(min-width:850px){.story .choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .hero-content{min-width:0;padding:22px}
+ .hero .orbit{opacity:.35}
+ .hero-actions a{width:100%;justify-content:center;min-height:48px}
+ .game-top{align-items:flex-start;flex-wrap:wrap;gap:8px}
+ .game-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .game-form button,.choices button{min-height:48px}
+ .comparison-scroll{overflow:visible}
+ .comparison{display:block;min-width:0;width:100%}
+ .comparison thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .comparison tbody{display:grid;gap:12px}
+ .comparison tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;border:1px solid #654050;border-radius:12px;padding:6px;background:#100e14}
+ .comparison tbody tr th:first-child{position:static;grid-column:1/-1;min-width:0;max-width:none;padding:10px;color:#ffdcaa}
+ .comparison td{min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+ .comparison td:nth-child(8){grid-column:1/-1}
+ .comparison td::before{content:attr(data-label);font-size:.72rem;color:#deced9;padding:5px 2px}
+ .comparison-cell{flex:1;min-height:52px;height:auto;line-height:1.25}
+ .comparison-legend{font-size:.76rem}
+ .game-form:focus-within{scroll-margin-bottom:130px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.daily-meter{display:grid;gap:4px;color:#ffdcaa;font-size:.86rem}
+.daily-meter progress{width:100%;height:8px;accent-color:var(--gold)}
+.network{margin-bottom:18px;border:1px solid #ba7933;background:#302114;color:#ffdda0;padding:14px;border-radius:12px}
+
+.skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+.skip:focus{clip-path:none;transform:none}
+@media(max-width:640px){
+ .deduction{padding:14px}
+ .deduction .game-top{align-items:center;margin-bottom:6px;gap:4px}
+ .deduction .game-top h2{font-size:1.28rem}
+ .deduction .game-top .eyebrow{display:none}
+ .deduction .game-score{padding:6px;font-size:.73rem}
+ .deduction .attempt-count{font-size:.77rem;margin:6px 0}
+ .deduction .game-form{margin-block:10px;gap:6px}
+ .deduction .hint-button{margin-top:0}
+ .deduction .comparison-legend{gap:4px 10px;margin-bottom:6px}
+ .comparison tbody tr th:first-child{padding:8px}
+ .game-panel .comparison-cell{font-size:.84rem}
+ .comparison td::before{font-size:.78rem}
+ .sidebar nav a{min-height:44px}
+}
+
+@media(max-width:640px){
+ .game-difficulty select,.game-panel input,.profile-form select,.profile-form textarea{font-size:16px}
+ .game-difficulty{flex-wrap:wrap;max-width:100%}
+ .game-difficulty select{max-width:100%}
+ .deduction .game-top .eyebrow{display:block;font-size:.72rem}
+}

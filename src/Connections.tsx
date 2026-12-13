@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { films } from './films'
 import { randomFrom, shuffle } from './engine'
 
-const groups = [
+export const groups = [
   { title: 'Fase 1 · títulos sin subtítulo y sin Avengers', matches: ([title, , phase]: typeof films[number]) => phase === 1 && !title.includes(':') && !title.includes('Avengers') },
   { title: 'Avengers en el título', matches: ([title]: typeof films[number]) => title.includes('Avengers') },
   { title: 'Estrenos de 2013 y 2014', matches: ([, date]: typeof films[number]) => date >= '2013' && date < '2015' },
@@ -26,7 +26,8 @@ export function Connections({ reset }: { reset: () => void }) {
       setMessage(solved.length === 3 ? '¡Has encontrado los cuatro grupos!' : groups[index].title)
     } else {
       setErrors(errors + 1)
-      setMessage(errors === 3 ? 'Has agotado los cuatro intentos fallidos.' : 'Las cuatro películas no forman uno de los grupos.')
+      const close = groups.some(group=>selected.filter(tile=>group.entries.some(entry=>entry===tile)).length===3)
+      setMessage(errors === 3 ? 'Has agotado los cuatro intentos fallidos.' : close ? 'Tres pertenecen al mismo grupo. Cambia una película.' : 'Revisa la fase, el título o los años de estreno.')
     }
   }
 

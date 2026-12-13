@@ -24,13 +24,15 @@ if (!serviceKey || publicSettings.VITE_SUPABASE_URL !== host) {
   process.exit(1)
 }
 
-const postgres = new URL(settings.MARVELLEAGUE_DB_URL)
+let postgres
+try { postgres = new URL(settings.MARVELLEAGUE_DB_URL) }
+catch { console.error('Falta una URI PostgreSQL válida en .env.supabase.local.'); process.exit(1) }
 if (!(postgres.hostname === 'db.csjbbcyxvixshzfssprl.supabase.co' ||
   postgres.hostname.endsWith('.pooler.supabase.com') && postgres.username.endsWith('.csjbbcyxvixshzfssprl'))) {
   console.error('La URI no identifica el mismo proyecto de desarrollo.')
   process.exit(1)
 }
-const ca = await readFile('.env.supabase-ca.crt', 'utf8')
+const ca = await readFile('.env.supabase-ca.crt', 'utf8').catch(error=>{ if(error.code!=='ENOENT') throw error })
 const db = new pg.Client({
   host: postgres.hostname, port: Number(postgres.port || 5432), user: decodeURIComponent(postgres.username),
   password: decodeURIComponent(postgres.password), database: postgres.pathname.slice(1) || 'postgres',
@@ -95,11 +97,43 @@ try {
 
   await call(a.client,'ml_friend_action',{ target_handle: b.handle, operation: 'request' })
   await call(b.client,'ml_friend_action',{ target_handle: a.handle, operation: 'accept' })
+  for (const is_async of [false,true]) {
+    const params = { target_handle:b.handle,is_async }
+    const invitation = await call(a.client,'ml_challenge',params)
+    assert.equal(await call(a.client,'ml_challenge',params),invitation)
+    const accept = {invitation,participate:true}
+    assert.ok((await c.client.rpc('ml_reply_challenge',accept)).error)
+    assert.ok(!(await call(c.client,'ml_challenges')).some(item=>item.id===invitation))
+    const room_id = await call(b.client,'ml_reply_challenge',accept)
+    assert.equal(await call(b.client,'ml_reply_challenge',accept),room_id)
+    const play = (user,action,rest={})=>call(user.client,'ml_room_action',{room_id,action,...rest})
+    await assert.rejects(play(c,'state'))
+    if(!is_async) {
+      await Promise.all([play(a,'ready'),play(b,'ready')])
+      await play(b,'start')
+    }
+    for(let i=0;i<5;i++){
+      const [left,right]=await Promise.all([play(a,'state'),play(b,'state')])
+      assert.equal(left.prompt,right.prompt)
+      assert.deepEqual(left.options,right.options)
+      assert.equal(left.answer,undefined)
+      const request={expected_round:i,choice:left.options[0]}
+      await play(a,'answer',request)
+      const duplicate=await play(a,'answer',request)
+      assert.equal(duplicate.members.find(member=>member.you).attempts,i+1)
+      if(is_async) assert.ok(duplicate.members.every(member=>member.hits===null))
+      await play(b,'answer',request)
+    }
+    const completed=await play(a,'state')
+    assert.equal(completed.status,'finished')
+    assert.equal(completed.members[0].hits,completed.members[1].hits)
+  }
   await call(a.client,'ml_message',{ partner: b.handle, message_body: 'Prueba automatizada privada' })
   assert.equal((await call(b.client,'ml_chat',{ partner: a.handle })).length,1)
   assert.deepEqual((await c.client.from('ml_messages').select()).data,[])
   await call(b.client,'ml_friend_action',{ target_handle: a.handle, operation: 'block' })
   assert.ok((await a.client.rpc('ml_message',{ partner: b.handle, message_body: 'Prueba del bloqueo' })).error)
+  assert.ok((await a.client.rpc('ml_challenge',{target_handle:b.handle,is_async:false})).error)
   console.log('Tres sesiones Auth reales: permisos, sala simultánea, reconexión, chat y bloqueo verificados.')
 } catch (error) {
   const category = error instanceof Error ? error.name : 'error'

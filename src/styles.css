@@ -96,3 +96,27 @@ footer{padding-top:32px;color:var(--muted);font-size:.75rem}
 .social-list{display:grid;gap:8px;margin:12px 0}.social-list li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.social-list li div,.social-list li strong{margin-right:auto}.social-list small{display:block;color:var(--muted)}.friends-heading{margin-top:24px}
 .player-status{flex-wrap:wrap}.player-status a{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.82rem}.player-status a svg{color:var(--gold)}
 .memory-grid button[aria-pressed=true]{border-color:var(--gold);background:#493c40}.solved-groups{display:grid;gap:6px}.solved-groups li{padding:10px;border:1px solid #356c57;border-radius:8px;background:#1f3a34}
+
+.arena{background:linear-gradient(112deg,#311820,#16131e 70%);border:1px solid #703540;border-left:4px solid #ff5964;margin-block:18px}
+.arena h2{margin-block:10px}
+.challenge,.duel-options{display:grid;gap:8px;max-width:100%;min-width:0}
+.duel-options{padding:12px;border:1px solid #925c41;background:#20161c;border-radius:12px}
+.social-list li,.challenge,.versus li{overflow-wrap:anywhere;min-width:0}
+ul.room-scores.versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ul.versus li{display:grid;align-content:start;gap:8px;padding:clamp(10px,2vw,24px);background:linear-gradient(155deg,#481d2b,#18141d);border-top:3px solid #ff5662}
+ul.versus li+li{background:linear-gradient(155deg,#48321d,#18141d);border-color:var(--gold)}
+.versus small,.challenge small{color:var(--gold)}
+input,button,select{scroll-margin-block:90px}
+@media(max-width:640px){.social-list button,.duel-options button,.choices button{min-height:46px}.social-list li>div:first-child{width:100%}.versus li{font-size:.84rem}.page{min-width:0}}
+
+.resume{margin-bottom:16px}
+.card{background:linear-gradient(145deg,#261b26,#15121b);border-top:2px solid #663042}
+.card:hover{border-color:var(--gold)}
+.card-icon{background:radial-gradient(circle at 25% 15%,#733241,#331b28);color:#ffd39e}
+@media(max-width:360px){.top{padding-inline:10px}.top-label{letter-spacing:0;font-size:.64rem}.sidebar nav a{font-size:.55rem}.section-title{flex-wrap:wrap}}
+
+.comparison-scroll{position:relative;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
+.comparison-cell{position:relative}
+.comparison th:first-child{position:sticky;left:0;z-index:1;background:#201821;max-width:8rem;white-space:normal}
+
+.account-guide{margin:12px 0;color:#e3d6e1;line-height:1.55;max-width:60ch}

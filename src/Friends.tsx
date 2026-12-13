@@ -1,3 +1,4 @@
+import { Challenge } from './Challenges'
 import { useEffect, useState, type FormEvent } from 'react'
 import { supabase } from './supabase'
 
@@ -55,6 +56,7 @@ export function Friends() {
     {friends.length === 0 && <p>Todavía no hay amistades ni solicitudes.</p>}
     <ul className="social-list">{friends.map(({ handle, state }) => <li key={handle}>
       <div><strong>{state === 'friend' ? <a href={'#perfil/' + handle}>{handle}</a> : handle}</strong><small>{labels[state]}</small></div>
+      {state === 'friend' && <Challenge handle={handle} />}
       {state === 'friend' && <a className="secondary" href={'#chat/' + handle}>Mensaje</a>}
       {state === 'received' && <button disabled={busy} onClick={() => void act(handle, 'accept')}>Aceptar</button>}
       {state !== 'blocked' && <button disabled={busy} onClick={() => void act(handle, 'remove')}>{state === 'received' ? 'Rechazar' : state === 'sent' ? 'Cancelar' : 'Eliminar'}</button>}
