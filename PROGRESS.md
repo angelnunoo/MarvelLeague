@@ -1,5 +1,66 @@
 # Progreso
 
+## Alta con invitación y perfiles personalizables · 14 de diciembre de 2026
+
+| Ruta | Cambios locales |
+| --- | --- |
+| `/#cuenta` → Crear cuenta | Antes de registrar, el formulario comprueba que la invitación está vigente. Una sesión inmediata completa el alta mediante la invitación de un solo uso y abre el editor del perfil. Las cuentas antiguas solo requieren intervención individual si Auth sigue devolviendo `email_not_confirmed`. |
+| `/#cuenta` → Editar perfil | Nombre visible, @usuario, biografía, avatar y portada, acento, personaje, película, serie y hasta cinco minijuegos favoritos. Vista previa al editar, retirada de imágenes o de la portada y confirmación de guardado desde PostgreSQL. Admite JPEG, PNG y WebP de hasta 5 MB y crea una copia JPEG optimizada sin metadatos de origen. |
+| `/#cuenta` o `/#perfil/<usuario>` | Resumen con racha, récords y actividad de diarios confirmados, Estadísticas con desglose por juego y balance de duelos, y Logros con título, marco y hasta tres insignias desbloqueadas. Los datos se consultan al abrir el perfil después de jugar. |
+
+- La migración aditiva `202612140028_profile_customization.sql` asocia preferencias al UUID existente, mantiene la unicidad del @usuario sin distinguir mayúsculas y verifica permisos, formatos, límites y recompensas en el servidor. La visibilidad para amistades se puede controlar por actividad, estadísticas e historial de duelos. Un tercero y un usuario bloqueado quedan fuera del perfil. El correo permanece en Auth.
+- Pasaron ESLint, TypeScript, build, 6 pruebas de Vitest y 30 de Playwright. Chromium de escritorio y móvil a 320 px verificó con Auth simulado el registro, el editor al activar la invitación, la subida de un avatar, la recuperación del formulario tras un nombre duplicado, el guardado y la recarga. PostgreSQL local probó tres identidades, el bloqueo, la visibilidad por sección, los límites del perfil, las recompensas y la conservación de XP e historial tras cambiar el @usuario. También verificó que comprobar una invitación no la consume y que el alta la consume una sola vez.
+- En Supabase real, la consulta pública a los ajustes de desarrollo devolvió `mailer_autoconfirm=false`. Falta desactivar **Confirm email** en **Authentication → Sign In / Providers → Email** y aplicar las migraciones 023 a 028. El entorno local carece de acceso de administración de Auth y de `MARVELLEAGUE_DB_URL`. Quedan pendientes el alta real sin confirmación, el acceso a cuentas de prueba antiguas autorizadas y el recorrido autenticado con propietario, amigo y tercero. No se modificaron cuentas antiguas en bloque.
+- La recuperación sigue usando correo y distingue un fallo de la solicitud. La recepción real de mensajes de recuperación sigue sin verificar. La aplicación permanece sin publicar.
+
+## Inicio de sesión en Supabase de desarrollo · 14 de diciembre de 2026
+
+| Comprobación | Resultado |
+| --- | --- |
+| Inicio de sesión real | Edge en `http://localhost:4174/#cuenta` envió la prueba al mismo proyecto de `.env.local` y del panel, `csjbbcyxvixshzfssprl`. Entre las 12:03:53 y las 12:04:17 de Madrid, los intentos del usuario devolvieron HTTP 400 con `invalid_credentials`, antes de emitir sesión. El control negativo también devolvió ese código y la compilación local mostró el mensaje en español con cabecera «Invitado». El endpoint público confirmó que la verificación de correo está activa. Queda pendiente comprobar el estado de ese usuario en Auth → Users y realizar un inicio con credenciales válidas. |
+| Carga y persistencia del perfil | Playwright comprobó en escritorio y móvil la sesión al recargar y los reintentos ante errores de `ml_player_summary` y `ml_profile`. Durante el error del perfil se conserva la sesión y aparece «Reintentar». La carga y persistencia con una cuenta real quedan pendientes. |
+| Entrega real del correo | A las 12:00:16 de Madrid, Auth devolvió HTTP 200 al registro hecho en Edge. Sigue pendiente comprobar la confirmación de esa cuenta, observar un reenvío en los registros de Auth y del proveedor SMTP, y confirmar recepción y recuperación en el buzón. |
+
+- No hay credenciales de administración de Supabase, PostgreSQL o SMTP disponibles en la configuración local. La prueba administrativa se detuvo antes de crear usuarios. Para avanzar, usa una cuenta de prueba confirmada del mismo proyecto o crea una separada en [Auth → Users](https://supabase.com/dashboard/project/csjbbcyxvixshzfssprl/auth/users) con la confirmación automática aplicada solo a esa cuenta.
+- Si Auth inicia sesión y la cuenta aún no pertenece a la liga, «Activar invitación» completa el alta mediante `ml_join` con un código válido. Un administrador existente puede emitir el código desde «Mi cuenta» tras verificar su MFA. Si ya existe el jugador, el perfil puede cargarse con valores por defecto antes de guardar sus preferencias. El trabajo no incluyó reparaciones directas de datos ni cambios de permisos en Supabase.
+- Pasaron ESLint, TypeScript, build, 6 pruebas de Vitest, la integración PostgreSQL local y 30 pruebas de Playwright. PostgreSQL comprobó el alta con una invitación de un solo uso, la consulta del perfil y los permisos. La aplicación sigue sin publicarse.
+
+## Confirmación y recuperación por correo · 14 de diciembre de 2026
+
+- En `http://localhost:4174/#cuenta`, el registro en una ventana de prueba de Edge llegó a Supabase de desarrollo y obtuvo HTTP 200. La observación registró únicamente operación, estado y código de error. Quedan pendientes el reenvío real, la recepción en buzón externo, la confirmación y la recuperación reales.
+- El estado de la petición de registro está comprobado. Sigue sin localizarse el fallo de entrega porque faltan los registros privados de Auth o del proveedor. La configuración local disponible contiene las variables públicas de Vite y carece de credenciales de administración y SMTP. El [apartado de configuración externa](DATABASE.md#configuración-externa) indica los campos de SMTP, las URL locales y cómo verificar la recepción.
+- Confirmación y recuperación vuelven a `/#cuenta` después de que Auth procese el enlace. La aplicación limpia los parámetros del callback, mantiene el formulario de recuperación al recargar si la sesión sigue siendo la misma y muestra en español los enlaces caducados. Registro, reenvío y recuperación aplican una espera local y mensajes neutrales. Los diagnósticos de desarrollo contienen únicamente la operación, el estado disponible y el código de error validado.
+- Pasaron ESLint, TypeScript, build y las 28 pruebas de Playwright en Chromium móvil y escritorio. Con Auth simulado se verificó el reenvío y su espera tras recargar, la confirmación, el rechazo de un código sin intercambiar aunque ya exista sesión, la caducidad y la recuperación en la misma pestaña, incluido el acceso posterior con la contraseña nueva.
+
+## Juegos y grupo privado · 14 de diciembre de 2026
+
+| Ruta | Cambios locales |
+| --- | --- |
+| `/#cuenta` | Se conservó el arreglo de sesión y el `.env.local`. Se abrió el formulario en el navegador para la cuenta de prueba confirmada. |
+| `/#amigos` | Búsqueda, solicitudes pendientes primero, bloqueo y fichas con nivel, avatar y puesto cuando la amistad comparte el perfil. Accesos a perfil, comparación, reto y chat. |
+| `/#amigos/retos` · `/#retar/<usuario>` | Invitaciones privadas recibidas, enviadas, activas y terminadas. Duelo de dos, Last Standing y Boss Battle para hasta tres en el formulario de invitación, en directo o asíncrono. Notificaciones agrupadas y enlaces a resultados. |
+| `/#amigos/ranking` · `/#comparar/<usuario>` | Ranking del mes actual o anterior con filtro por minijuego, posición compartida en empates y distancia al puesto anterior. Historial privado de duelos mixtos de Endgame. |
+| `/#amigos/esta-semana` | Podio provisional o histórico, cara a cara de duelos completos, destacados de Quiz y Guesser, invitaciones recibidas y turnos propios. |
+| `/#juego/guesser` · `/#juego/emoji` · `/#juego/quiz` | Guesser distingue datos sin ficha y permite terminar. Emoji incluye equipos, cuatro opciones, pistas y resumen de cinco rondas. Quiz narrativo con diez preguntas, cuatro opciones, explicaciones al final y filtro por obras vistas. |
+| `/#diario` | Rendición de Guesser sin puntos y reportes enlazados a juego, fecha, versión y ronda. El Quiz narrativo se publica para fechas nuevas, preservando las instantáneas existentes. |
+
+- El podio usa el primer intento competitivo confirmado del diario común. El servidor calcula semanas de lunes a domingo en Europe/Madrid y consulta los cierres sin escribirlos, de modo que repetir la consulta no duplica datos. Las prácticas, las repeticiones y los duelos amistosos quedan fuera del podio. El cara a cara exige cinco respuestas de ambos participantes y separa el empate de las victorias. Los duelos anteriores a la captura de la hora de cierre no se asignan a una semana histórica.
+- Guesser usó 17 personajes en 368 fechas, con una separación mínima de 17 días en la simulación del generador nuevo. La ventana anterior era de 14 días. El catálogo actual impide garantizar 30 días. En 365 fechas, el Quiz de fases produjo 365 conjuntos y el Quiz narrativo produjo 357 conjuntos sin contar el orden, con 365 secuencias distintas. El banco narrativo contiene 16 preguntas.
+- Emoji se simuló en 365 semillas por dificultad. Los días con una obra repetida bajaron de 95, 55, 217 y 170 a cero en fácil, media, difícil y experto. Los conjuntos distintos sin contar el orden pasaron de 118 a 95, de 294 a 306, de 260 a 249 y de 21 a 60 respectivamente.
+- Con Node 24 pasaron ESLint, TypeScript, build, 6 pruebas de Vitest y 20 de Playwright. Chromium completó los tres juegos de práctica en escritorio y a 320 px en móvil. Con Supabase simulado verificó acceso, error y reintento de perfil, edición, guardado, persistencia al recargar, cierre de sesión y las vistas semanales con actividad y sin resultados.
+- PostgreSQL local probó las migraciones 023 a 027, corte semanal de Madrid en invierno y verano, consulta repetida, empate mensual, bloqueo, reporte idempotente, rendición y conservación de instantáneas de Quiz. Con tres identidades locales se completó una sala asíncrona de Boss Battle. Se verificaron la lista de pendientes, la aceptación repetida y el rechazo de invitaciones y del acceso a la sala para una identidad bloqueada. El cara a cara se comprobó con un duelo completo, separado de los puntos del podio.
+- Contra Supabase real se volvió a comprobar `/auth/v1/settings`, con HTTP 200. Sigue pendiente introducir una cuenta confirmada con invitación activada en `http://localhost:4174/#cuenta` para ejecutar inicio de sesión, recarga, edición y guardado, y cierre. Escribe las credenciales únicamente en el formulario. La prueba remota de tres cuentas necesita `MARVELLEAGUE_SUPABASE_SERVICE_ROLE_KEY` para crear y retirar cuentas confirmadas, y `MARVELLEAGUE_DB_URL` para preparar invitaciones temporales y comprobar resultados privados en PostgreSQL. Ninguna de las dos variables está en el archivo privado local.
+- Las migraciones aditivas 023 a 027 están preparadas para desarrollo. Siguen pendientes de aplicar en Supabase remoto por falta de una URI PostgreSQL válida. La aplicación sigue sin publicarse.
+- Quedan pendientes los conjuntos competitivos sin spoilers, Emoji diario por dificultad con respuestas escritas y pistas, las explicaciones competitivas tras el período de reserva, elegir juego y dificultad al retar, ELO y ampliar los atributos verificados de Guesser.
+
+## Acceso a Mi cuenta · 14 de diciembre de 2026
+
+- Se añadió «Reenviar confirmación» en `/#cuenta` y mensajes para dirección no autorizada, límite de envíos y correo pendiente de confirmar. Pasaron ESLint, TypeScript, build y seis pruebas de cuenta en Chromium con Supabase simulado. La entrega de un correo real sigue pendiente de verificar en el panel o en el proveedor SMTP.
+- Ruta de prueba `/#cuenta`. La raíz de Vite ya tenía `.env.local` con los mismos valores públicos que `.env.supabase.local/.env.supabase.local`. El cliente usa `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`. El endpoint público de configuración de Supabase Auth respondió HTTP 200.
+- Al entrar con sesión, «Mi cuenta» espera el resumen del jugador. Si falla la consulta, muestra el error y permite reintentar o cerrar sesión. El formulario de invitación aparece cuando la consulta termina sin perfil.
+- ESLint, TypeScript, build, seis pruebas de Vitest y la integración PostgreSQL local pasaron con Node 24. Chromium mostró el formulario a 320 px en los perfiles de escritorio y móvil. Con respuestas simuladas de Supabase, ambos perfiles de Chromium comprobaron inicio de sesión, error y reintento del perfil, persistencia al recargar y cierre de sesión.
+- Sigue pendiente verificar el recorrido con una cuenta de prueba confirmada. La prueba remota de tres cuentas requiere `MARVELLEAGUE_SUPABASE_SERVICE_ROLE_KEY` y `MARVELLEAGUE_DB_URL` en la configuración privada local. La aplicación sigue sin publicarse.
+
 Estado al 11 de diciembre de 2026. Se continuó el proyecto existente. Las migraciones aditivas se aplicaron en Supabase de desarrollo. La aplicación sigue sin publicarse.
 
 | Criterio | Resultado |

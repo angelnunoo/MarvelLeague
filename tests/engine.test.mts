@@ -41,11 +41,13 @@ import { compareSet, guesserScore, guesserCells } from '../src/Guesser'
 import { emojiRounds, acceptsEmojiAnswer } from '../src/content/emoji'
 import { buildDraft, buildGrid, solveAssignments } from '../src/content/grid'
 import { contentGames, contentRounds } from '../src/content/trivia'
+import { quizRounds } from '../src/content/quiz'
 
 test('Guesser distingue exactas, parciales y ordinales y limita la puntuación', () => {
   assert.equal(compareSet(['a', 'b'], ['b', 'a']), 'exact')
   assert.equal(compareSet(['a', 'b'], ['b', 'c']), 'partial')
   assert.equal(compareSet(['a'], ['c']), 'miss')
+  assert.equal(compareSet([], ['a']), 'unknown')
   const candidates = characterPool('Media')
   const thor = candidates.find(character => character.id === 'thor')!
   const ironMan = candidates.find(character => character.id === 'iron-man')!
@@ -66,9 +68,19 @@ test('365 semillas y cuatro dificultades respetan las reglas de los nuevos juego
       assert.equal(new Set(solveAssignments(buildDraft(seed, difficulty).map(item => item.accepts))).size, 5)
       assert.ok(characterPool(difficulty).length >= 5)
       const emoji = emojiRounds(seed, difficulty)
+      const quiz = quizRounds(seed, difficulty)
+      assert.equal(quiz.length, 10)
+      assert.equal(new Set(quiz.map(question => question.id)).size, 10)
+      for (const question of quiz) {
+        assert.equal(new Set(question.options).size, 4)
+        assert.ok(question.options.includes(question.answer))
+        assert.ok(question.explanation)
+        if (difficulty === 'Experto') assert.ok(question.reasoning)
+      }
       assert.equal(emoji.length, 5)
       assert.equal(new Set(emoji.map(round => round.symbols.join(''))).size, 5)
       for (const round of emoji) {
+        assert.equal(new Set(round.options).size, 4)
         assert.ok(acceptsEmojiAnswer(round, round.alias))
         assert.deepEqual(round.options.filter(choice => acceptsEmojiAnswer(round, choice)), [round.answer])
       }
@@ -85,9 +97,12 @@ test('365 semillas y cuatro dificultades respetan las reglas de los nuevos juego
 })
 test('Emoji limita pistas y alternativas a las obras marcadas como vistas', () => {
   const watched = new Set(['Captain America: Civil War','Thor','Iron Man','Guardians of the Galaxy','Black Panther'])
-  const allowed = new Set(['Spider-Man','Thor','Iron Man','Rocket','Black Panther','Guardians of the Galaxy','Drax'])
+  const allowed = new Set(['Spider-Man','Thor','Iron Man','Rocket','Black Panther','Guardians of the Galaxy','Drax','Nova Corps'])
   assert.deepEqual(emojiRounds('insuficiente','Media',new Set(['Thor'])), [])
-  for (const round of emojiRounds('compatible','Media',watched)) {
+  const rounds = emojiRounds('compatible','Media',watched)
+  assert.equal(rounds.length,5)
+  for (const round of rounds) {
+    assert.ok(watched.has(round.work))
     assert.ok(allowed.has(round.answer))
     assert.ok(round.options.every(option => allowed.has(option)))
   }

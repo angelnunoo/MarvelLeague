@@ -21,20 +21,20 @@ export function Practice({ game }: { game: GameId }) {
   const [watched, setWatched] = useState(savedWatched)
   const settings = { seed, difficulty, reset, watched: spoilerFilter ? new Set(watched) : undefined }
   const key = seed + difficulty
-  const usesDifficulty = game === 'guesser' || game === 'emoji' || game === 'grid' || game === 'draft' || game === 'who-am-i' || contentGames.has(game)
+  const usesDifficulty = game === 'guesser' || game === 'emoji' || game === 'quiz' || game === 'grid' || game === 'draft' || game === 'who-am-i' || contentGames.has(game)
   return <>
     {usesDifficulty && <div className="practice-bar">
       <label className="game-difficulty">Dificultad<select value={difficulty} onChange={event => {
         setDifficulty(event.target.value as Difficulty)
         reset()
       }}>{difficulties.map(option => <option key={option}>{option}</option>)}</select></label>
-      {(game === 'guesser' || game === 'emoji') && <SpoilerSettings enabled={spoilerFilter} watched={watched} toggle={value => { setSpoilerFilter(value); reset() }} update={value => { setWatched(value); reset() }} />}
+      {(game === 'guesser' || game === 'emoji' || game === 'quiz') && <SpoilerSettings enabled={spoilerFilter} watched={watched} toggle={value => { setSpoilerFilter(value); reset() }} update={value => { setWatched(value); reset() }} />}
     </div>}
     {game === 'guesser' ? <Guesser key={key} {...settings} />
       : game === 'emoji' ? <Emoji key={key} {...settings} />
       : game === 'grid' || game === 'draft' ? <TeamPuzzle key={key} game={game} {...settings} />
       : game === 'who-am-i' ? <WhoAmI key={key} {...settings} />
-      : contentGames.has(game) ? <ContentRound key={key} game={game} {...settings} />
+      : game === 'quiz' || contentGames.has(game) ? <ContentRound key={key} game={game} {...settings} />
       : game === 'connections' ? <section className="panel game-panel"><Connections key={key} reset={reset} /></section>
       : <Round key={key} game={game} seed={seed} reset={reset} />}
   </>

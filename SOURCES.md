@@ -11,3 +11,9 @@ Revisión de la ampliación del catálogo el 11 de diciembre de 2026. Las migrac
 - El icono y las portadas abstractas se crearon para MarvelLeague. Frames requiere material con permisos.
 - Referencia de autenticación y seguridad. [Supabase MFA](https://supabase.com/docs/guides/auth/auth-mfa), [Supabase Auth Admin](https://supabase.com/docs/reference/javascript/auth-admin-createuser), [Supabase TLS](https://supabase.com/docs/guides/platform/ssl-enforcement).
 
+## Quiz narrativo
+
+- El banco `src/content/quiz.json` registra las obras que sustentan el enunciado y la explicación de cada pregunta. Las tres alternativas incorrectas son distractores redactados para la pregunta y la explicación resume la escena en palabras propias. Para Endgame, Guardianes y Hawkeye se contrastaron las sinopsis oficiales. [Avengers: Endgame](https://movies.disney.com/avengers-endgame), [Guardians of the Galaxy](https://movies.disney.com/marvels-guardians-of-the-galaxy), [Hawkeye, episodio 1](https://press.disneyplus.com/disney-plus/hawkeye/ep-1).
+- Las demás entradas toman como fuente primaria la película indicada en el campo `works`. Cuando interviene una obra adicional, como Infinity War para la pregunta sobre Endgame, el filtro de práctica exige ambas. [Guía del UCM en Disney+](https://www.disneyplus.com/explore/articles/marvel-movies-in-order).
+- Las nuevas rondas de Emoji sobre Vengadores, Nova Corps y Kate Bishop se vinculan respectivamente a The Avengers, Guardians of the Galaxy y Hawkeye. Las dos películas y la serie sirven de fuente para las pistas y las explicaciones. [Guardians of the Galaxy](https://movies.disney.com/marvels-guardians-of-the-galaxy), [Hawkeye, episodio 1](https://press.disneyplus.com/disney-plus/hawkeye/ep-1).
+

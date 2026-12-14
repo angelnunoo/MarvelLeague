@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Archive, CalendarDays } from 'lucide-react'
 import { supabase } from './supabase'
 import { DailyGuesser } from './DailyGuesser'
+import { ChallengeReport } from './ChallengeReport'
 import { catalog } from './catalog'
 import { madridDay, type Question } from './engine'
 
@@ -80,6 +81,7 @@ function DailyAttempt({ game }: { game: string }) {
       <h2>{state.prompt}</h2>
       {end && now >= end ? <button className="primary hint-button" disabled={busy} onClick={() => void submit(null)}>Ver resultado</button>
         : <div className="choices">{state.options?.map(option => <button key={option} disabled={busy} onClick={() => void submit(option)}>{option}</button>)}</div>}
+      <ChallengeReport key={game + state.day + state.index} game={game} day={state.day} round={state.index} />
     </> : <h2>{!supabase ? 'Supabase sin configurar' : busy ? 'Abriendo el desafío…' : 'Diario no disponible'}</h2>}
     <p role="status">{message || (state?.previousCorrect === undefined ? '' : state.previousCorrect ? '¡Correcto!' : 'Respuesta incorrecta.')}</p>
   </section>

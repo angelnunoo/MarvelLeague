@@ -18,6 +18,9 @@ const entries = [
   ['Acontecimiento', 'El Chasquido', 'El Chasquido de Thanos', ['🫰', '💎', '🌫️'], 'Ocurre al final de Infinity War.', 2],
   ['Acontecimiento', 'Batalla de Wakanda', 'Battle of Wakanda', ['🐈‍⬛', '🛡️', '🌾', '⚔️'], 'Tiene lugar en Infinity War.', 3],
   ['Personaje', 'Drax', 'Drax el Destructor', ['🔪', '🔪', '🪐'], 'Integrante de los Guardianes interpretado por Dave Bautista.', 3],
+  ['Equipo', 'Vengadores', 'Avengers', ['🅰️', '🛡️', '🗽', '🤝'], 'El equipo se reúne en la batalla de Nueva York.', 1],
+  ['Equipo', 'Nova Corps', 'Cuerpo Nova', ['🌟', '🛂', '🪐', '🚓'], 'El equipo tiene su sede en Xandar.', 3],
+  ['Personaje', 'Kate Bishop', 'Kate', ['🏹', '💜', '🐕', '🎄'], 'Se convierte en la aliada de Clint Barton.', 2],
 ] as const
 
 const evidence: Record<string, string> = {
@@ -28,6 +31,7 @@ const evidence: Record<string, string> = {
   'Moon Knight': 'Moon Knight', 'Agatha All Along': 'Agatha All Along',
   'Batalla de Nueva York': 'The Avengers', 'El Chasquido': 'Avengers: Infinity War',
   'Batalla de Wakanda': 'Avengers: Infinity War', Drax: 'Guardians of the Galaxy',
+  Vengadores: 'The Avengers', 'Nova Corps': 'Guardians of the Galaxy', 'Kate Bishop': 'Hawkeye',
 }
 
 export function emojiRounds(seed: string, difficulty: Difficulty, watched?: ReadonlySet<string>) {
@@ -35,11 +39,26 @@ export function emojiRounds(seed: string, difficulty: Difficulty, watched?: Read
   const tier = tierFor(difficulty)
   const allowed = entries.filter(entry => !watched || watched.has(evidence[entry[1]]))
   const pool = allowed.filter(entry => tier === 0 ? entry[5] <= 1 : tier === 1 ? entry[5] <= 2 : entry[5] >= tier - 1)
-  if (watched && (pool.length < 5)) return []
-  return shuffle(pool, random).slice(0, 5).map(([category, answer, alias, symbols, hint]) => {
+  if (pool.length < 5 || allowed.length < 4) return []
+  const shuffled = shuffle(pool, random)
+  const selected: (typeof entries)[number][] = []
+  const seenWorks = new Set<string>()
+  const categoryCounts = new Map<string, number>()
+  for (const categoryLimit of [2, 5]) {
+    for (const entry of shuffled) {
+      const count = categoryCounts.get(entry[0]) ?? 0
+      if (selected.length >= 5 || seenWorks.has(evidence[entry[1]]) || count >= categoryLimit) continue
+      selected.push(entry)
+      seenWorks.add(evidence[entry[1]])
+      categoryCounts.set(entry[0], count + 1)
+    }
+  }
+  if (selected.length < 5) selected.push(...shuffled.filter(entry => !selected.includes(entry)).slice(0, 5 - selected.length))
+  return selected.map(([category, answer, alias, symbols, hint]) => {
     const sameCategory = allowed.filter(entry => entry[0] === category && entry[1] !== answer)
-    const distractors = sameCategory.length ? sameCategory : allowed.filter(entry => entry[1] !== answer)
-    return { category, answer, alias, symbols, hint, options: shuffle([answer, ...shuffle(distractors, random).slice(0, 3).map(entry => entry[1])], random) }
+    const otherCategories = allowed.filter(entry => entry[0] !== category)
+    const distractors = [...shuffle(sameCategory, random), ...shuffle(otherCategories, random)].slice(0, 3)
+    return { category, answer, alias, symbols, hint, work: evidence[answer], options: shuffle([answer, ...distractors.map(entry => entry[1])], random) }
   })
 }
 

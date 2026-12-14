@@ -3,11 +3,11 @@ import { Clock3, Copy, DoorOpen, RotateCcw, UsersRound } from 'lucide-react'
 import { supabase } from './supabase'
 
 type Mode = 'duel' | 'teams' | 'last-standing' | 'boss-battle'
-type Member = { handle: string; you: boolean; ready: boolean; active: boolean; left: boolean; team: number | null; hits: number; elapsed: number }
+type Member = { handle: string; you: boolean; ready: boolean; active: boolean; left: boolean; team: number | null; hits: number; elapsed: number; attempts?: number; answeredRound?: boolean }
 type Room = {
   id: string; code: string; mode: Mode; capacity: number; status: 'waiting' | 'playing' | 'finished'
   round: number; deadline: string | null; host: boolean; active: boolean; ready: boolean; rematch: string | null
-  answered: boolean; members: Member[]; prompt?: string; options?: string[]
+  answered: boolean; members: Member[]; prompt?: string; options?: string[]; asynchronous?: boolean; invitationOnly?: boolean
 }
 const labels: Record<Mode, string> = { duel: 'Duelo', teams: 'Batalla por equipos', 'last-standing': 'Last Standing', 'boss-battle': 'Boss Battle' }
 
@@ -32,14 +32,15 @@ function result(room: Room) {
   return `Victoria de ${first.handle}`
 }
 
-export function Rooms({ playerId, initialMode }: { playerId: string; initialMode?: Mode }) {
+export function Rooms({ playerId, initialMode, initialRoomId }: { playerId: string; initialMode?: Mode; initialRoomId?: string }) {
   const storage = 'marvelleague-room:' + playerId
-  const initialRoom = useRef(sessionStorage.getItem(storage))
+  const initialRoom = useRef(initialRoomId ?? sessionStorage.getItem(storage))
   const [room, setRoom] = useState<Room>()
   const [mode, setMode] = useState<Mode>(initialMode ?? 'duel')
   const [limit, setLimit] = useState(2)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [reconnecting, setReconnecting] = useState(false)
   const sequence = useRef(0)
   const [now, setNow] = useState(() => Date.now())
 
@@ -54,9 +55,15 @@ export function Rooms({ playerId, initialMode }: { playerId: string; initialMode
     const order = ++sequence.current
     const { data, error: issue } = await supabase.rpc('ml_room_action', { room_id: id, action: 'state' })
     if (order !== sequence.current) return
-    if (!issue && data) accept(data)
-    if (issue?.code === '42501') accept(null)
-  }, [accept])
+    if (!issue && data) {
+      accept(data)
+      setReconnecting(false)
+    }
+    if (issue?.code === '42501' || issue?.code === 'P0001') {
+      if (initialRoomId === id) setError(issue.message)
+      else accept(null)
+    } else if (issue) setReconnecting(true)
+  }, [accept, initialRoomId])
 
   useEffect(() => {
     if (initialRoom.current) void read(initialRoom.current)
@@ -68,7 +75,10 @@ export function Rooms({ playerId, initialMode }: { playerId: string; initialMode
     const client = supabase
     const subscription = client.channel('room:' + roomId)
       .on('postgres_changes', { schema: 'public', table: 'ml_room_updates', event: '*', filter: 'room=eq.' + roomId }, () => { void read(roomId) })
-      .subscribe()
+      .subscribe(status => {
+        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') setReconnecting(true)
+        if (status === 'SUBSCRIBED') void read(roomId)
+      })
     const backup = window.setInterval(() => { void read(roomId) }, 5000)
     return () => { window.clearInterval(backup); void client.removeChannel(subscription) }
   }, [roomId, read])
@@ -123,20 +133,26 @@ export function Rooms({ playerId, initialMode }: { playerId: string; initialMode
   </section>
 
   const wait = room.deadline === null ? null : Math.max(0, Math.ceil((Date.parse(room.deadline) - now) / 1000))
+  const timeLeft = wait !== null && wait >= 3600 ? `${Math.floor(wait / 3600)} h ${Math.floor(wait / 60) % 60} min` : `${wait ?? 0} s`
   const bossHits = room.members.reduce((total, member) => total + member.hits, 0)
   return <section className="panel game-panel">
     <div className="game-top"><div><p className="eyebrow"><UsersRound size={16} /> {room.members.length} / {room.capacity} PARTICIPANTES</p><h2>{labels[room.mode]}</h2></div>
-      {room.status === 'waiting' && <button onClick={async () => {
+      {room.status === 'waiting' && !room.invitationOnly && <button onClick={async () => {
         try { await navigator.clipboard.writeText(room.code); setError('Código copiado.') }
         catch { setError('Copia el código que aparece en la sala.') }
       }}><Copy size={17} /> {room.code}</button>}</div>
+    {reconnecting && <p role="status">Reconectando con la sala…</p>}
+    {room.asynchronous && <p>Sala asíncrona</p>}
     <ul className="room-scores">{room.members.map(member => <li key={member.handle}><strong>{member.handle}{member.you ? ' · tú' : ''}</strong>
-      {member.team && <span>Equipo {member.team}</span>}<span>{member.left ? 'Abandonó' : room.status === 'waiting' ? member.ready ? 'Preparado' : 'Pendiente' : `${member.hits} aciertos${!member.active ? ' · Eliminado' : ''}`}</span></li>)}</ul>
+      {member.team && <span>Equipo {member.team}</span>}<span>{member.left ? 'Abandonó' : room.status === 'waiting' ? member.ready ? 'Preparado' : 'Pendiente' : `${member.hits} aciertos${!member.active ? ' · Eliminado' : ''}`}</span>
+      {room.status === 'playing' && member.active && member.answeredRound !== undefined && <span>{member.answeredRound ? 'Respondió' : 'Por responder'}</span>}
+      {room.status === 'finished' && member.attempts !== undefined && <span>{member.attempts} intentos · {(member.elapsed / 1000).toFixed(1)} s</span>}
+    </li>)}</ul>
     {room.mode === 'boss-battle' && room.status !== 'waiting' && <><p>Daño al jefe · {bossHits} / {room.capacity * 3}</p><progress className="round-progress" aria-label="Daño al jefe" value={bossHits} max={room.capacity * 3} /></>}
     {room.status === 'waiting' && <div className="account-actions"><button disabled={busy} onClick={() => action('ready')}>{room.ready ? 'Retirar preparado' : 'Estoy preparado'}</button>
       {room.host && <button className="primary" disabled={busy || room.members.length < room.capacity || room.members.some(member => !member.ready)} onClick={() => action('start')}>Iniciar partida</button>}</div>}
     {room.status === 'playing' && <>
-      <div className="game-top"><p className="eyebrow">RONDA {room.round + 1} / 5</p><strong className="game-score"><Clock3 size={15} /> {wait ?? 0} s</strong></div>
+      <div className="game-top"><p className="eyebrow">RONDA {room.round + 1} / 5</p><strong className="game-score"><Clock3 size={15} /> {timeLeft}</strong></div>
       {room.answered || !room.active ? <p>{room.active ? 'Esperando a los demás participantes.' : 'Puedes seguir la partida desde el marcador.'}</p> : <>
         <h3>{room.prompt}</h3>
         <div className="choices">{room.options?.map(option => <button key={option} disabled={busy || wait === 0} onClick={() => action('answer', option)}>{option}</button>)}</div>

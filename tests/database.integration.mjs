@@ -22,6 +22,16 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     for (const migration of ['202612110001_core.sql', '202612110002_films.sql', '202612110004_friends.sql', '202612110005_player_summary.sql', '202612110006_catalogue.sql', '202612110007_profiles.sql', '202612110008_daily_modes.sql', '202612110010_rooms.sql', '202612110011_messages.sql', '202612110012_profile_stats.sql', '202612110013_admin.sql', '202612110014_daily_guesser.sql', '202612110017_alliances.sql', '202612110018_alliance_wars.sql', '202612110019_rewards.sql', '202612110020_profile_guesser.sql', '202612110021_tournaments.sql', '202612110022_daily_validation.sql']) {
       await db.exec(await readFile(new URL('../supabase/migrations/' + migration, import.meta.url), 'utf8'))
     }
+    await db.exec(await readFile(new URL('../supabase/migrations/202612140023_social_board.sql', import.meta.url), 'utf8'))
+    await db.exec(await readFile(new URL('../supabase/migrations/202612140026_friend_challenges.sql', import.meta.url), 'utf8'))
+    await db.exec(await readFile(new URL('../supabase/migrations/202612140027_challenge_reports.sql', import.meta.url), 'utf8'))
+    await db.exec(await readFile(new URL('../supabase/migrations/202612140028_profile_customization.sql', import.meta.url), 'utf8'))
+    const [{ sunday,winter_monday,summer_monday }] = await db.query(`
+      select marvelleague.madrid_week_start('2026-12-13 22:59:59+00')::text as sunday,
+        marvelleague.madrid_week_start('2026-12-13 23:00:00+00')::text as winter_monday,
+        marvelleague.madrid_week_start('2026-07-12 22:00:00+00')::text as summer_monday
+    `).then(result => result.rows)
+    assert.deepEqual([sunday,winter_monday,summer_monday],['2026-12-07','2026-12-14','2026-07-13'])
     const ids = ['a', 'b', 'c'].map(letter => `00000000-0000-0000-0000-00000000000${letter}`)
     await db.query('insert into auth.users values ($1, $4, now()), ($2, $5, now()), ($3, $6, now())', [
       ...ids, 'angelnuunoo@gmail.com', 'other@example.test', 'third@example.test',
@@ -35,10 +45,10 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     assert.equal(first, 8)
     assert.equal(second, 0)
     const [simulation] = await sql(`
-      select count(*) as days, count(distinct q) as distinct_days,
+      select count(*) as days, count(distinct q) as distinct_days, count(distinct prompts) as distinct_sets,
         bool_and(n = 10 and valid) as valid
       from (
-        select q, count(*) as n, bool_and(
+        select q, array_agg(item->>'prompt' order by item->>'prompt') as prompts, count(*) as n, bool_and(
           exists(select from marvelleague.films f
             where item->>'prompt' = '¿A qué fase pertenece ' || f.title || '?'
             and item->>'answer' = 'Fase ' || f.phase)
@@ -52,12 +62,39 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     assert.equal(Number(simulation.days), 365)
     assert.equal(Number(simulation.distinct_days), 365)
     assert.equal(simulation.valid, true)
+    console.log('Quiz de fases: ' + simulation.distinct_sets + ' conjuntos distintos en 365 días.')
     const [{ questions, day }] = await sql('select questions, day::text from marvelleague.daily order by day limit 1')
+    for (const migration of ['202612140024_narrative_quiz.sql','202612140025_guesser_rotation.sql']) {
+      await db.exec(await readFile(new URL('../supabase/migrations/' + migration, import.meta.url), 'utf8'))
+    }
+    const practiceBank = JSON.parse(await readFile(new URL('../src/content/quiz.json', import.meta.url),'utf8'))
+    const dailyBank = await sql('select item from marvelleague.narrative_quiz_bank order by id')
+    assert.deepEqual(dailyBank.map(row => row.item),practiceBank.sort((a,b) => a.id.localeCompare(b.id)))
+    const [narrative] = await sql(`
+      with days as materialized (
+        select marvelleague.generate_quiz(date '2026-01-01' + offset_days) as q
+        from generate_series(0,364) as offset_days
+      )
+      select count(distinct q) as ordered, count(distinct fingerprint) as sets,
+        bool_and(n = 10 and works = 10 and valid) as valid
+      from days cross join lateral (
+        select count(*) as n, count(distinct item->'works'->>0) as works,
+          array_agg(item->>'id' order by item->>'id') as fingerprint,
+          bool_and(jsonb_array_length(item->'options') = 4 and item->'options' ? (item->>'answer')) as valid
+        from jsonb_array_elements(days.q) item
+      ) sample
+    `)
+    assert.equal(Number(narrative.ordered),365)
+    assert.ok(Number(narrative.sets) > 300)
+    assert.equal(narrative.valid,true)
+    assert.deepEqual((await sql('select questions from marvelleague.daily where day = $1',[day]))[0].questions,questions)
+    console.log('Quiz narrativo: ' + narrative.sets + ' conjuntos distintos en 365 días.')
     const assume = async (id, aal = 'aal1') => {
       await db.exec('set role authenticated')
       await sql("select set_config('request.jwt.claim.sub', $1, false), set_config('request.jwt.claim.aal', $2, false)", [id, aal])
     }
     await db.exec('set role anon')
+    await assert.rejects(sql("select public.ml_social_board('week')"), /permission denied/)
     await assert.rejects(sql('select public.ml_quiz_start()'), /permission denied/)
     await db.exec('reset role')
     const [{ valid }] = await sql('select marvelleague.valid_mode($1::jsonb,1) as valid',
@@ -92,10 +129,15 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     await assert.rejects(sql('select public.ml_create_invite()'), /MFA/)
     await assume(ids[0], 'aal2')
     const [{ token }] = await sql('select public.ml_create_invite() as token')
+    await db.exec('set role anon')
+    assert.equal((await sql('select public.ml_check_registration_invite($1) as valid',[token]))[0].valid,true)
+    assert.equal((await sql('select public.ml_check_registration_invite($1) as valid',['x'.repeat(64)]))[0].valid,false)
+    await assert.rejects(sql('select public.ml_save_profile($1)',[{}]), /permission denied/)
     await assume(ids[1], 'aal2')
     await assert.rejects(sql('select public.ml_create_invite()'), /MFA/)
     await assert.rejects(sql('select questions from marvelleague.daily'), /permission denied/)
     await sql('select public.ml_join($1, $2)', [token, 'Beta'])
+    assert.equal((await sql('select public.ml_check_registration_invite($1) as valid',[token]))[0].valid,false)
     await assume(ids[2])
     await assert.rejects(sql('select public.ml_join($1, $2)', [token, 'Gamma']), /caducada/)
     await assume(ids[1])
@@ -176,6 +218,20 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
       assert.equal((await action('answer', index, alternative)).status, index === 4 ? 'finished' : 'playing')
     }
     await assume(ids[1])
+    const weekly = async (offset = 0) => (await sql("select public.ml_social_board('week',$1) as group_board", [offset]))[0].group_board
+    const { board, rivalry, closed, start: weekStart, end: weekEnd } = await weekly()
+    assert.equal(rivalry.handle, 'Gamma')
+    assert.equal(rivalry.wins, 1)
+    assert.equal(rivalry.room, room.id)
+    const [{ comparison }] = await sql("select public.ml_compare_friend('Gamma') as comparison")
+    assert.equal(comparison.wins,1)
+    assert.equal(comparison.recent[0].room,room.id)
+    assert.equal(closed, false)
+    assert.equal(new Date(weekStart).getUTCDay(), 1)
+    assert.equal(new Date(weekEnd).getUTCDay(), 0)
+    assert.equal(board.some(row => row.handle === 'Gamma'), false)
+    assert.deepEqual(await weekly(), await weekly())
+    assert.equal((await weekly(1)).closed, true)
     const rematch = await action('rematch')
     await assume(ids[2])
     assert.equal((await action('join-rematch')).id, rematch.id)
@@ -191,14 +247,17 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     assert.equal(overview.reports.length, 1)
     await sql("select public.ml_admin_action('resolve',$1)", [{ id: overview.reports[0].id }])
     await db.exec("reset role; do $$ begin for n in 0..45 loop perform marvelleague.prepare_guesser(date '2020-01-01' + n * 8); end loop; end $$")
-    const [{ generated, repeat }] = await sql(`
+    const [{ generated, repeat, minimum, characters }] = await sql(`
       select count(*) as generated,
         exists(select from marvelleague.guesser_days a join marvelleague.guesser_days b
-          on a.target = b.target and b.day > a.day and b.day <= a.day + 14) as repeat
+          on a.target = b.target and b.day > a.day and b.day <= a.day + 14) as repeat,
+        (select min(b.day - a.day) from marvelleague.guesser_days a join marvelleague.guesser_days b
+          on a.target = b.target and b.day > a.day) as minimum, count(distinct target) as characters
       from marvelleague.guesser_days
     `)
     assert.equal(Number(generated),368)
     assert.equal(repeat,false)
+    console.log('Guesser: ' + characters + ' personajes en 368 fechas, separación mínima de ' + minimum + ' días.')
     await sql('select marvelleague.prepare_guesser(marvelleague.madrid_day(now()))')
     const [{ target }] = await sql('select target from marvelleague.guesser_days where day = marvelleague.madrid_day(now())')
     await assume(ids[1])
@@ -213,6 +272,20 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     assert.equal(outcome.finished,true)
     assert.equal(outcome.points,880)
     assert.equal((await guess('guess',target,0)).rows.length,1)
+    await assume(ids[2])
+    await guess('state')
+    assert.equal((await guess('give-up',null,0)).surrendered,true)
+    const withheld = await guess('guess',target,0)
+    assert.equal(withheld.points,0)
+    assert.deepEqual(withheld.rows,[])
+    assert.equal(withheld.target,undefined)
+    await assume(ids[1])
+    await sql("select public.ml_report_challenge('guesser',$1,0,'Ficha para revisar')",[day])
+    await sql("select public.ml_report_challenge('guesser',$1,0,'Ficha para revisar')",[day])
+    await assert.rejects(sql("select public.ml_report_challenge('guesser',$1,5,'Ronda inexistente')",[day]), /no disponible/)
+    await db.exec('reset role')
+    assert.equal((await sql("select count(*) as n from marvelleague.reports where challenge_game = 'guesser'"))[0].n,1)
+    await assume(ids[1])
     const [{ rewards }] = await sql('select public.ml_rewards() as rewards')
     assert.ok(rewards.earned.includes('first-game'))
     assert.equal(rewards.daily,3)
@@ -280,5 +353,107 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     await db.exec("reset role; update marvelleague.rooms set created_at = now() - interval '2 minutes'")
     await playMode('last-standing',ids[1],ids[2],1,false)
     await playMode('boss-battle',ids[2],ids[1],3,true)
+
+    await db.exec('reset role')
+    await sql("insert into marvelleague.players(id,handle) values ($1,'Alpha')", [ids[0]])
+    await sql("update marvelleague.rooms set created_at = now() - interval '2 minutes'")
+    await assume(ids[1])
+    await sql("select public.ml_friend_action('Alpha','request')")
+    await assume(ids[0])
+    await sql("select public.ml_friend_action('Beta','accept')")
+    await assume(ids[1])
+    const [{ id: privateRoom }] = await sql("select public.ml_challenge_friends(array['Alpha','Gamma'],'boss-battle',true) as id")
+    assert.equal((await sql("select count(*) as n from public.ml_room_invitations() where room = $1",[privateRoom]))[0].n,2)
+    await db.exec('reset role')
+    const [{ code }] = await sql('select code from marvelleague.rooms where id = $1',[privateRoom])
+    await assume(ids[0])
+    await assert.rejects(sql("select public.ml_room_action($1,'state')",[privateRoom]), /Sala no disponible/)
+    assert.ok((await sql('select * from public.ml_social_notifications()')).some(item => item.route === 'amigos/retos'))
+    await sql('select public.ml_reply_room_invite($1,true)',[privateRoom])
+    await sql('select public.ml_reply_room_invite($1,true)',[privateRoom])
+    await assume(ids[2])
+    await sql('select public.ml_reply_room_invite($1,true)',[privateRoom])
+    const playPrivate = (operation, index = null, choice = null) =>
+      sql('select public.ml_room_action($1,$2,$3,$4) as state',[privateRoom,operation,index,choice]).then(rows => rows[0].state)
+    for (const id of ids) {
+      await assume(id)
+      assert.equal((await playPrivate('ready')).members.length,3)
+    }
+    await assume(ids[1])
+    assert.equal((await playPrivate('start')).status,'playing')
+    assert.ok((await weekly()).pending.some(item => item.room === privateRoom))
+    await db.exec('reset role')
+    const [{questions: coopQuestions}] = await sql('select questions from marvelleague.rooms where id = $1',[privateRoom])
+    for (let index = 0; index < 3; index++) {
+      for (const id of ids) {
+        await assume(id)
+        const state = await playPrivate('answer',index,coopQuestions[index].answer)
+        assert.equal(state.answer,undefined)
+      }
+    }
+    assert.equal((await playPrivate('state')).status,'finished')
+    await assume(ids[1])
+    const [{ id: blockedRoom }] = await sql("select public.ml_challenge_friends(array['Gamma'],'duel',false) as id")
+    await db.exec('reset role')
+    const [{ code: blockedCode }] = await sql('select code from marvelleague.rooms where id = $1',[blockedRoom])
+    await assume(ids[2])
+    await sql("select public.ml_friend_action('Beta','block')")
+    assert.deepEqual(await sql('select * from public.ml_room_invitations() where room = $1',[blockedRoom]),[])
+    await assert.rejects(sql('select public.ml_reply_room_invite($1,true)',[blockedRoom]), /no disponible/)
+    await assert.rejects(sql('select public.ml_join_room($1)',[blockedCode]), /no disponible/)
+    assert.notEqual(code,blockedCode)
+    await assume(ids[0])
+    await sql("select public.ml_update_profile('star','ember','',null,null,null,true)")
+    await db.exec('reset role')
+    await sql(`
+      insert into marvelleague.quiz_attempts(player,day,question_index,hits,completed_at)
+      select p.id,q.day,q.question_index,q.hits,q.completed_at
+      from marvelleague.quiz_attempts q cross join marvelleague.players p
+      where q.player = $1 and p.id in ($2,$3)
+    `,[ids[1],ids[0],ids[2]])
+    await assume(ids[1])
+    const [{ month }] = await sql("select public.ml_social_board('month',0,'quiz') as month")
+    assert.deepEqual(month.board.map(row => [row.handle,row.position,row.gap]),[['Alpha',1,null],['Beta',1,null]])
+    assert.equal(month.board[0].points,month.board[1].points)
+    assert.equal((await weekly()).board.some(row => row.handle === 'Gamma'),false)
+
+    const own = async () => (await sql('select public.ml_profile() as profile'))[0].profile
+    const saveProfile = async payload => (await sql('select public.ml_save_profile($1) as profile',[payload]))[0].profile
+    const previous = await own()
+    const customization = {
+      handle: 'NovaBeta', display_name: 'Piloto Nova', bio: 'Mi equipo', avatar: 'shield', cover: 'cosmic',
+      accent: 'teal', avatar_image: null, cover_image: null, show_cover: false, favorite_character: 'thor', favorite_film: 'Thor',
+      favorite_series: 'Loki', favorite_games: ['quiz','guesser'],
+      title_reward: 'first-game', frame_reward: 'first-game', badges: ['first-game'],
+      share_with_friends: true, activity_friends: false, stats_friends: false, duels_friends: false,
+    }
+    await assert.rejects(saveProfile({ ...customization, handle: 'ALPHA' }), /ya está en uso/)
+    await assert.rejects(saveProfile({ ...customization, badges: ['century'] }), /desbloqueados/)
+    await assert.rejects(saveProfile({ ...customization, avatar_image: 'data:image/svg+xml;base64,abc' }), /imagen/)
+    assert.equal((await own()).handle,previous.handle)
+    const saved = await saveProfile(customization)
+    assert.equal(saved.displayName,'Piloto Nova')
+    assert.equal(saved.showCover,false)
+    assert.equal(saved.handle,'NovaBeta')
+    assert.equal(saved.xp,previous.xp)
+    assert.deepEqual(saved.recent,previous.recent)
+    assert.deepEqual(saved.badges,['first-game'])
+    assert.deepEqual(await own(),saved)
+    assert.equal(saved.email,undefined)
+    await assume(ids[0])
+    const [{ friend }] = await sql("select public.ml_profile('NovaBeta') as friend")
+    assert.equal(friend.displayName,'Piloto Nova')
+    assert.equal(friend.recent,undefined)
+    assert.equal(friend.byGame,undefined)
+    assert.equal(friend.duels,null)
+    await assert.rejects(sql("select public.ml_compare_friend('NovaBeta')"), /no disponible/)
+    await assume(ids[2])
+    await sql("select public.ml_friend_action('NovaBeta','unblock')")
+    await assert.rejects(sql("select public.ml_profile('NovaBeta')"), /Perfil no disponible/)
+    await assume(ids[0])
+    await sql("select public.ml_friend_action('NovaBeta','block')")
+    await assert.rejects(sql("select public.ml_profile('NovaBeta')"), /Perfil no disponible/)
+    await assume(ids[1])
+    assert.equal((await own()).handle,'NovaBeta')
   } finally { await db.close() }
 })

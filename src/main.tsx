@@ -8,10 +8,12 @@ import { Practice } from './Practice'
 import { Account } from './Account'
 import { Daily } from './Daily'
 import { Friends } from './Friends'
+import { SocialBoard } from './SocialBoard'
+import { ChallengeInbox, FriendComparison, InviteFriend, SocialNotifications } from './Challenges'
 import { PlayerStatus, type PlayerSummary } from './PlayerStatus'
 import { SecuritySettings } from './SecuritySettings'
 import { Install } from './Install'
-import { supabase } from './supabase'
+import { finishAuthCallback, hasAuthFragment, isAuthCallback, supabase } from './supabase'
 import './styles.css'
 import './game-profile.css'
 import { Profile } from './Profile'
@@ -26,7 +28,9 @@ const destinations = [
   ['clasificacion', 'Clasificación', Trophy], ['amigos', 'Amigos', UsersRound], ['cuenta', 'Cuenta', UserRound],
 ] as const
 const icons = [Crosshair, Grid2X2, Layers, Clock3, BookOpen, Shield, Sparkles, Zap, Activity]
-const getRoute = () => location.hash.slice(1) || 'inicio'
+const getRoute = () => isAuthCallback && (!location.hash || location.hash.includes('=')) ? 'cuenta' : location.hash.slice(1) || 'inicio'
+const recoveryKey = 'marvelleague:password-recovery'
+const clearRecovery = () => sessionStorage.removeItem(recoveryKey)
 
 function Countdown() {
   const [seconds, setSeconds] = useState(0)
@@ -69,34 +73,80 @@ function Ranking() {
 function App() {
   const [route, setRoute] = useState(getRoute)
   const [session, setSession] = useState<Session | null>(null)
-  const [recovery, setRecovery] = useState(false)
+  const [recoveryUser, setRecoveryUser] = useState(() => sessionStorage.getItem(recoveryKey))
+  const [callbackPending, setCallbackPending] = useState(isAuthCallback)
+  const [callbackMessage, setCallbackMessage] = useState('')
+  const [newProfile, setNewProfile] = useState(false)
+  const recovery = Boolean(session && recoveryUser === session.user.id)
+  const finishRecovery = () => {
+    clearRecovery()
+    setRecoveryUser(null)
+  }
   const [available, setAvailable] = useState(false)
   useEffect(() => {
-    const navigate = () => { setRoute(getRoute()); window.scrollTo(0, 0) }
+    const navigate = () => {
+      if (hasAuthFragment(location.hash)) {
+        location.reload()
+        return
+      }
+      setRoute(getRoute())
+      window.scrollTo(0, 0)
+    }
     addEventListener('hashchange', navigate)
     const listen = supabase?.auth.onAuthStateChange((event, next) => {
-      if (!next) setPlayer(null)
+      if (!next) { setSummary(undefined); setNewProfile(false) }
       setSession(next)
-      if (event === 'PASSWORD_RECOVERY') { setRecovery(true); location.hash = 'cuenta' }
+      const storedRecovery = sessionStorage.getItem(recoveryKey)
+      if (event === 'SIGNED_OUT' || (next && storedRecovery && next.user.id !== storedRecovery)) {
+        clearRecovery()
+        setRecoveryUser(null)
+      }
+      if (event === 'PASSWORD_RECOVERY' && next) {
+        sessionStorage.setItem(recoveryKey, next.user.id)
+        setRecoveryUser(next.user.id)
+        if (!isAuthCallback) location.hash = 'cuenta'
+      }
     })
-    return () => { removeEventListener('hashchange', navigate); listen?.data.subscription.unsubscribe() }
+    let active = true
+    if (isAuthCallback) void finishAuthCallback().then(result => {
+      if (!active) return
+      if (result.recoveryUser) {
+        sessionStorage.setItem(recoveryKey, result.recoveryUser)
+        setRecoveryUser(result.recoveryUser)
+      }
+      setCallbackMessage(result.message)
+      setCallbackPending(false)
+      setRoute('cuenta')
+    })
+    return () => { active = false; removeEventListener('hashchange', navigate); listen?.data.subscription.unsubscribe() }
   }, [])
-  const [player, setPlayer] = useState<PlayerSummary | null>(null)
   const [revision, setRevision] = useState(0)
+  const [summary, setSummary] = useState<{ user: string; revision: number; player: PlayerSummary | null; error?: string }>()
+  const user = session?.user.id
+  const currentSummary = summary?.user === user && summary?.revision === revision ? summary : undefined
+  const player = currentSummary?.player ?? null
+  const refreshPlayer = (openEditor = false) => {
+    if (openEditor) setNewProfile(true)
+    setRevision(value => value + 1)
+  }
   useEffect(() => {
     let active = true
-    if (!session || !supabase) return
+    if (!user || !supabase) return
     void supabase.rpc('ml_player_summary').then(({ data, error }) => {
-      if (active && !error) setPlayer(data)
+      if (active) setSummary({ user, revision, player: error ? null : data, error: error?.message })
     })
     return () => { active = false }
-  }, [session, route, revision])
+  }, [user, route, revision])
   const game = catalog.find(([id]) => route === `juego/${id}`)
   const friendHandle = /^perfil\/([A-Za-z0-9_]{3,24})$/.exec(route)?.[1]
   const roomMode = game?.[0] === 'last-standing' || game?.[0] === 'boss-battle' ? game[0] : undefined
   const chatHandle = /^chat\/([A-Za-z0-9_]{3,24})$/.exec(route)?.[1]
   const inbox = useInbox(session?.user.id)
-  const section = game ? 'juegos' : friendHandle || chatHandle || (route === 'salas' || route === 'alianzas' || route === 'torneos') ? 'amigos' : route
+  const friendsTab = /^(amigos(?:\/(?:retos|ranking|esta-semana))?)$/.exec(route)?.[1]
+  const linkedRoom = /^salas\/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$/.exec(route)?.[1]
+  const challengeHandle = /^retar\/([A-Za-z0-9_]{3,24})$/.exec(route)?.[1]
+  const comparisonHandle = /^comparar\/([A-Za-z0-9_]{3,24})$/.exec(route)?.[1]
+  const section = game ? 'juegos' : friendHandle || chatHandle || friendsTab || linkedRoom || challengeHandle || comparisonHandle || (route === 'salas' || route === 'alianzas' || route === 'torneos') ? 'amigos' : route
   const home = route === 'inicio'
   const showCatalog = home || route === 'juegos'
   const list = catalog.filter(([id]) => !available || playable.has(id))
@@ -137,15 +187,43 @@ function App() {
         {game && playable.has(game[0]) && <><a href="#juegos" className="back"><ArrowLeft size={17} /> Minijuegos</a><h1>{game[1]}</h1><p className="intro">{game[2]} · {roomMode ? 'Sala privada' : 'Práctica'}</p>{roomMode ? session ? <Rooms key={session.user.id + roomMode} playerId={session.user.id} initialMode={roomMode} /> : <section className="panel game-panel"><p>Inicia sesión con tu invitación para jugar en una sala privada.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section> : <Practice key={game[0]} game={game[0] as GameId} />}</>}
         {route === 'diario' && <><div className="section-title"><h1>Desafíos diarios</h1><Countdown /></div>{session ? <Daily key={session.user.id} /> : <section className="panel game-panel"><h2>Acceso con invitación</h2><p>Inicia sesión con una cuenta invitada para puntuar en el desafío diario.</p><a className="primary" href="#cuenta">Ir a mi cuenta <ArrowRight size={17} /></a></section>}</>}
         {route === 'clasificacion' && <><h1>Clasificación</h1>{session ? <Ranking key={session.user.id} /> : <section className="panel"><p>Inicia sesión con tu invitación para ver la clasificación.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section>}</>}
-        {route === 'salas' && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Salas privadas</h1>{session ? <Rooms key={session.user.id} playerId={session.user.id} /> : <section className="panel game-panel"><p>Inicia sesión con una cuenta invitada.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section>}</>}
+        {(route === 'salas' || linkedRoom) && <><a href="#amigos/retos" className="back"><ArrowLeft size={17} /> Retos</a><h1>Salas privadas</h1>{session ? <Rooms key={session.user.id + (linkedRoom ?? '')} playerId={session.user.id} initialRoomId={linkedRoom} /> : <section className="panel game-panel"><p>Inicia sesión con una cuenta invitada.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section>}</>}
+        {challengeHandle && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Desafiar a un amigo</h1>{session ? <InviteFriend key={session.user.id + challengeHandle} handle={challengeHandle} /> : <a className="primary" href="#cuenta">Ir a mi cuenta</a>}</>}
+        {comparisonHandle && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Comparar</h1>{session ? <FriendComparison key={session.user.id + comparisonHandle} handle={comparisonHandle} /> : <a className="primary" href="#cuenta">Ir a mi cuenta</a>}</>}
         {route === 'torneos' && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Torneos</h1>{session ? <Tournaments key={session.user.id} playerId={session.user.id} /> : <p>Inicia sesión con una cuenta invitada.</p>}</>}
         {route === 'alianzas' && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Alianzas</h1>{session ? <Alliances key={session.user.id} /> : <p>Inicia sesión con una cuenta invitada.</p>}</>}
-        {route === 'amigos' && <><div className="section-title"><h1>Amigos</h1><div className="friends-actions"><a className="secondary" href="#salas">Salas privadas</a><a className="secondary" href="#alianzas">Alianzas</a><a className="secondary" href="#torneos">Torneos</a></div></div>{session ? <><Friends key={session.user.id} />{inbox.length > 0 && <section className="panel game-panel"><h2>Mensajes pendientes</h2><ul className="social-list">{inbox.map(item => <li key={item.handle}><a href={'#chat/' + item.handle}>{item.handle} · {item.pending}</a></li>)}</ul></section>}</> : <section className='panel game-panel'><p>Inicia sesión con tu invitación para buscar amigos.</p><a className='primary' href='#cuenta'>Ir a mi cuenta</a></section>}</>}
+        {friendsTab && <>
+          <h1>Amigos</h1>
+          <nav className="friends-actions group-tabs" aria-label="Apartado de amigos">
+            {[['amigos', 'Amigos'], ['amigos/retos', 'Retos'], ['amigos/ranking', 'Ranking'], ['amigos/esta-semana', 'Esta semana']].map(([path, label]) =>
+              <a className={path === friendsTab ? 'primary' : 'secondary'} aria-current={path === friendsTab ? 'page' : undefined} key={path} href={'#' + path}>{label}</a>)}
+          </nav>
+          {session ? <>
+            <SocialNotifications key={session.user.id} />
+            {friendsTab === 'amigos' && <><Friends key={session.user.id} />{inbox.length > 0 && <section className="panel game-panel"><h2>Mensajes pendientes</h2><ul className="social-list">{inbox.map(item => <li key={item.handle}><a href={'#chat/' + item.handle}>{item.handle} · {item.pending}</a></li>)}</ul></section>}</>}
+            {friendsTab === 'amigos/retos' && <>
+              <section className="panel game-panel"><h2>Retos del grupo</h2><div className="friends-actions"><a className="secondary" href="#salas">Salas privadas</a><a className="secondary" href="#alianzas">Alianzas</a><a className="secondary" href="#torneos">Torneos</a></div></section>
+              <ChallengeInbox key={session.user.id} />
+              <Rooms key={session.user.id} playerId={session.user.id} />
+            </>}
+            {friendsTab === 'amigos/ranking' && <SocialBoard key={session.user.id + 'month'} period="month" />}
+            {friendsTab === 'amigos/esta-semana' && <SocialBoard key={session.user.id + 'week'} period="week" />}
+          </> : <section className="panel game-panel"><p>Inicia sesión con tu invitación para abrir el grupo.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section>}
+        </>}
         {chatHandle && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Mensajes</h1>{session ? <Chat key={session.user.id + chatHandle} handle={chatHandle} playerId={session.user.id} /> : <p>Inicia sesión para acceder a la conversación.</p>}</>}
         {friendHandle && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Perfil</h1>{session ? <Profile key={session.user.id + friendHandle} handle={friendHandle} /> : <p>Inicia sesión para ver este perfil.</p>}</>}
         {route === 'admin' && <><h1>Administración</h1>{session ? <Admin key={session.user.id} /> : <p>Inicia sesión con la cuenta administradora.</p>}</>}
-        {route === 'cuenta' && <><h1>Mi cuenta</h1>{session?.user.email?.toLowerCase() === 'angelnuunoo@gmail.com' && <a className="secondary hint-button" href="#admin">Panel de administración</a>}{session && player && !recovery && <Profile key={session.user.id} />}<Account session={session} recovery={recovery} finishRecovery={() => setRecovery(false)} player={player} onJoin={() => setRevision(value => value + 1)} />{session && !recovery && <SecuritySettings key={session.user.id} showAdmin={session.user.email?.toLowerCase() === 'angelnuunoo@gmail.com'} />}</>}
-        {!chatHandle && !friendHandle && !showCatalog && !(game && playable.has(game[0])) && !['diario', 'clasificacion', 'amigos', 'cuenta', 'salas', 'admin', 'alianzas', 'torneos'].includes(route) && <section className="panel"><h1>Página no disponible</h1><a className="primary" href="#inicio">Volver a inicio</a></section>}
+        {route === 'cuenta' && <><h1>Mi cuenta</h1>{callbackPending ? <p role="status">Validando enlace de acceso…</p> : <>
+          {callbackMessage && <p className="panel" role="status">{callbackMessage}</p>}
+          {session?.user.email?.toLowerCase() === 'angelnuunoo@gmail.com' && !recovery && <a className="secondary hint-button" href="#admin">Panel de administración</a>}
+          {session && player && !recovery && <Profile key={'profile:' + session.user.id} startEditing={newProfile} onSaved={handle => {
+            setNewProfile(false)
+            setSummary(previous => previous?.player ? { ...previous, player: { ...previous.player, handle } } : previous)
+          }} />}
+          <Account session={session} recovery={recovery} finishRecovery={finishRecovery} player={player} profileLoading={!currentSummary} profileError={currentSummary?.error} refreshPlayer={refreshPlayer} />
+          {session && !recovery && <SecuritySettings key={'security:' + session.user.id} showAdmin={session.user.email?.toLowerCase() === 'angelnuunoo@gmail.com'} />}
+        </>}</>}
+        {!chatHandle && !friendHandle && !friendsTab && !linkedRoom && !challengeHandle && !comparisonHandle && !showCatalog && !(game && playable.has(game[0])) && !['diario', 'clasificacion', 'cuenta', 'salas', 'admin', 'alianzas', 'torneos'].includes(route) && <section className="panel"><h1>Página no disponible</h1><a className="primary" href="#inicio">Volver a inicio</a></section>}
         <footer><p>MarvelLeague · Proyecto de fans independiente</p><Install /></footer>
       </main>
     </div>

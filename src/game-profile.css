@@ -59,6 +59,7 @@
 .comparison-cell.exact { background: #193e34; border-color: #4a9b7a; color: #ddffef; }
 .comparison-cell.miss { background: #532530; border-color: #b15c66; color: #ffe4e7; }
 .comparison-cell.partial { background: #56371b; border-color: #b97d44; color: #ffe8cb; }
+.comparison-cell.unknown,.swatch.unknown { background: #302f39; border-color: #858292; color: #f0eef5; }
 .comparison-cell.up,.comparison-cell.down { background: #412735; border-color: #a76e79; color: #ffe3ed; }
 .team-tiles { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 14rem),1fr)); gap: .65rem; margin-block: 1rem; }
 .team-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -70,9 +71,27 @@
 .profile-cover.cosmic { background: radial-gradient(ellipse at 88% 0%, #51468f, #28243e 48%, #161218 88%); border-color: #5d5688; }
 .profile-cover.midnight { background: radial-gradient(ellipse at 88% 0%, #1d6474, #192831 48%, #161218 88%); border-color: #3d6670; }
 .profile-cover h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.profile-cover { position: relative; isolation: isolate; overflow: hidden; }
+.profile-cover.profile-cover-plain { background: #211a2a; }
+.profile-cover-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.profile-cover:has(.profile-cover-image)::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #151019ed, #1510197d); z-index: -1; }
 .profile-person { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .profile-person button { margin-left: auto; }
 .profile-avatar { width: 4.6rem; height: 4.6rem; display: grid; place-items: center; flex-shrink: 0; border-radius: 1.25rem; color: #ffd7a4; background: #120e1494; border: 1px solid #e0a88880; box-shadow: inset 0 0 0 4px #ffffff0d; }
+.profile-avatar { color: var(--profile-accent); overflow: hidden; }
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile-avatar[data-frame='first-game'] { border: 3px double #db9a74; }
+.profile-avatar[data-frame='century'] { border: 3px double #d0daec; }
+.profile-avatar[data-frame='veteran'] { border: 3px double #ffd062; }
+.profile-avatar[data-frame='streak-seven'] { border: 3px double #cdaaff; }
+.profile-identity { min-width: 0; overflow-wrap: anywhere; }
+.profile-identity p,.profile-preview { color: var(--profile-accent); }
+.profile-preview { font-size: .85rem; margin-block: .75rem; }
+.profile-badges li { border-color: var(--profile-accent); }
+.profile-progress progress { accent-color: var(--profile-accent); }
+.profile-game-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 12rem),1fr)); gap: .45rem; margin-top: .75rem; }
+.profile-privacy { min-width: 0; border: 1px solid var(--line); padding: .8rem; }
+.profile-form input[type='file'] { width: 100%; max-width: 100%; }
 .profile-bio { overflow-wrap: anywhere; white-space: pre-wrap; }
 .profile-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0; }
 .profile-tags li { font-size: .78rem; padding: .25rem .55rem; background: #1a151eb0; color: #ffe0cd; border-radius: 99px; border: 1px solid #79535a; }
@@ -117,6 +136,9 @@
 .chat-log li p { margin: .25rem 0; color: #f9eff5; white-space: pre-wrap; }
 .chat-log small { color: var(--muted); }
 .friends-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.group-tabs { margin-block: 0 1rem; }
+.group-ranking li > span { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; min-width: 0; overflow-wrap: anywhere; }
+.group-ranking small { white-space: nowrap; }
 
 .profile-tags li,.profile-history li span:has(svg) { display: inline-flex; align-items: center; gap: .35rem; }
 
