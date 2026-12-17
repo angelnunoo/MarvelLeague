@@ -106,3 +106,12 @@ Estado al 11 de diciembre de 2026. Se continuó el proyecto existente. Las migra
 - ELO, protectores de racha, recompensas de temporada, premios de guerras, torneos con modalidades distintas al duelo, evento semanal Endgame, reglas de guerra con confirmación individual y palmarés ampliado.
 - Panel administrativo integral, Edge Functions, auditoría integral de rendimiento y seguridad, instalación real de PWA y verificación del entorno de producción.
 
+
+## Publicación en Vercel · 17 de diciembre de 2026
+
+- Con Node 24 pasaron ESLint, TypeScript, 6 pruebas de Vitest, la integración PostgreSQL local, el build y 30 pruebas de Playwright.
+- Publicada en https://marvelleague-app.vercel.app (proyecto `marvelleague-app`, despliegue automático desde `main` de `angelnunoo/MarvelLeague`). `vercel.json` replica las cabeceras de `netlify.toml`.
+- En la web publicada, Chromium de escritorio y móvil registró el service worker, mostró el formulario de cuenta sin errores de consola ni desbordamiento y abrió la página sin conexión. No se probó la instalación en un dispositivo real.
+- Supabase remoto: las funciones `ml_check_registration_invite`, `ml_save_profile` y `ml_social_board` no existen (PGRST202). Hasta aplicar las migraciones 023 a 028 no se pueden crear cuentas nuevas ni guardar perfiles. No se aplicaron por falta de `MARVELLEAGUE_DB_URL`.
+- Pendiente en Supabase Auth: añadir la URL publicada a Site URL y Redirect URLs, y desactivar la confirmación por correo (`mailer_autoconfirm` sigue en `false`). El botón «Continuar con Google» aparece aunque el proveedor está desactivado.
+- El proyecto Vercel `marvel_league` (https://marvelleague.vercel.app) no se modificó. Despliega otro repositorio, `angelnunoo/marvel_league`, con una versión del 13 de diciembre que incluye archivos y migraciones (`202612130023` a `027`) ausentes en este.
