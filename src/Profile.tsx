@@ -1,3 +1,4 @@
+import { Challenge } from './Challenges'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Activity, Flame, Moon, Shield, Sparkles, Target, Trophy, Zap } from 'lucide-react'
 import { characters, works } from './content/catalogue'
@@ -24,6 +25,7 @@ export function Profile({ handle }: { handle?: string }) {
   const [previewCover, setPreviewCover] = useState<ProfileData['cover']>()
   const [previewAvatar, setPreviewAvatar] = useState<ProfileData['avatar']>()
   const [message, setMessage] = useState('')
+  const [fieldError, setFieldError] = useState('')
   const [pending, setPending] = useState(false)
   const [version, setVersion] = useState(0)
 
@@ -42,14 +44,27 @@ export function Profile({ handle }: { handle?: string }) {
     event.preventDefault()
     if (!supabase || pending) return
     const values = new FormData(event.currentTarget)
+    const handleValue = String(values.get('handle') ?? '')
+    if (!/^[A-Za-z0-9_]{3,24}$/.test(handleValue)) {
+      setFieldError('Nombre de usuario: utiliza de 3 a 24 letras, números o guiones bajos.')
+      return
+    }
+    setFieldError('')
     setPending(true)
-    const { error } = await supabase.rpc('ml_update_profile', {
+    const { error } = await supabase.rpc('ml_save_profile', {
+      new_handle: handleValue,
       avatar: values.get('avatar'), cover: values.get('cover'), bio: values.get('bio'),
       favorite_character: values.get('character') || null, favorite_film: values.get('film') || null,
       favorite_series: values.get('series') || null, share_with_friends: values.has('share'),
     })
     setPending(false)
-    if (error) { setMessage(error.message); return }
+    if (error) {
+      const fieldIssue = error.message.match(/^(Nombre de usuario|Biografía):[^\n]*/)?.[0]
+      setFieldError(fieldIssue ?? '')
+      setMessage(fieldIssue ? '' : error.message)
+      return
+    }
+    setFieldError('')
     setMessage('Perfil guardado.')
     setEditing(false)
     setVersion(version + 1)
@@ -68,6 +83,7 @@ export function Profile({ handle }: { handle?: string }) {
     <article className={`panel profile-cover ${editing && previewCover ? previewCover : profile.cover}`}>
       <div className="profile-person"><span className="profile-avatar"><Avatar size={35} aria-hidden="true" /></span>
         <div><p className="eyebrow">NIVEL {levelIndex + 1}{profile.rank && ' · ' + profile.rank}</p><h2>{profile.handle}</h2></div>
+        {!profile.own && <Challenge handle={profile.handle} />}
         {profile.own && <button onClick={() => { setEditing(!editing); setPreviewCover(undefined); setPreviewAvatar(undefined); setMessage('') }}>{editing ? 'Cancelar edición' : 'Editar perfil'}</button>}</div>
       {profile.bio && <p className="profile-bio">{profile.bio}</p>}
       {favorites.length > 0 && <ul className="profile-tags">{favorites.map(item => <li key={item}>{item}</li>)}</ul>}
@@ -75,6 +91,7 @@ export function Profile({ handle }: { handle?: string }) {
     </article>
     {editing && <form className="panel profile-form" onSubmit={save}>
       <h3>Personalizar perfil</h3>
+      <label>Nombre de usuario<input name="handle" defaultValue={profile.handle} minLength={3} maxLength={24} pattern="[A-Za-z0-9_]{3,24}" autoComplete="username" required aria-describedby={fieldError.startsWith('Nombre de usuario:') ? 'profile-field-error' : undefined} /></label>
       <label>Avatar<select name="avatar" defaultValue={profile.avatar} onChange={event => setPreviewAvatar(event.target.value as ProfileData['avatar'])}>{Object.entries(avatarLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
       <label>Portada<select name="cover" defaultValue={profile.cover} onChange={event => setPreviewCover(event.target.value as ProfileData['cover'])}>{Object.entries(covers).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
       <label className="profile-span">Biografía<textarea name="bio" defaultValue={profile.bio} maxLength={280} rows={3} /></label>
@@ -82,6 +99,7 @@ export function Profile({ handle }: { handle?: string }) {
       <label>Película favorita<select name="film" defaultValue={profile.favoriteFilm ?? ''}><option value="">Sin elegir</option>{[...films.map(item => item[0]), ...works.filter(item => item.kind === 'film').map(item => item.title)].map(item => <option key={item}>{item}</option>)}</select></label>
       <label>Serie favorita<select name="series" defaultValue={profile.favoriteSeries ?? ''}><option value="">Sin elegir</option>{works.filter(item => item.kind === 'series').map(item => <option key={item.title}>{item.title}</option>)}</select></label>
       <label className="game-toggle profile-span"><input type="checkbox" name="share" defaultChecked={profile.shareWithFriends} /> Permitir que mis amistades vean mi perfil</label>
+      {fieldError && <p id="profile-field-error" className="profile-span" role="alert">{fieldError}</p>}
       <button className="primary" disabled={pending}>Guardar perfil</button>
     </form>}
     <div className="profile-metrics">

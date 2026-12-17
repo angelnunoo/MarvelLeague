@@ -3,9 +3,9 @@ import { Clock3, Copy, DoorOpen, RotateCcw, UsersRound } from 'lucide-react'
 import { supabase } from './supabase'
 
 type Mode = 'duel' | 'teams' | 'last-standing' | 'boss-battle'
-type Member = { handle: string; you: boolean; ready: boolean; active: boolean; left: boolean; team: number | null; hits: number; elapsed: number }
+type Member = { handle: string; you: boolean; ready: boolean; active: boolean; left: boolean; team: number | null; attempts: number; hits: number; elapsed: number }
 type Room = {
-  id: string; code: string; mode: Mode; capacity: number; status: 'waiting' | 'playing' | 'finished'
+  id: string; code: string; mode: Mode; async: boolean; capacity: number; status: 'waiting' | 'playing' | 'finished'
   round: number; deadline: string | null; host: boolean; active: boolean; ready: boolean; rematch: string | null
   answered: boolean; members: Member[]; prompt?: string; options?: string[]
 }
@@ -24,26 +24,28 @@ function result(room: Room) {
     return 'Empate entre supervivientes'
   }
   const scores = room.mode === 'teams' ? [1, 2].filter(team => members.some(member => member.team === team)).map(team => ({
-    handle: `Equipo ${team}`, hits: members.filter(member => member.team === team).reduce((total, member) => total + member.hits, 0),
+    attempts: 0, handle: `Equipo ${team}`, hits: members.filter(member => member.team === team).reduce((total, member) => total + member.hits, 0),
     elapsed: members.filter(member => member.team === team).reduce((total, member) => total + member.elapsed, 0),
   })) : members
-  const [first, second] = [...scores].sort((a, b) => b.hits - a.hits || a.elapsed - b.elapsed)
-  if (!first || second && first.hits === second.hits && first.elapsed === second.elapsed) return 'Empate'
+  const [first, second] = [...scores].sort((a, b) => b.hits - a.hits || a.attempts - b.attempts || a.elapsed - b.elapsed)
+  if (!first || second && first.hits === second.hits && first.attempts === second.attempts && first.elapsed === second.elapsed) return 'Empate'
   return `Victoria de ${first.handle}`
 }
 
-export function Rooms({ playerId, initialMode }: { playerId: string; initialMode?: Mode }) {
+export function Rooms({ playerId, initialMode, requested }: { requested?: string; playerId: string; initialMode?: Mode }) {
   const storage = 'marvelleague-room:' + playerId
-  const initialRoom = useRef(sessionStorage.getItem(storage))
+  const initialRoom = useRef(requested ?? sessionStorage.getItem(storage))
   const [room, setRoom] = useState<Room>()
   const [mode, setMode] = useState<Mode>(initialMode ?? 'duel')
   const [limit, setLimit] = useState(2)
   const [error, setError] = useState('')
+  const [connection, setConnection] = useState('')
   const [busy, setBusy] = useState(false)
   const sequence = useRef(0)
   const [now, setNow] = useState(() => Date.now())
 
   const accept = useCallback((data: Room | null) => {
+    initialRoom.current = null
     if (data) sessionStorage.setItem(storage, data.id)
     else sessionStorage.removeItem(storage)
     setRoom(data ?? undefined)
@@ -55,11 +57,20 @@ export function Rooms({ playerId, initialMode }: { playerId: string; initialMode
     const { data, error: issue } = await supabase.rpc('ml_room_action', { room_id: id, action: 'state' })
     if (order !== sequence.current) return
     if (!issue && data) accept(data)
+    setConnection(issue ? 'No se pudo actualizar la sala. Reconectando…' : '')
+    if (issue && !data && issue.code === '42501') setError(issue.message)
     if (issue?.code === '42501') accept(null)
   }, [accept])
 
   useEffect(() => {
-    if (initialRoom.current) void read(initialRoom.current)
+    const id = initialRoom.current
+    if (!id) return
+    void read(id)
+    const retry = window.setInterval(() => {
+      if (initialRoom.current !== id) window.clearInterval(retry)
+      else void read(id)
+    }, 5000)
+    return () => window.clearInterval(retry)
   }, [read])
 
   const roomId = room?.id
@@ -87,7 +98,11 @@ export function Rooms({ playerId, initialMode }: { playerId: string; initialMode
     ++sequence.current
     setBusy(false)
     if (issue) setError(issue.message)
-    else accept(data as Room | null)
+    else {
+      accept(data as Room | null)
+      if (requested && !data) location.hash = 'amigos'
+      if (requested && data && data.id !== requested) location.hash = 'salas/' + data.id
+    }
   }
 
   function action(value: string, choice?: string) {
@@ -106,6 +121,7 @@ export function Rooms({ playerId, initialMode }: { playerId: string; initialMode
   }
 
   if (!supabase) return <p>Configura Supabase para abrir salas privadas.</p>
+  if (!room && requested) return <p role="status">{error || connection || 'Conectando con la sala…'}</p>
   if (!room) return <section className="panel game-panel">
     <h2>Crear sala privada</h2>
     <form className="game-form room-form" onSubmit={create}>
@@ -125,14 +141,22 @@ export function Rooms({ playerId, initialMode }: { playerId: string; initialMode
   const wait = room.deadline === null ? null : Math.max(0, Math.ceil((Date.parse(room.deadline) - now) / 1000))
   const bossHits = room.members.reduce((total, member) => total + member.hits, 0)
   return <section className="panel game-panel">
+    {connection && <p role="alert">{connection}</p>}
+    {room.mode === 'duel' && <p className="eyebrow">{room.async ? 'ASÍNCRONO · 24 H' : 'DIRECTO · 90 S'} POR RONDA</p>}
     <div className="game-top"><div><p className="eyebrow"><UsersRound size={16} /> {room.members.length} / {room.capacity} PARTICIPANTES</p><h2>{labels[room.mode]}</h2></div>
       {room.status === 'waiting' && <button onClick={async () => {
         try { await navigator.clipboard.writeText(room.code); setError('Código copiado.') }
         catch { setError('Copia el código que aparece en la sala.') }
       }}><Copy size={17} /> {room.code}</button>}</div>
-    <ul className="room-scores">{room.members.map(member => <li key={member.handle}><strong>{member.handle}{member.you ? ' · tú' : ''}</strong>
-      {member.team && <span>Equipo {member.team}</span>}<span>{member.left ? 'Abandonó' : room.status === 'waiting' ? member.ready ? 'Preparado' : 'Pendiente' : `${member.hits} aciertos${!member.active ? ' · Eliminado' : ''}`}</span></li>)}</ul>
-    {room.mode === 'boss-battle' && room.status !== 'waiting' && <><p>Daño al jefe · {bossHits} / {room.capacity * 3}</p><progress className="round-progress" aria-label="Daño al jefe" value={bossHits} max={room.capacity * 3} /></>}
+    <ul className={room.mode === 'duel' ? 'room-scores versus' : 'room-scores'}>{room.members.map(member => <li key={member.handle}><strong>{member.handle}{member.you ? ' · tú' : ''}</strong>
+      {member.team && <span>Equipo {member.team}</span>}<span>{member.left ? 'Abandonó' : room.status === 'finished' && room.mode === 'duel' ? 'Resultado' : room.status === 'waiting' ? member.ready ? 'Preparado' : 'Pendiente' : room.async && room.status !== 'finished' ? 'Marcador oculto' : `${member.hits} aciertos${!member.active ? ' · Eliminado' : ''}`}</span>
+      {room.status === 'finished' && room.mode === 'duel' && <>
+        <strong>{member.hits} / 5 aciertos</strong>
+        <span>{member.attempts} intentos</span>
+        <span>{(member.elapsed / 1000).toFixed(3)} s</span>
+        <small>+0 puntos de temporada</small>
+      </>}</li>)}</ul>
+    {room.mode === 'boss-battle' && room.status !== 'waiting' && (!room.async || room.status === 'finished') && <><p>Daño al jefe · {bossHits} / {room.capacity * 3}</p><progress className="round-progress" aria-label="Daño al jefe" value={bossHits} max={room.capacity * 3} /></>}
     {room.status === 'waiting' && <div className="account-actions"><button disabled={busy} onClick={() => action('ready')}>{room.ready ? 'Retirar preparado' : 'Estoy preparado'}</button>
       {room.host && <button className="primary" disabled={busy || room.members.length < room.capacity || room.members.some(member => !member.ready)} onClick={() => action('start')}>Iniciar partida</button>}</div>}
     {room.status === 'playing' && <>
@@ -143,7 +167,7 @@ export function Rooms({ playerId, initialMode }: { playerId: string; initialMode
       </>}
     </>}
     {room.status === 'finished' && <><h3>{result(room)}</h3>{(room.host || room.rematch) && <button disabled={busy} onClick={() => action(room.host ? 'rematch' : 'join-rematch')}><RotateCcw size={17} /> Revancha</button>}</>}
-    <div className="account-actions"><button disabled={busy} onClick={() => action('leave')}><DoorOpen size={17} /> {room.status === 'finished' ? 'Cerrar sala' : 'Abandonar sala'}</button></div>
+    <div className="account-actions"><button disabled={busy} onClick={() => { if (room.status === 'finished') { accept(null); location.hash = 'amigos' } else action('leave') }}><DoorOpen size={17} /> {room.status === 'finished' ? 'Cerrar sala' : 'Abandonar sala'}</button></div>
     <p role="status">{error}</p>
   </section>
 }

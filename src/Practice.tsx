@@ -1,3 +1,6 @@
+import { readPractice, savePractice } from './practiceSave'
+import { StoryRound } from './StoryRound'
+import { shared } from './content/bank'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ArrowDown, ArrowUp, RotateCcw } from 'lucide-react'
 import type { GameId } from './catalog'
@@ -14,23 +17,25 @@ import { difficulties, type Difficulty } from './content/catalogue'
 import { gradeWord, normalizeWord, questions, randomFrom, shuffle, words } from './engine'
 
 export function Practice({ game }: { game: GameId }) {
-  const [seed, setSeed] = useState(() => crypto.randomUUID())
-  const reset = () => setSeed(crypto.randomUUID())
-  const [difficulty, setDifficulty] = useState<Difficulty>('Media')
-  const [spoilerFilter, setSpoilerFilter] = useState(false)
+  const [saved] = useState(()=>readPractice(game))
+  const [seed, setSeed] = useState(() => saved?.seed ?? crypto.randomUUID())
+  const reset = () => { savePractice(game,null); setSeed(crypto.randomUUID()) }
+  const [difficulty, setDifficulty] = useState<Difficulty>(saved?.difficulty ?? 'Media')
+  const [spoilerFilter, setSpoilerFilter] = useState(saved?.filtered ?? false)
   const [watched, setWatched] = useState(savedWatched)
   const settings = { seed, difficulty, reset, watched: spoilerFilter ? new Set(watched) : undefined }
   const key = seed + difficulty
-  const usesDifficulty = game === 'guesser' || game === 'emoji' || game === 'grid' || game === 'draft' || game === 'who-am-i' || contentGames.has(game)
+  const usesDifficulty = shared(game) || game === 'guesser' || game === 'emoji' || game === 'grid' || game === 'draft' || game === 'who-am-i' || contentGames.has(game)
   return <>
     {usesDifficulty && <div className="practice-bar">
       <label className="game-difficulty">Dificultad<select value={difficulty} onChange={event => {
         setDifficulty(event.target.value as Difficulty)
         reset()
       }}>{difficulties.map(option => <option key={option}>{option}</option>)}</select></label>
-      {(game === 'guesser' || game === 'emoji') && <SpoilerSettings enabled={spoilerFilter} watched={watched} toggle={value => { setSpoilerFilter(value); reset() }} update={value => { setWatched(value); reset() }} />}
+      {(shared(game) || game === 'guesser' || game === 'emoji') && <SpoilerSettings enabled={spoilerFilter} watched={watched} toggle={value => { setSpoilerFilter(value); reset() }} update={value => { setWatched(value); reset() }} />}
     </div>}
-    {game === 'guesser' ? <Guesser key={key} {...settings} />
+    {shared(game) ? <StoryRound key={key} game={game} {...settings} />
+      : game === 'guesser' ? <Guesser key={key} {...settings} />
       : game === 'emoji' ? <Emoji key={key} {...settings} />
       : game === 'grid' || game === 'draft' ? <TeamPuzzle key={key} game={game} {...settings} />
       : game === 'who-am-i' ? <WhoAmI key={key} {...settings} />
@@ -56,19 +61,6 @@ function Round({ game, seed, reset }: { game: GameId; seed: string; reset: () =>
   const [hits, setHits] = useState(0)
   const [done, setDone] = useState(false)
   const [feedback, setFeedback] = useState('')
-  const [expires] = useState(() => Date.now() + 60000)
-  const [seconds, setSeconds] = useState(60)
-
-  useEffect(() => {
-    if (game !== 'speedrun' || done) return
-    const handle = window.setInterval(() => {
-      const remaining = Math.max(0, Math.ceil((expires - Date.now()) / 1000))
-      setSeconds(remaining)
-      if (remaining === 0) setDone(true)
-    }, 100)
-    return () => clearInterval(handle)
-  }, [game, done, expires])
-
   useEffect(() => {
     if (selected.length !== 2) return
     const handle = window.setTimeout(() => setSelected([]), 900)
@@ -110,14 +102,10 @@ function Round({ game, seed, reset }: { game: GameId; seed: string; reset: () =>
   }
 
   function answer(value: string) {
-    if (game === 'speedrun' && Date.now() >= expires) {
-      setDone(true)
-      return
-    }
     const correct = value === rounds[index].answer
     setFeedback(correct ? '¡Correcto!' : `Respuesta correcta: ${rounds[index].answer}.`)
     if (correct) setHits(hits + 1)
-    if (index + 1 === rounds.length || (game === 'survival' && !correct)) setDone(true)
+    if (index + 1 === rounds.length) setDone(true)
     else setIndex(index + 1)
   }
 
@@ -144,7 +132,7 @@ function Round({ game, seed, reset }: { game: GameId; seed: string; reset: () =>
         return <button key={position} className={matched.includes(position) ? 'matched' : ''} disabled={matched.includes(position)} onClick={() => flip(position)} aria-label={visible ? card.value : `Carta ${position + 1}`}>{visible ? card.value : '✦'}</button>
       })}</div>
     </> : done ? <h2>Partida terminada · {hits} aciertos</h2> : <>
-      <p className="eyebrow">{game === 'speedrun' ? `${seconds} s · ` : ''}RONDA {index + 1} / {rounds.length}</p>
+      <p className="eyebrow">RONDA {index + 1} / {rounds.length}</p>
       <h2>{rounds[index].prompt}</h2>
       <div className="choices">{rounds[index].options.map(option => <button key={option} onClick={() => answer(option)}>{option}</button>)}</div>
     </>}

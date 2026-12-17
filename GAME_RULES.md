@@ -9,7 +9,7 @@
 | Timeline | Ordena ocho estrenos comerciales de EE. UU. |
 | Impostor | Identifica el único título ajeno a la fase común en cinco rondas. |
 | Quotes | Identifica a los interlocutores a partir de descripciones de diálogos. |
-| Quiz | Responde diez preguntas sobre fases cinematográficas. |
+| Quiz | En práctica, responde diez preguntas del banco compartido. El diario conserva el generador de fases. |
 | Higher or Lower | Decide qué película se estrenó antes en EE. UU. |
 | Wordle | Adivina el nombre en seis intentos. Las coincidencias exactas se resuelven antes de las letras desplazadas. |
 | Cast | Relaciona a cinco intérpretes con su personaje en la obra de debut registrada. |
@@ -19,14 +19,14 @@
 | Movie Link | Elige una obra que figura en ambas fichas del catálogo. |
 | Endgame | Combina cinco mecánicas de preguntas. |
 | Who Am I? | Descifra el personaje con seis pistas progresivas. |
-| True or False | Evalúa quince afirmaciones sobre fases. |
+| True or False | En práctica, juzga quince respuestas propuestas. El diario conserva las afirmaciones sobre fases. |
 | Last Standing | El jugador que falla una ronda queda eliminado. |
 | Boss Battle | El grupo reduce la resistencia del jefe con sus aciertos. |
 | Draft | Forma un equipo de cinco integrantes que cumplan condiciones distintas. |
 | Locations | Identifica lugares del UCM en cinco rondas. |
 | Memory | Empareja ocho títulos con fechas de estreno comercial en EE. UU. |
 | Post-Credits | Identifica la película de cinco escenas descritas. |
-| Emoji | Identifica personajes, películas, series y acontecimientos mediante símbolos. |
+| Emoji | Identifica personajes, películas, series, equipos y acontecimientos mediante símbolos. |
 
-La práctica admite cuatro dificultades en los juegos nuevos. Guesser y Emoji en práctica pueden filtrar por obras marcadas como vistas. Las salas y los diarios exigen cuenta invitada.
+La práctica admite cuatro dificultades en los juegos nuevos. Guesser, Emoji, Quiz, Survival, Speedrun y Verdadero o falso en práctica pueden filtrar por obras marcadas como vistas. Las salas y los diarios exigen cuenta invitada.
 

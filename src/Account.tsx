@@ -47,12 +47,18 @@ export function Account({ session, recovery, finishRecovery, player, onJoin }: {
   if (!client) return <section className="panel"><h2>Cuenta</h2><p>Configura las variables públicas de Supabase para conectar tu cuenta.</p></section>
   return <section className="panel game-panel">
     <h2>{recovery ? 'Cambiar contraseña' : session ? player?.handle ?? 'Acceso a la liga' : { login: 'Iniciar sesión', register: 'Crear cuenta', reset: 'Recuperar contraseña' }[mode]}</h2>
+    {!session && !recovery && mode !== 'reset' && <p className="account-guide">¿Tienes una invitación? Crea tu cuenta, confirma el correo y vuelve aquí para elegir tu nombre y activar el código.</p>}
+    {session && player && !recovery && <div className="account-actions">
+      <a className="primary" href="#juego/guesser">Jugar a Guesser</a>
+      <a className="secondary" href="#juego/emoji">Jugar a Emoji</a>
+      <a className="secondary" href="#amigos">Buscar amigos</a>
+    </div>}
     {(!session || recovery || !player) && <form onSubmit={submit}>
       {!session && !recovery && <label>Correo electrónico<input name="email" type="email" required autoComplete="email" /></label>}
       {(recovery || (!session && mode !== 'reset')) && <label>Contraseña<input name="password" type="password" required minLength={mode === 'register' || recovery ? 8 : undefined} autoComplete={recovery || mode === 'register' ? 'new-password' : 'current-password'} /></label>}
       {session && !recovery && <>
         <label>Nombre de usuario<input name="handle" required pattern="[A-Za-z0-9_]{3,24}" autoComplete="username" /></label>
-        <label>Código de invitación<input name="invite" type="password" required maxLength={100} /></label>
+        <label>Código de invitación<input name="invite" autoComplete="off" type="password" required maxLength={100} /></label>
       </>}
       <button className="primary" disabled={pending}>{recovery ? 'Actualizar' : session ? 'Activar invitación' : mode === 'reset' ? 'Enviar enlace' : 'Continuar'}</button>
     </form>}
@@ -64,7 +70,7 @@ export function Account({ session, recovery, finishRecovery, player, onJoin }: {
       {!session && !recovery && <>
         {mode !== 'login' && <button onClick={() => { setMessage(''); setMode('login') }}>Iniciar sesión</button>}
         {mode !== 'register' && <button onClick={() => { setMessage(''); setMode('register') }}>Crear cuenta</button>}
-        {mode === 'login' && <button onClick={async () => { const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } }); if (error) setMessage(error.message) }}>Continuar con Google</button>}
+        {import.meta.env.VITE_GOOGLE_ENABLED === 'true' && mode === 'login' && <button onClick={async () => { const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } }); if (error) setMessage(error.message) }}>Continuar con Google</button>}
         {mode !== 'reset' && <button onClick={() => { setMessage(''); setMode('reset') }}>He olvidado mi contraseña</button>}
       </>}
     </div>
