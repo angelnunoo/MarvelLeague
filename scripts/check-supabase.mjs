@@ -95,7 +95,8 @@ async function check() {
     await client.connect()
     const rehearsal = process.argv.includes('--rehearse')
     const apply = process.argv.includes('--apply')
-    const upgrade = process.argv.includes('--upgrade')
+    const preview = process.argv.includes('--rehearse-upgrade')
+    const upgrade = preview || process.argv.includes('--upgrade')
     const verify = process.argv.includes('--test')
     const cronStatus = process.argv.includes('--cron-status')
     const bindAdmin = process.argv.includes('--bind-admin')
@@ -105,6 +106,18 @@ async function check() {
         exists(select 1 from pg_namespace where nspname = 'marvelleague') as marvelleague_schema,
         exists(select 1 from pg_available_extensions where name = 'pg_cron') as cron_available
     `)
+    if (preview && (bindAdmin || apply || rehearsal)) throw Error('Opciones incompatibles.')
+    const {rows:[schema]} = await client.query(`
+      select to_regclass('marvelleague.migrations') is not null as history,
+          to_regclass('marvelleague.story_bank') is not null as stories,
+        to_regprocedure('public.ml_guesser_archive(date,text[],integer)') is not null as archive
+    `)
+    const versions = schema.history ? (await client.query('select version from marvelleague.migrations order by version')).rows.map(row=>row.version) : []
+    console.log(JSON.stringify({schema,versions}))
+    if (upgrade && (schema.stories !== versions.includes('202612170029') || schema.archive !== versions.includes('202612170030'))) {
+      console.error('Divergencia entre tablas e historial. No se aplicaron migraciones.')
+      throw Error('Historial inconsistente')
+    }
     if (apply || rehearsal) {
       await client.query("select pg_advisory_xact_lock(hashtext('marvelleague-migrations'))")
       const { rows: [state] } = await client.query("select to_regnamespace('marvelleague') is not null as installed")
@@ -142,10 +155,10 @@ async function check() {
       `)
       console.log(JSON.stringify(rows))
     }
-    await client.query(apply || upgrade || bindAdmin ? 'commit' : 'rollback')
+    await client.query(!preview && (apply || upgrade || bindAdmin) ? 'commit' : 'rollback')
     console.log(JSON.stringify(result.rows[0]))
-    if (apply || upgrade) console.log('Migraciones aplicadas y confirmadas.')
-    if (rehearsal) console.log('Ensayo finalizado y revertido.')
+    if (!preview && (apply || upgrade)) console.log('Migraciones aplicadas y confirmadas.')
+    if (rehearsal || preview) console.log('Ensayo finalizado y revertido.')
   } catch (error) {
     const code = typeof error.code === 'string' && /^[A-Z0-9_]{1,48}$/.test(error.code) ? error.code : 'sin código'
     console.error(`La comprobación PostgreSQL no se completó (${code}).`)

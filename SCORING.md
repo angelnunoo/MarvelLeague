@@ -7,3 +7,5 @@
 - Guerras de alianzas comparan el promedio de puntos diarios de los integrantes fijados en la aceptación, durante el intervalo pactado.
 - Los duelos de torneo ordenan por aciertos, intentos y el tiempo registrado en servidor. Si las métricas coinciden, se abre otro duelo. Las victorias avanzan el cuadro. Las salas amistosas y prácticas no modifican puntos de temporada ni ELO.
 
+
+El resumen mensual de Inicio agrega los intentos terminados de Quiz, Guesser y los otros modos con la misma ventana mensual de Madrid. La marca completedToday indica únicamente la finalización de Quiz. El archivo valida en PostgreSQL sin escribir resultados, ni puntos, ni XP. Los récords personales de práctica de Guesser y Emoji quedan en el navegador y no son competitivos.

@@ -1,5 +1,5 @@
-import charactersJson from './characters.json'
-import worksJson from './works.json'
+import charactersJson from './characters.json' with { type: 'json' }
+import worksJson from './works.json' with { type: 'json' }
 
 export const characters = charactersJson
 export type Character = (typeof characters)[number]
@@ -13,4 +13,23 @@ export const normalizeAnswer = (value: string) => value.normalize('NFD').replace
 export function characterPool(difficulty: Difficulty) {
   const level = tierFor(difficulty)
   return characters.filter(character => level === 0 ? character.tier <= 1 : character.tier >= level - 1)
+}
+
+const spanishAliases: Record<string,string[]> = {
+  'iron-man':['Hombre de Hierro','Ironman'], 'black-widow':['Viuda Negra','Natasha Romanova'],
+  'captain-america':['Capitán América'], hawkeye:['Ojo de Halcón'],
+  'doctor-strange':['Doctor Extraño','Dr Strange'], 'black-panther':['Pantera Negra','Tchalla'],
+  'spider-man':['Spiderman','Hombre Araña','El Hombre Araña'], 'captain-marvel':['Capitana Marvel'],
+  'star-lord':['Starlord'], 'nick-fury':['Nick Furia'], hulk:['La Masa'],
+  'kate-bishop':['Kate Bishop'], 'ms-marvel':['Ms. Marvel','Kamala'], 'moon-knight':['Caballero Luna']
+}
+
+export function namesOf(item: Pick<Character,'name'|'id'|'alias'>) {
+  return [...new Set([item.name,item.alias,...(spanishAliases[item.id] ?? [])])]
+}
+export function identify<T extends Pick<Character,'name'|'id'|'alias'>>(pool: T[], value: string) {
+  const key = normalizeAnswer(value)
+  if (!key) return
+  const exact = pool.filter(c => namesOf(c).some(name => normalizeAnswer(name) === key))
+  return exact.length === 1 ? exact[0] : undefined
 }

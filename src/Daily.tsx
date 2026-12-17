@@ -6,10 +6,11 @@ import { ChallengeReport } from './ChallengeReport'
 import { catalog } from './catalog'
 import { madridDay, type Question } from './engine'
 
-type Snapshot = { day: string; total: number; index: number; prompt?: string; options?: string[]; score?: number; previousCorrect?: boolean; expires?: string | null }
+type Snapshot = { day: string; total: number; index: number; prompt?: string; options?: string[]; score?: number; hits?: number; previousCorrect?: boolean; expires?: string | null }
 type Available = { game: string; completed: boolean }
 
 export function Daily() {
+  const [revision,setRevision] = useState(0)
   const [available, setAvailable] = useState<Available[]>([])
   const [game, setGame] = useState('quiz')
   const [archive, setArchive] = useState(false)
@@ -20,20 +21,20 @@ export function Daily() {
     if (supabase) void supabase.rpc('ml_daily_available').then(({ data, error }) => {
       if (!active) return
       if (error) setMessage(error.message)
-      else setAvailable(data)
+      else { setAvailable(data); setMessage('') }
     })
     return () => { active = false }
-  }, [])
+  }, [revision])
 
   const modes = [{ game: 'quiz', completed: false }, ...available]
   return <>
     <section className="panel game-panel">
-      <div className="game-top"><div><p className="eyebrow">EUROPE / MADRID</p><h2>{archive ? 'Archivo de desafíos' : 'Elige un desafío'}</h2></div><button onClick={() => { setArchive(!archive); setOpen(false); if (game === 'guesser') setGame('quiz') }}>{archive ? <CalendarDays size={17} /> : <Archive size={17} />}{archive ? 'Volver al diario' : 'Archivo'}</button></div>
+      <div className="game-top"><div><p className="eyebrow">EUROPE / MADRID</p><h2>{archive ? 'Archivo de desafíos' : 'Elige un desafío'}</h2></div><button onClick={() => { setArchive(!archive); setOpen(false) }}>{archive ? <CalendarDays size={17} /> : <Archive size={17} />}{archive ? 'Volver al diario' : 'Archivo'}</button></div>
       <label className="game-difficulty">Minijuego<select value={game} onChange={event => { setGame(event.target.value); setOpen(false) }}>
-        {modes.filter(item => !archive || item.game !== 'guesser').map(item => <option key={item.game} value={item.game}>{catalog.find(([id]) => id === item.game)?.[1] ?? item.game}{item.completed ? ' · completado' : ''}</option>)}
+        {modes.map(item => <option key={item.game} value={item.game}>{catalog.find(([id]) => id === item.game)?.[1] ?? item.game}{item.completed ? ' · completado' : ''}</option>)}
       </select></label>
       {!archive && !open && <button className="primary hint-button" onClick={() => setOpen(true)}>Abrir desafío</button>}
-      {message && <p role="status">{message}</p>}
+      {message && <p role="status">{message} <button onClick={()=>setRevision(n=>n+1)}>Reintentar</button></p>}
     </section>
     {archive ? <ArchiveRound key={game} game={game} /> : open && (game === 'guesser' ? <DailyGuesser /> : <DailyAttempt key={game} game={game} />)}
   </>
@@ -44,6 +45,7 @@ function DailyAttempt({ game }: { game: string }) {
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(true)
   const [now, setNow] = useState(() => Date.now())
+  const [retry,setRetry] = useState(0)
   const quiz = game === 'quiz'
   useEffect(() => {
     let active = true
@@ -52,10 +54,10 @@ function DailyAttempt({ game }: { game: string }) {
       if (!active) return
       setBusy(false)
       if (error) setMessage(error.message)
-      else setState(data as Snapshot)
+      else {setState(data as Snapshot); setMessage('')}
     })
     return () => { active = false }
-  }, [game, quiz])
+  }, [game, quiz, retry])
 
   const end = state?.expires ? Date.parse(state.expires) : null
   useEffect(() => {
@@ -75,7 +77,9 @@ function DailyAttempt({ game }: { game: string }) {
   }
 
   return <section className="panel game-panel">
-    {state?.score !== undefined ? <h2>Diario completado · {state.score} puntos</h2> : state ? <>
+    {state?.score !== undefined ? <><h2>Diario completado · {state.score} puntos</h2>
+      {state.hits !== undefined && <p>{state.hits} aciertos de {state.total}</p>}
+      <div className="account-actions"><a className="primary" href="#clasificacion">Comparar con amigos</a><a className="secondary" href="#amigos">Desafiar</a></div></> : state ? <>
       <div className="game-top"><p className="eyebrow">PREGUNTA {state.index + 1} / {state.total}</p>{end && <strong className="game-score">{Math.max(0, Math.ceil((end - now) / 1000))} s</strong>}</div>
       <progress className="round-progress" aria-label="Progreso del diario" value={state.index} max={state.total} />
       <h2>{state.prompt}</h2>
@@ -83,12 +87,14 @@ function DailyAttempt({ game }: { game: string }) {
         : <div className="choices">{state.options?.map(option => <button key={option} disabled={busy} onClick={() => void submit(option)}>{option}</button>)}</div>}
       <ChallengeReport key={game + state.day + state.index} game={game} day={state.day} round={state.index} />
     </> : <h2>{!supabase ? 'Supabase sin configurar' : busy ? 'Abriendo el desafío…' : 'Diario no disponible'}</h2>}
+    {message && <button disabled={busy} onClick={()=>{setBusy(true);setRetry(n=>n+1)}}>Recuperar partida</button>}
     <p role="status">{message || (state?.previousCorrect === undefined ? '' : state.previousCorrect ? '¡Correcto!' : 'Respuesta incorrecta.')}</p>
   </section>
 }
 
 function ArchiveRound({ game }: { game: string }) {
-  const [questions, setQuestions] = useState<Question[]>()
+  const [selectedDay,setSelectedDay] = useState('')
+  const [questions, setQuestions] = useState<Omit<Question,'answer'>[]>()
   const [index, setIndex] = useState(0)
   const [hits, setHits] = useState(0)
   const [message, setMessage] = useState('')
@@ -99,26 +105,38 @@ function ArchiveRound({ game }: { game: string }) {
   async function load(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (!supabase || busy) return
-    const from = new FormData(event.currentTarget).get('date')
+    const from = String(new FormData(event.currentTarget).get('date'))
+    if (game==='guesser') { setSelectedDay(from); return }
     setBusy(true)
     const { data, error } = await supabase.rpc('ml_daily_archive', { game_id: game, from_day: from })
     setBusy(false)
+    setSelectedDay(from)
     setQuestions(data ?? undefined)
     setHits(0)
     setIndex(0)
     setMessage(error?.message ?? (data ? '' : 'No hay un desafío guardado para esa fecha.'))
   }
 
+  if (game==='guesser' && selectedDay) return <>
+    <button className="secondary hint-button" onClick={()=>setSelectedDay('')}>Cambiar fecha</button>
+    <DailyGuesser key={selectedDay} archiveDay={selectedDay}/>
+  </>
   return <section className="panel game-panel">
     <h3>Practicar un desafío anterior</h3>
+    <p>Archivo sin puntos ni XP. Solo se admiten fechas anteriores a hoy en Madrid.</p>
     <form className="game-form" onSubmit={load}><label>Fecha<input type="date" name="date" max={yesterday} required /></label><button className="primary" disabled={busy}>Buscar fecha</button></form>
-    {round && <><p className="eyebrow">RONDA {index + 1} / {questions?.length}</p><h2>{round.prompt}</h2><div className="choices">{round.options.map(option => <button key={option} onClick={() => {
-      const correct = option === round.answer
-      setHits(hits + Number(correct))
-      setMessage(correct ? '¡Correcto!' : `Respuesta correcta: ${round.answer}.`)
+    {round && <><p className="eyebrow">{selectedDay} · RONDA {index + 1} / {questions?.length}</p><h2>{round.prompt}</h2><div className="choices">{round.options.map(option => <button key={option} disabled={busy} onClick={async () => {
+      if (!supabase || busy) return
+      setBusy(true)
+      const {data,error} = await supabase.rpc('ml_archive_check',{game_id:game,from_day:selectedDay,question_index:index,choice:option})
+      setBusy(false)
+      if (error) {setMessage(error.message);return}
+      setHits(hits + Number(data===true))
+      setMessage(data ? '✓ Acierto' : '× Respuesta incorrecta')
       setIndex(index + 1)
     }}>{option}</button>)}</div></>}
     {questions && !round && <h2>Práctica del archivo · {hits} aciertos</h2>}
     <p role="status">{message}</p>
   </section>
+
 }

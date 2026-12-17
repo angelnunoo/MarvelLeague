@@ -16,6 +16,7 @@ import { Install } from './Install'
 import { finishAuthCallback, hasAuthFragment, isAuthCallback, supabase } from './supabase'
 import './styles.css'
 import './game-profile.css'
+import './arena.css'
 import { Profile } from './Profile'
 import { Rooms } from './Rooms'
 import { Chat, useInbox } from './Chat'
@@ -49,7 +50,7 @@ function Countdown() {
 }
 
 function Ranking() {
-  const [amongFriends, setAmongFriends] = useState(false)
+  const [amongFriends, setAmongFriends] = useState(true)
   const [state, setState] = useState<{ handle: string; points: number }[]>()
   const [error, setError] = useState('')
   useEffect(() => {
@@ -147,9 +148,25 @@ function App() {
   const challengeHandle = /^retar\/([A-Za-z0-9_]{3,24})$/.exec(route)?.[1]
   const comparisonHandle = /^comparar\/([A-Za-z0-9_]{3,24})$/.exec(route)?.[1]
   const section = game ? 'juegos' : friendHandle || chatHandle || friendsTab || linkedRoom || challengeHandle || comparisonHandle || (route === 'salas' || route === 'alianzas' || route === 'torneos') ? 'amigos' : route
+  const [online, setOnline] = useState(() => navigator.onLine)
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine)
+    addEventListener('online', update)
+    addEventListener('offline', update)
+    return () => { removeEventListener('online', update); removeEventListener('offline', update) }
+  }, [])
   const home = route === 'inicio'
   const showCatalog = home || route === 'juegos'
   const list = catalog.filter(([id]) => !available || playable.has(id))
+    .sort((a,b) => a[3].localeCompare(b[3],'es') || a[1].localeCompare(b[1],'es'))
+  useEffect(() => {
+    if (!game || !playable.has(game[0]) || roomMode) return
+    try { localStorage.setItem('ml-last-practice', game[0]) } catch { /* Optional preference */ }
+  }, [game, roomMode])
+  const last = catalog.find(([id]) => {
+    try { return playable.has(id) && localStorage.getItem('ml-last-practice') === id }
+    catch { return false }
+  })
 
   return <div className="shell">
     <a className="skip" href="#contenido" onClick={event => { event.preventDefault(); document.getElementById('contenido')?.focus() }}>Saltar al contenido</a>
@@ -161,27 +178,29 @@ function App() {
     <div className="page">
       <header className="top"><div className="top-label"><img src="/mark.svg" width="27" height="27" alt="" /> <span>MARVELLEAGUE</span></div><a href="#cuenta" className="identity"><UserRound size={16} /><span>{session ? 'Mi cuenta' : 'Invitado'}</span><ChevronRight size={14} /></a></header>
       <main id="contenido" tabIndex={-1}>
+        {!online && <p className="network" role="alert">Sin conexión. Puedes seguir practicando. Las partidas de liga necesitan conexión.</p>}
         {home && <>
           <section className="hero">
             <div className="orbit" aria-hidden="true"><div className="orbit-inner"><span>✦</span></div></div>
             <div className="hero-content">
               <p className="eyebrow"><span className="dot" /> LA LIGA DEL UCM</p>
-              <h1>Tu conocimiento.<br /><em>Tu multiverso.</em></h1>
-              <p>Juega con lo que sabes del Universo Cinematográfico de Marvel y compite en el desafío diario.</p>
-              <div className="hero-actions"><a className="primary" href="#diario"><Zap size={17} /> Desafío diario <ArrowRight size={17} /></a><a className="secondary" href="#juegos">Explorar minijuegos</a></div>
+              <h1>El reto<br /><em>de hoy</em></h1>
+              <p>{session ? 'Una partida puntuable por juego. La liga se renueva a medianoche.' : 'Entra con invitación para competir o practica gratis sin cuenta.'}</p>
+              <div className="hero-actions"><a className="primary" href="#diario"><Zap size={17} /> Jugar al reto de hoy <ArrowRight size={17} /></a><a className="secondary" href="#juegos">Explorar minijuegos</a></div>
             </div>
           </section>
-          {session && player && <PlayerStatus player={player} />}
+          {session && player && <PlayerStatus key={session.user.id} player={player} />}
           <div className="daily-strip"><div className="small-icon"><CalendarDays size={21} /></div><div><strong>Próximo reinicio diario</strong><small>Medianoche de España peninsular</small></div><Countdown /></div>
         </>}
         {showCatalog && <section className="library" aria-labelledby="library-title">
           <div className="section-title"><div><p className="eyebrow">CATÁLOGO</p>{home ? <h2 id="library-title">Minijuegos</h2> : <h1 id="library-title">Minijuegos</h1>}</div>
           <label className="filter"><input type="checkbox" checked={available} onChange={event => setAvailable(event.target.checked)} /> Solo disponibles</label></div>
+          {last && <a className="secondary resume" href={'#juego/' + last[0]}>Volver a {last[1]} <ArrowRight size={16}/></a>}
           <div className="cards">{list.map(([id, title, description, genre]) => {
             const ready = playable.has(id)
             const Icon = icons[catalog.findIndex(item => item[0] === id) % icons.length]
-            const body = <><div className="card-top"><span className="card-icon"><Icon size={25} /></span><span>{genre}</span></div><h3>{title}</h3><p>{description}</p><div className="card-footer">{ready ? 'Jugar' : 'Pendiente'}{ready && <ArrowRight size={17} />}</div></>
-            return ready ? <a key={id} className="card" href={`#juego/${id}`}>{body}</a> : <article key={id} className="card pending">{body}</article>
+            const body = <><div className="card-top"><span className="card-icon"><Icon size={25} /></span><span>{genre}</span></div><h3>{title}</h3><p>{description}</p><div className="card-footer">{ready ? id === 'boss-battle' || id === 'last-standing' ? 'Sala privada' : 'Jugar · Práctica' : 'Faltan imágenes autorizadas'}{ready && <ArrowRight size={17} />}</div></>
+            return ready ? <a key={id} className="card" data-genre={genre} href={`#juego/${id}`}>{body}</a> : <article key={id} className="card pending">{body}</article>
           })}</div>
         </section>}
         {game && playable.has(game[0]) && <><a href="#juegos" className="back"><ArrowLeft size={17} /> Minijuegos</a><h1>{game[1]}</h1><p className="intro">{game[2]} · {roomMode ? 'Sala privada' : 'Práctica'}</p>{roomMode ? session ? <Rooms key={session.user.id + roomMode} playerId={session.user.id} initialMode={roomMode} /> : <section className="panel game-panel"><p>Inicia sesión con tu invitación para jugar en una sala privada.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section> : <Practice key={game[0]} game={game[0] as GameId} />}</>}

@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "typecheck": "tsc",
     "test": "vitest run --configLoader native tests/engine.test.mts",
+    "test:variety": "node scripts/variety.mjs",
     "test:db": "node --test tests/database.integration.mjs",
     "test:e2e": "playwright test",
     "check:supabase": "node scripts/check-supabase.mjs",

@@ -115,3 +115,14 @@ Estado al 11 de diciembre de 2026. Se continuó el proyecto existente. Las migra
 - Supabase remoto: las funciones `ml_check_registration_invite`, `ml_save_profile` y `ml_social_board` no existen (PGRST202). Hasta aplicar las migraciones 023 a 028 no se pueden crear cuentas nuevas ni guardar perfiles. No se aplicaron por falta de `MARVELLEAGUE_DB_URL`.
 - Pendiente en Supabase Auth: añadir la URL publicada a Site URL y Redirect URLs, y desactivar la confirmación por correo (`mailer_autoconfirm` sigue en `false`). El botón «Continuar con Google» aparece aunque el proveedor está desactivado.
 - El proyecto Vercel `marvel_league` (https://marvelleague.vercel.app) no se modificó. Despliega otro repositorio, `angelnunoo/marvel_league`, con una versión del 13 de diciembre que incluye archivos y migraciones (`202612130023` a `027`) ausentes en este.
+
+## Unión de los dos repositorios · 17 de diciembre de 2026
+
+Rama `unir-codigos`: une `angelnunoo/marvel_league` (13 de diciembre) con este repositorio sobre su base común del 11 de diciembre.
+
+- Recuperado del otro repositorio: banco compartido de práctica para Quiz, Survival, Speedrun y Verdadero o falso, fichas y alias nuevos, práctica de invitado que sobrevive a una recarga, récords locales, archivo de Guesser, corrección de respuestas del archivo en servidor, resumen mensual de todos los modos, orden del catálogo, «Volver a» el último juego, estilos y Google oculto salvo `VITE_GOOGLE_ENABLED=true`.
+- Descartado: el segundo sistema de duelos y panel social (`202612130023` y `027`, `ml_challenge`, `ml_circle`, `ml_duel_feed`, `e2e/connected.spec.ts`). Se conserva el de `202612140023` a `028`. Siguen disponibles en el repositorio original.
+- Migraciones renumeradas, nunca aplicadas en remoto: `202612170029_story_bank`, `030_archive` y `031_summary`. Pendientes en Supabase: 023 a 031.
+- Las entradas fechadas en DECISIONS.md y TESTING.md procedentes del 13 de diciembre mencionan el sistema descartado y sus pruebas.
+- Con Node 24: ESLint, TypeScript, build, 7 pruebas Vitest, integración PostgreSQL local (incluye 029 a 031) y 68 pruebas Playwright. Supabase real sin cambios.
+- Ensayo antes de aplicar: `npm run check:supabase -- --rehearse-upgrade`. Aplicación: `npm run check:supabase -- --upgrade`.

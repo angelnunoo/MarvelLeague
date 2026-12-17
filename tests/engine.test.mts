@@ -42,6 +42,9 @@ import { emojiRounds, acceptsEmojiAnswer } from '../src/content/emoji'
 import { buildDraft, buildGrid, solveAssignments } from '../src/content/grid'
 import { contentGames, contentRounds } from '../src/content/trivia'
 import { quizRounds } from '../src/content/quiz'
+import { groups } from '../src/Connections'
+import { identify, characters } from '../src/content/catalogue'
+import { bank, practiceRounds, sharedGames, size } from '../src/content/bank'
 
 test('Guesser distingue exactas, parciales y ordinales y limita la puntuación', () => {
   assert.equal(compareSet(['a', 'b'], ['b', 'a']), 'exact')
@@ -55,6 +58,24 @@ test('Guesser distingue exactas, parciales y ordinales y limita la puntuación',
   assert.equal(guesserCells(thor, ironMan).at(-1)?.[1], 'down')
   assert.equal(guesserScore(3, 1), 670)
   assert.equal(guesserScore(100, 8), 0)
+})
+
+test('Nuevas fichas verificadas aparecen en Guesser, Emoji y Quiz sin comparar vacíos', () => {
+  const added = ['kate-bishop', 'ms-marvel', 'moon-knight']
+  assert.ok(added.every(id => characters.some(character => character.id === id)))
+  const kate = characters.find(character => character.id === 'kate-bishop')!
+  const kamala = characters.find(character => character.id === 'ms-marvel')!
+  assert.equal(identify(characters, 'Caballero Luna')?.id, 'moon-knight')
+  assert.equal(guesserCells(kate, kamala)[1][1], 'unknown')
+  for (const [day, difficulty] of [[1, 'Fácil'], [3, 'Media'], [12, 'Difícil'], [20, 'Experto']] as const) {
+    const emoji = emojiRounds(`${day}:new-catalogue`, difficulty)
+    assert.equal(emoji.length, 5)
+    assert.ok(emoji.every(round => round.options.filter(option => acceptsEmojiAnswer(round, option)).length === 1))
+  }
+  const quiz = practiceRounds('quiz', 'new-catalogue', 'Media', [])
+  assert.equal(quiz.length, 10)
+  assert.equal(new Set(quiz.map(question => question.solution)).size, quiz.length)
+  assert.ok(quiz.every(question => question.source && question.explanation))
 })
 
 test('365 semillas y cuatro dificultades respetan las reglas de los nuevos juegos', () => {
@@ -97,7 +118,7 @@ test('365 semillas y cuatro dificultades respetan las reglas de los nuevos juego
 })
 test('Emoji limita pistas y alternativas a las obras marcadas como vistas', () => {
   const watched = new Set(['Captain America: Civil War','Thor','Iron Man','Guardians of the Galaxy','Black Panther'])
-  const allowed = new Set(['Spider-Man','Thor','Iron Man','Rocket','Black Panther','Guardians of the Galaxy','Drax','Nova Corps'])
+  const allowed = new Set(['Spider-Man','Thor','Iron Man','Rocket','Black Panther','Guardians of the Galaxy','Guardianes de la Galaxia','Drax','Nova Corps'])
   assert.deepEqual(emojiRounds('insuficiente','Media',new Set(['Thor'])), [])
   const rounds = emojiRounds('compatible','Media',watched)
   assert.equal(rounds.length,5)

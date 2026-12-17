@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { characterPool, normalizeAnswer, type Difficulty } from './content/catalogue'
+import { characterPool, identify, type Difficulty } from './content/catalogue'
 import { randomFrom } from './engine'
 import { guesserScore } from './Guesser'
 
@@ -24,7 +24,7 @@ export function WhoAmI({ seed, difficulty, reset }: { seed: string; difficulty: 
   function submit(event: FormEvent) {
     event.preventDefault()
     if (!text.trim()) return
-    const correct = [target.name, target.alias].some(name => normalizeAnswer(name) === normalizeAnswer(text))
+    const correct = identify(pool, text)?.id === target.id
     setWon(correct)
     setText('')
     if (correct) setFeedback(`¡Acertaste! El personaje era ${target.name}.`)

@@ -67,6 +67,17 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     for (const migration of ['202612140024_narrative_quiz.sql','202612140025_guesser_rotation.sql']) {
       await db.exec(await readFile(new URL('../supabase/migrations/' + migration, import.meta.url), 'utf8'))
     }
+    // Banco de historia, archivo y resumen; la importación debe poder repetirse.
+    for (const migration of ['202612170029_story_bank.sql','202612170030_archive.sql','202612170031_summary.sql','202612170029_story_bank.sql']) {
+      await db.exec(await readFile(new URL('../supabase/migrations/' + migration, import.meta.url), 'utf8'))
+    }
+    const [stories] = await sql(`
+      select count(*) as total, bool_and(b.question - array['answer','prompt','options'] = '{}'::jsonb) as clean
+      from marvelleague.daily_question_bank b join marvelleague.story_bank s on b.question->>'prompt' = s.item->>'prompt'
+      where b.game in ('survival','speedrun')
+    `)
+    assert.equal(Number(stories.total),48)
+    assert.equal(stories.clean,true)
     const practiceBank = JSON.parse(await readFile(new URL('../src/content/quiz.json', import.meta.url),'utf8'))
     const dailyBank = await sql('select item from marvelleague.narrative_quiz_bank order by id')
     assert.deepEqual(dailyBank.map(row => row.item),practiceBank.sort((a,b) => a.id.localeCompare(b.id)))
@@ -166,7 +177,7 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     const [leader] = await sql('select * from public.ml_ranking()')
     assert.equal(leader.handle, 'Beta')
     assert.equal(Number(leader.points), 1000)
-    assert.deepEqual(await sql('select public.ml_player_summary() as summary'), [{ summary: { handle: 'Beta', points: 1000, completedToday: true, friends: 0 } }])
+    assert.deepEqual(await sql('select public.ml_player_summary() as summary'), [{ summary: { handle: 'Beta', points: 2000, completedToday: true, friends: 0 } }])
     await assume(ids[0], 'aal2')
     const [{ secondToken }] = await sql('select public.ml_create_invite() as "secondToken"')
     await assume(ids[2])
@@ -261,6 +272,29 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     await sql('select marvelleague.prepare_guesser(marvelleague.madrid_day(now()))')
     const [{ target }] = await sql('select target from marvelleague.guesser_days where day = marvelleague.madrid_day(now())')
     await assume(ids[1])
+    await db.exec("reset role")
+    const past = '2020-01-01'
+    await sql('select marvelleague.prepare_quiz($1::date)',[past])
+    await sql('select marvelleague.prepare_guesser($1::date)',[past])
+    const [{ historical }] = await sql('select target as historical from marvelleague.guesser_days where day=$1',[past])
+    await assume(ids[1])
+    const old = async (date,tried=[]) => (await sql('select public.ml_guesser_archive($1,$2,1) as value',[date,tried]))[0].value
+    await assert.rejects(old(day),/anteriores/)
+    const opened = await old(past)
+    assert.equal(opened.finished,false)
+    assert.equal(opened.target,undefined)
+    await assert.rejects(old(past,[historical,historical]),/Historial/)
+    const solved = await old(past,[historical])
+    assert.equal(solved.points,0)
+    assert.equal(solved.finished,true)
+    const [{ items }] = await sql("select public.ml_daily_archive('quiz',$1) as items",[past])
+    assert.equal(items.length,10)
+    for (const [i,q] of items.entries()) {
+      assert.deepEqual(Object.keys(q).sort(),['options','prompt'])
+      const responses = await Promise.all(q.options.map(option=>sql("select public.ml_archive_check('quiz',$1,$2,$3) as ok",[past,i,option])))
+      assert.equal(responses.filter(rows=>rows[0].ok).length,1)
+    }
+    await assert.rejects(sql("select public.ml_archive_check('quiz',$1,0,'test')",[day]),/anteriores/)
     const guess = (command, character = null, attempts = null) =>
       sql('select public.ml_guesser_daily($1,$2,$3,$4) as state', [command,day,attempts,character]).then(rows => rows[0].state)
     const initial = await guess('state')

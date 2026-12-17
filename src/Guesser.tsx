@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react'
+import { readPractice, savePractice, PersonalBest } from './practiceSave'
+import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowDown, ArrowUp, Check, CircleHelp, Minus, X } from 'lucide-react'
-import { characters, characterPool, normalizeAnswer, type Character, type Difficulty } from './content/catalogue'
+import { characters, characterPool, namesOf, normalizeAnswer, type Character, type Difficulty } from './content/catalogue'
 import { randomFrom } from './engine'
 
 export function compareSet(guess: string[], answer: string[]) {
@@ -13,14 +14,14 @@ export function compareSet(guess: string[], answer: string[]) {
 const statusText = { exact: 'Coincidencia exacta', partial: 'Coincidencia parcial', miss: 'Sin coincidencia', unknown: 'Dato sin verificar', up: 'El objetivo es mayor', down: 'El objetivo es menor' }
 export type CellStatus = keyof typeof statusText
 const labels = ['Género', 'Especie', 'Continuidad', 'Afiliaciones registradas', 'Atributos', 'Papel', 'Primera aparición', 'Fase', 'Año']
-const ordinal = (guess: number, target: number): CellStatus => target === guess ? 'exact' : target > guess ? 'up' : 'down'
-const scalar = (guess: string, target: string): CellStatus => guess === target ? 'exact' : 'miss'
-const title = (values: string[]) => values.join(' · ') || 'Sin ficha'
+const ordinal = (guess: number, target: number): CellStatus => Number.isFinite(guess) && Number.isFinite(target) ? target === guess ? 'exact' : target > guess ? 'up' : 'down' : 'unknown'
+const scalar = (guess: string, target: string): CellStatus => !guess || !target ? 'unknown' : guess === target ? 'exact' : 'miss'
+const title = (values: string[]) => values.join(' · ') || 'Dato desconocido'
 
 export function guesserCells(guess: Character, target: Character): [string, CellStatus][] {
   return [
-    [guess.gender, scalar(guess.gender, target.gender)],
-    [guess.species, scalar(guess.species, target.species)],
+    [guess.gender || 'Dato desconocido', scalar(guess.gender, target.gender)],
+    [guess.species || 'Dato desconocido', scalar(guess.species, target.species)],
     ['UCM principal', 'exact'],
     [title(guess.teams), compareSet(guess.teams, target.teams)],
     [title(guess.skills), compareSet(guess.skills, target.skills)],
@@ -37,12 +38,17 @@ export function Guesser({ seed, difficulty, reset, watched }: { seed: string; di
   const visible = characters.filter(item => !watched || item.works.every(work => watched.has(work)))
   const pool = characterPool(difficulty).filter(item => visible.includes(item))
   const target = pool[Math.floor(randomFrom(seed)() * pool.length)]
+  const [saved] = useState(()=>readPractice('guesser'))
   const [query, setQuery] = useState('')
-  const [guesses, setGuesses] = useState<Character[]>([])
-  const [hints, setHints] = useState(0)
+  const [guesses, setGuesses] = useState<Character[]>(()=>[...new Set(saved?.ids)].flatMap(id=>visible.filter(c=>c.id===id)))
+  const [hints, setHints] = useState(saved?.hints ?? 0)
   const [message, setMessage] = useState('')
   const [ended, setEnded] = useState(false)
-  const won = guesses.some(guess => guess.id === target.id)
+  const won = guesses.some(guess => guess.id === target?.id)
+  const filtered = !!watched
+  useEffect(() => {
+    savePractice('guesser', won || ended ? null : { seed, difficulty, filtered, ids: guesses.map(item => item.id), hints })
+  }, [seed, difficulty, filtered, guesses, hints, won, ended])
   const matching = visible.filter(item => !guesses.includes(item) && [item.name, item.alias].some(value => normalizeAnswer(value).includes(normalizeAnswer(query))))
   if (!target || (watched && pool.length < 3)) return <section className="panel game-panel"><h2>Faltan obras vistas</h2><p>Marca más películas o series para obtener al menos tres personajes compatibles en esta dificultad.</p></section>
   const availableHints = [`Debutó en la fase ${target.phase}.`, `Primera aparición: ${target.debut}.`]
@@ -58,6 +64,7 @@ export function Guesser({ seed, difficulty, reset, watched }: { seed: string; di
       setMessage('Selecciona un personaje nuevo del catálogo.')
       return
     }
+    if (won) return
     setGuesses([...guesses, candidate])
     setQuery('')
     setMessage(candidate.id === target?.id ? `¡Acertaste! El personaje era ${target.name}.` : `Intento ${guesses.length + 1} registrado.`)
@@ -67,7 +74,7 @@ export function Guesser({ seed, difficulty, reset, watched }: { seed: string; di
     <div className="game-top"><div><p className="eyebrow">PERSONAJE SECRETO</p><h2>¿Quién es?</h2></div><strong className="game-score">{ended ? 0 : guesserScore(guesses.length - Number(won), hints)} pts de práctica</strong></div>
     {!won && !ended && <form className="game-form" onSubmit={submit}>
       <label>Personaje o alias<input value={query} onChange={event => setQuery(event.target.value)} list="guesser-characters" autoComplete="off" required /></label>
-      <datalist id="guesser-characters">{matching.map(item => <option key={item.id} value={item.name}>{item.alias}</option>)}</datalist>
+      <datalist id="guesser-characters">{matching.map(item => <option key={item.id} value={item.name}>{namesOf(item).slice(1).join(" · ")}</option>)}</datalist>
       <button className="primary">Comparar</button>
     </form>}
     {!won && !ended && <div className="friends-actions">
@@ -76,6 +83,7 @@ export function Guesser({ seed, difficulty, reset, watched }: { seed: string; di
     </div>}
     {hints > 0 && <ul className="game-hints">{availableHints.slice(0, hints).map(hint => <li key={hint}>{hint}</li>)}</ul>}
     <p role="status">{message}</p>
+    {won && <p><PersonalBest game="guesser" difficulty={difficulty} score={guesserScore(guesses.length - 1, hints)} /></p>}
     {(won || ended) && <button onClick={reset}>Jugar de nuevo</button>}
     <Comparison rows={[...guesses].reverse().map(guess => ({ id: guess.id, name: guess.name, cells: guesserCells(guess, target) }))} />
   </section>

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { characters, normalizeAnswer, type Difficulty } from './content/catalogue'
+import { characters, identify, type Difficulty } from './content/catalogue'
 import { buildDraft, buildGrid, solveAssignments } from './content/grid'
 
 export function TeamPuzzle({ game, seed, difficulty, reset }: { game: 'grid' | 'draft'; seed: string; difficulty: Difficulty; reset: () => void }) {
@@ -18,7 +18,7 @@ export function TeamPuzzle({ game, seed, difficulty, reset }: { game: 'grid' | '
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    const candidate = characters.find(item => [item.name, item.alias].some(name => normalizeAnswer(name) === normalizeAnswer(entry)))
+    const candidate = identify(characters, entry)
     if (!candidate || Object.values(filled).includes(candidate.id)) {
       setFeedback('Selecciona un personaje del catálogo que todavía no hayas usado.')
       return

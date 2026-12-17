@@ -1,7 +1,11 @@
 import { normalizeAnswer, tierFor, type Difficulty } from './catalogue'
 import { randomFrom, shuffle } from '../engine'
 
-const entries = [
+export const entries = [
+  ['Equipo', 'Vengadores', 'Avengers', ['🛡️','🔨','🦾','🏹','🗽'], 'Defienden Nueva York en la fase 1.', 0],
+  ['Equipo', 'Guardianes de la Galaxia', 'Guardians of the Galaxy', ['🦝','🌳','🎧','🚀','👥'], 'El grupo de Peter Quill.', 1],
+  ['Equipo', 'S.H.I.E.L.D.', 'SHIELD', ['🦅','🕵️','👁️','🚁'], 'Agencia dirigida por Nick Fury en The Avengers.', 2],
+  ['Acontecimiento', 'Incidente de Stuttgart', 'Enfrentamiento en Stuttgart', ['🇩🇪','🐍','🧎','🛡️'], 'Loki exige que la multitud se arrodille.', 3],
   ['Personaje', 'Spider-Man', 'Peter Parker', ['🕷️', '🕸️', '🏙️'], 'Debuta con Tom Holland en Civil War.', 0],
   ['Personaje', 'Thor', 'Thor Odinson', ['🔨', '⚡', '🌈'], 'Su primera película lleva su nombre.', 0],
   ['Personaje', 'Iron Man', 'Tony Stark', ['🦾', '🔴', '⚙️'], 'Abre la primera fase del UCM.', 0],
@@ -18,12 +22,13 @@ const entries = [
   ['Acontecimiento', 'El Chasquido', 'El Chasquido de Thanos', ['🫰', '💎', '🌫️'], 'Ocurre al final de Infinity War.', 2],
   ['Acontecimiento', 'Batalla de Wakanda', 'Battle of Wakanda', ['🐈‍⬛', '🛡️', '🌾', '⚔️'], 'Tiene lugar en Infinity War.', 3],
   ['Personaje', 'Drax', 'Drax el Destructor', ['🔪', '🔪', '🪐'], 'Integrante de los Guardianes interpretado por Dave Bautista.', 3],
-  ['Equipo', 'Vengadores', 'Avengers', ['🅰️', '🛡️', '🗽', '🤝'], 'El equipo se reúne en la batalla de Nueva York.', 1],
   ['Equipo', 'Nova Corps', 'Cuerpo Nova', ['🌟', '🛂', '🪐', '🚓'], 'El equipo tiene su sede en Xandar.', 3],
   ['Personaje', 'Kate Bishop', 'Kate', ['🏹', '💜', '🐕', '🎄'], 'Se convierte en la aliada de Clint Barton.', 2],
 ] as const
 
 const evidence: Record<string, string> = {
+  Vengadores:'The Avengers', 'Guardianes de la Galaxia':'Guardians of the Galaxy',
+  'S.H.I.E.L.D.':'The Avengers', 'Incidente de Stuttgart':'The Avengers',
   'Spider-Man': 'Captain America: Civil War', Thor: 'Thor', 'Iron Man': 'Iron Man',
   Rocket: 'Guardians of the Galaxy', 'Black Panther': 'Black Panther',
   'Guardians of the Galaxy': 'Guardians of the Galaxy', 'Doctor Strange': 'Doctor Strange',
@@ -31,7 +36,7 @@ const evidence: Record<string, string> = {
   'Moon Knight': 'Moon Knight', 'Agatha All Along': 'Agatha All Along',
   'Batalla de Nueva York': 'The Avengers', 'El Chasquido': 'Avengers: Infinity War',
   'Batalla de Wakanda': 'Avengers: Infinity War', Drax: 'Guardians of the Galaxy',
-  Vengadores: 'The Avengers', 'Nova Corps': 'Guardians of the Galaxy', 'Kate Bishop': 'Hawkeye',
+  'Nova Corps': 'Guardians of the Galaxy', 'Kate Bishop': 'Hawkeye',
 }
 
 export function emojiRounds(seed: string, difficulty: Difficulty, watched?: ReadonlySet<string>) {
@@ -63,5 +68,6 @@ export function emojiRounds(seed: string, difficulty: Difficulty, watched?: Read
 }
 
 export function acceptsEmojiAnswer(round: { answer: string; alias: string }, value: string) {
-  return [round.answer, round.alias].some(answer => normalizeAnswer(answer) === normalizeAnswer(value))
+  const extra: Record<string,string[]> = { 'Spider-Man':['Spiderman','Hombre Araña'], 'Iron Man':['Ironman','Hombre de Hierro'], Vengadores:['Los Vengadores','The Avengers'], 'Guardianes de la Galaxia':['Los Guardianes de la Galaxia'], 'El Chasquido':['Chasquido','The Snap'] }
+  return [round.answer, round.alias,...(extra[round.answer] ?? [])].some(answer => normalizeAnswer(answer) === normalizeAnswer(value))
 }

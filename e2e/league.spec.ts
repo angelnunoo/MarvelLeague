@@ -271,6 +271,11 @@ test('la PWA muestra su página sin conexión', async ({ page, context }) => {
   expect((await manifest.json()).display).toBe('standalone')
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
   await page.reload()
+  const cached=await page.evaluate(async () => {
+    const keys=await caches.keys()
+    return (await Promise.all(keys.map(async key=>(await (await caches.open(key)).keys()).map(r=>new URL(r.url).pathname)))).flat().sort()
+  })
+  expect(cached).toEqual(['/mark.svg','/offline.html'])
   await context.setOffline(true)
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Estás sin conexión' })).toBeVisible()
@@ -320,12 +325,18 @@ test('Guesser conserva intentos, anuncia las pistas y aplica la penalización', 
 test('Emoji completa cinco rondas y permite escribir', async ({ page }, testInfo) => {
   if (testInfo.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 720 })
   await page.goto('/#juego/emoji')
-  await page.getByLabel('Escribir la respuesta').check()
-  await page.getByLabel('Tu respuesta').fill('respuesta incorrecta de prueba')
-  await page.getByRole('button', { name: 'Responder', exact: true }).click()
-  await expect(page.getByRole('status')).toContainText('La respuesta era')
-  await page.getByLabel('Escribir la respuesta').uncheck()
-  for (let index = 0; index < 4; index++) await page.locator('.choices button').first().click()
+  for (let index = 0; index < 5; index++) await page.locator('.choices button').first().click()
+  await expect(page.getByRole('heading', { name: /Partida terminada/ })).toBeVisible()
+})
+
+test('Emoji pide respuesta escrita en difícil', async ({ page }) => {
+  await page.goto('/#juego/emoji')
+  await page.getByLabel('Dificultad').selectOption({ label: 'Difícil' })
+  for (let index = 0; index < 5; index++) {
+    await page.getByLabel('Tu respuesta').fill(`respuesta incorrecta ${index}`)
+    await page.getByRole('button', { name: 'Responder', exact: true }).click()
+    if (index < 4) await expect(page.getByRole('status')).toContainText('La respuesta era')
+  }
   await expect(page.getByRole('heading', { name: /Partida terminada/ })).toBeVisible()
   await expect(page.locator('.social-list li')).toHaveCount(5)
 })

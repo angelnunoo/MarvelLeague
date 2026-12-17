@@ -126,7 +126,7 @@ export function Account({ session, recovery, finishRecovery, player, profileLoad
       {!session && !recovery && <>
         {mode !== 'login' && <button onClick={() => { setMessage(''); setMode('login') }}>Iniciar sesión</button>}
         {mode !== 'register' && <button onClick={() => { setMessage(''); setMode('register') }}>Crear cuenta</button>}
-        {mode === 'login' && <button onClick={async () => { const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } }); if (error) setMessage(error.message) }}>Continuar con Google</button>}
+        {import.meta.env.VITE_GOOGLE_ENABLED === 'true' && mode === 'login' && <button onClick={async () => { const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/' } }); if (error) setMessage(error.message) }}>Continuar con Google</button>}
         {mode !== 'reset' && <button onClick={() => { setMessage(''); setMode('reset') }}>He olvidado mi contraseña</button>}
       </>}
     </div>
