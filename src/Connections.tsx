@@ -1,3 +1,4 @@
+import { Verdict } from './Verdict'
 import { useState } from 'react'
 import { randomFrom, shuffle } from './engine'
 import { buildConnections } from './content/connections'
@@ -38,7 +39,7 @@ export function Connections({ seed, reset }: { seed: string; reset: () => void }
       }}>{tile}</button>)}</div>
       <div className="account-actions"><button onClick={() => setSelected([])} disabled={selected.length === 0}>Limpiar selección</button><button className="primary" onClick={submit} disabled={selected.length !== 4}>Comprobar grupo</button></div>
     </>}
-    <p role="status">{message}</p>
+    <Verdict text={message} />
     {over && <button onClick={reset}>Volver a jugar</button>}
   </>
 }

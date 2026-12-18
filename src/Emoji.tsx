@@ -1,3 +1,4 @@
+import { Verdict } from './Verdict'
 import { readPractice, savePractice, PersonalBest } from './practiceSave'
 import { useEffect, useState, type FormEvent } from 'react'
 import { CircleHelp, RotateCcw } from 'lucide-react'
@@ -57,6 +58,6 @@ export function Emoji({ seed, difficulty, reset, watched }: { seed: string; diff
       </div></li>)}</ol>
       <button onClick={reset}><RotateCcw size={16} /> Volver a jugar</button>
     </>}
-    <p role="status">{feedback}</p>
+    <Verdict text={feedback} turn={index} />
   </section>
 }

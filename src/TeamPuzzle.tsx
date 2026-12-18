@@ -1,3 +1,4 @@
+import { Verdict } from './Verdict'
 import { useState, type FormEvent } from 'react'
 import { characters, identify, type Difficulty } from './content/catalogue'
 import { buildDraft, buildGrid, solveAssignments } from './content/grid'
@@ -52,6 +53,6 @@ export function TeamPuzzle({ game, seed, difficulty, reset }: { game: 'grid' | '
       <datalist id="team-characters">{characters.filter(item => !Object.values(filled).includes(item.id)).map(item => <option key={item.id} value={item.name}>{item.alias}</option>)}</datalist>
       <button className="primary">Añadir</button>
     </form> : <><h3>{won ? '¡Equipo completo!' : 'Intentos agotados'}</h3><button onClick={reset}>Jugar de nuevo</button></>}
-    <p role="status">{feedback}</p>
+    <Verdict text={feedback} />
   </section>
 }

@@ -245,3 +245,11 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - Comprobado en marvelleague-dev (solo lectura): 3 tareas pg_cron activas, 0 fallos, retos y Guesser preparados hasta el 25 de diciembre.
 - Rediseño: capa `vivid.css`, inicio con acceso a Mis películas y carrusel de personajes, minijuegos agrupados por género.
 - Verificado en local: ESLint y build correctos, 8/8 Vitest, integración PostgreSQL local 1/1, 74/74 Playwright. Sin publicar.
+
+## Preguntas, respuestas y aviso de resultado · 18 de diciembre
+
+- Higher or Lower indica la película (título en español) y redacta la comparación; Timeline muestra el título en español.
+- Corregido: la frase «inevitable» es de Endgame; en «¿quién falta?» de Wakanda ya no salen como opción falsa otros defensores; «¿en qué título salen ambos?» excluye películas donde también aparecen; sucesos con sujeto y «Orgocorp»; fichas de apariciones y equipo ampliadas; Grid no cuenta como «no humano» a quien no tiene especie registrada.
+- Aviso de acierto o fallo grande, en verde o rojo, en todos los minijuegos.
+- Revisión hecha a mano; no garantiza que no quede ningún error. El banco del reto diario en el servidor no se ha cambiado (requiere una migración nueva).
+- Verificado en local: ESLint, build, 8/8 Vitest, integración PostgreSQL local 1/1, 74/74 Playwright. Sin publicar.

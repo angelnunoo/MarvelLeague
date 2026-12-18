@@ -6,9 +6,9 @@ import { getScope, inScope, NotEnough } from './scope.ts'
 export const connectionGroups: { title: string; members: string[] }[] = [
   { title: 'Guardianes de la Galaxia', members: ['Star-Lord', 'Gamora', 'Drax', 'Rocket', 'Groot', 'Mantis', 'Nebula', 'Adam Warlock'] },
   { title: 'Vengadores de 2012', members: ['Iron Man', 'Captain America', 'Thor', 'Hulk', 'Black Widow', 'Hawkeye'] },
-  { title: 'De Wakanda', members: ['Black Panther', 'Shuri', 'Okoye', 'Nakia', 'M’Baku', 'Killmonger'] },
+  { title: 'Personajes de Wakanda', members: ['Black Panther', 'Shuri', 'Okoye', 'Nakia', 'M’Baku', 'Killmonger'] },
   { title: 'Maestros de las artes místicas', members: ['Doctor Strange', 'Wong', 'Ancient One', 'Mordo', 'Kaecilius'] },
-  { title: 'De Asgard', members: ['Thor', 'Loki', 'Odin', 'Heimdall', 'Hela', 'Valkyrie'] },
+  { title: 'Personajes de Asgard', members: ['Thor', 'Loki', 'Odin', 'Heimdall', 'Hela', 'Valkyrie'] },
   { title: 'Villano principal de una película de Iron Man', members: ['Obadiah Stane', 'Whiplash', 'Aldrich Killian', 'Justin Hammer'] },
   { title: 'Eternos', members: ['Sersi', 'Ikaris', 'Thena', 'Kingo', 'Ajak'] },
   { title: 'Gemas del Infinito', members: ['Gema del Tiempo', 'Gema de la Mente', 'Gema del Alma', 'Gema del Poder', 'Gema de la Realidad', 'Gema del Espacio'] },

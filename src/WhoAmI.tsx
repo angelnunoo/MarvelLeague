@@ -1,3 +1,4 @@
+import { Verdict } from './Verdict'
 import { useState, type FormEvent } from 'react'
 import { characterPool, identify, type Difficulty } from './content/catalogue'
 import { randomFrom } from './engine'
@@ -44,6 +45,6 @@ export function WhoAmI({ seed, difficulty, reset }: { seed: string; difficulty: 
       <form className="game-form" onSubmit={submit}><label>Personaje o alias<input value={text} onChange={event => setText(event.target.value)} required /></label><button className="primary">Responder</button></form>
       {revealed < levels.length && <button className="hint-button" onClick={() => setRevealed(revealed + 1)}>Mostrar siguiente pista</button>}
     </> : <button onClick={reset}>Jugar de nuevo</button>}
-    <p role="status">{feedback}</p>
+    <Verdict text={feedback} />
   </section>
 }

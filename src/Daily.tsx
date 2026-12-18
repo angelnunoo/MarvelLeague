@@ -1,3 +1,4 @@
+import { Verdict } from './Verdict'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Archive, CalendarDays } from 'lucide-react'
 import { supabase } from './supabase'
@@ -90,7 +91,7 @@ function DailyAttempt({ game }: { game: string }) {
       <ChallengeReport key={game + state.day + state.index} game={game} day={state.day} round={state.index} />
     </> : <h2>{!supabase ? 'Supabase sin configurar' : busy ? 'Abriendo el desafío…' : 'Diario no disponible'}</h2>}
     {message && <button disabled={busy} onClick={()=>{setBusy(true);setRetry(n=>n+1)}}>Recuperar partida</button>}
-    <p role="status">{message || (state?.previousCorrect === undefined ? '' : state.previousCorrect ? '¡Correcto!' : 'Respuesta incorrecta.')}</p>
+    <Verdict text={message || (state?.previousCorrect === undefined ? '' : state.previousCorrect ? '¡Correcto!' : 'Respuesta incorrecta.')} turn={state?.index} />
   </section>
 }
 

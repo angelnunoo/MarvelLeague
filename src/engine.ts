@@ -2,6 +2,7 @@ import type { GameId } from './catalog'
 import { films } from './films.ts'
 import { sequences } from './content/sequences.ts'
 import { need, scopedFilms, inScope } from './content/scope.ts'
+import { spanishTitle } from './content/titles.ts'
 
 export const madridDay = (date: Date) => new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -43,14 +44,14 @@ export function questions(game: GameId, random: () => number): Question[] {
   if (game === 'higher-lower') {
     // Siete comparaciones de sucesos de una misma película y tres de estrenos.
     const seenFilms = scopedFilms()
-    const story = shuffle(sequences.filter(item => inScope(item.work)), random).slice(0, 7).map(({ events }) => {
+    const story = shuffle(sequences.filter(item => inScope(item.work)), random).slice(0, 7).map(({ work, events }) => {
       const [first, second] = shuffle(events.map((_, index) => index), random)
-      return { prompt: `¿«${events[first]}» ocurre antes o después de «${events[second]}»?`, options: ['Antes', 'Después'], answer: first < second ? 'Antes' : 'Después' }
+      return { prompt: `En «${spanishTitle(work)}», ¿cuándo ocurre «${events[first]}»: antes o después de «${events[second]}»?`, options: ['Antes', 'Después'], answer: first < second ? 'Antes' : 'Después' }
     })
     const picked = shuffle(seenFilms, random).slice(0, 6)
     const releases = [0, 2, 4].filter(index => index + 1 < picked.length).map(index => {
       const [[title, date], [other, otherDate]] = [picked[index], picked[index + 1]]
-      return { prompt: `¿Cuándo se estrenó ${title} respecto a ${other}?`, options: ['Antes', 'Después'], answer: date < otherDate ? 'Antes' : 'Después' }
+      return { prompt: `¿«${spanishTitle(title)}» se estrenó antes o después que «${spanishTitle(other)}»?`, options: ['Antes', 'Después'], answer: date < otherDate ? 'Antes' : 'Después' }
     })
     return need(shuffle([...story, ...releases], random), 3)
   }

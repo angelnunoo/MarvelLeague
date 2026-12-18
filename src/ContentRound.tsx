@@ -1,3 +1,4 @@
+import { Verdict } from './Verdict'
 import { useState } from 'react'
 import { RotateCcw } from 'lucide-react'
 import type { GameId } from './catalog'
@@ -35,6 +36,6 @@ export function ContentRound({ game, seed, difficulty, reset, watched }: {
       </div></li>)}</ol>}
       <button onClick={reset}><RotateCcw size={16} /> Volver a jugar</button>
     </>}
-    <p role="status">{feedback}</p>
+    <Verdict text={feedback} turn={index} />
   </section>
 }

@@ -82,7 +82,7 @@ export function practiceRounds(game: SharedGame, seed: string, difficulty: Diffi
     const prompt = 'second' in q && random()<0.5 ? '¿Qué estreno llegó antes a EE. UU., '+q.work+' o '+q.second+'?' : q.prompt
     const claim = random()<0.5 ? q.answer : others[0]
     const binary = game==='true-false'
-    return { ...q, solution:q.answer, prompt:binary ? prompt+' · Respuesta propuesta: '+claim : prompt,
+    return { ...q, solution:q.answer, prompt:binary ? prompt+' Alguien responde «'+claim+'». ¿Es verdadero o falso?' : prompt,
       options:binary ? ['Verdadero','Falso'] : shuffle([q.answer,...others],random),
       answer:binary ? (claim===q.answer?'Verdadero':'Falso') : q.answer }
   })

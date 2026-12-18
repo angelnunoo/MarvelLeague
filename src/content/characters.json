@@ -126,7 +126,8 @@
     "works": [
       "Thor",
       "The Avengers",
-      "Avengers: Endgame"
+      "Avengers: Endgame",
+      "Thor: Love and Thunder"
     ],
     "tier": 0,
     "source": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe%3A_Phase_One"
@@ -227,7 +228,9 @@
     "works": [
       "Guardians of the Galaxy",
       "Guardians of the Galaxy Vol. 2",
-      "Avengers: Infinity War"
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Guardians of the Galaxy Vol. 3"
     ],
     "tier": 0,
     "source": "https://movies.disney.com/marvels-guardians-of-the-galaxy"
@@ -252,7 +255,9 @@
     "works": [
       "Guardians of the Galaxy",
       "Guardians of the Galaxy Vol. 2",
-      "Avengers: Infinity War"
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Guardians of the Galaxy Vol. 3"
     ],
     "tier": 2,
     "source": "https://movies.disney.com/marvels-guardians-of-the-galaxy"
@@ -278,7 +283,9 @@
     "works": [
       "Guardians of the Galaxy",
       "Guardians of the Galaxy Vol. 2",
-      "Avengers: Infinity War"
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Guardians of the Galaxy Vol. 3"
     ],
     "tier": 2,
     "source": "https://movies.disney.com/marvels-guardians-of-the-galaxy"
@@ -301,7 +308,11 @@
       "Extensión de ramas"
     ],
     "works": [
-      "Guardians of the Galaxy"
+      "Guardians of the Galaxy",
+      "Guardians of the Galaxy Vol. 2",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Guardians of the Galaxy Vol. 3"
     ],
     "tier": 1,
     "source": "https://movies.disney.com/marvels-guardians-of-the-galaxy"
@@ -327,7 +338,9 @@
     "works": [
       "Guardians of the Galaxy",
       "Guardians of the Galaxy Vol. 2",
-      "Avengers: Infinity War"
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Guardians of the Galaxy Vol. 3"
     ],
     "tier": 3,
     "source": "https://movies.disney.com/marvels-guardians-of-the-galaxy"
@@ -367,7 +380,9 @@
     "debut": "Captain America: Civil War",
     "year": 2016,
     "phase": 3,
-    "teams": [],
+    "teams": [
+      "Vengadores"
+    ],
     "skills": [
       "Fuerza sobrehumana",
       "Combate"
@@ -391,7 +406,9 @@
     "debut": "Captain America: Civil War",
     "year": 2016,
     "phase": 3,
-    "teams": [],
+    "teams": [
+      "Vengadores"
+    ],
     "skills": [
       "Sentido arácnido",
       "Fuerza sobrehumana"
@@ -399,7 +416,10 @@
     "works": [
       "Captain America: Civil War",
       "Spider-Man: Homecoming",
-      "Avengers: Infinity War"
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Spider-Man: Far From Home",
+      "Spider-Man: No Way Home"
     ],
     "tier": 0,
     "source": "https://www.disneyplus.com/explore/articles/marvel-movies-in-order"
@@ -415,7 +435,9 @@
     "debut": "Captain Marvel",
     "year": 2019,
     "phase": 3,
-    "teams": [],
+    "teams": [
+      "Vengadores"
+    ],
     "skills": [
       "Vuelo",
       "Energía",
@@ -635,7 +657,9 @@
       "Estrategia"
     ],
     "works": [
-      "Captain America: The First Avenger"
+      "Captain America: The First Avenger",
+      "Avengers: Infinity War",
+      "Avengers: Endgame"
     ],
     "tier": 2,
     "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_First_Avenger"
@@ -1081,7 +1105,8 @@
       "Espionaje"
     ],
     "works": [
-      "Captain America: Civil War"
+      "Captain America: Civil War",
+      "The Falcon and the Winter Soldier"
     ],
     "tier": 2,
     "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Civil_War"
@@ -1115,7 +1140,7 @@
   {
     "id": "ancient-one",
     "name": "Ancient One",
-    "alias": "Anciano",
+    "alias": "La Anciana",
     "actor": "Tilda Swinton",
     "species": "Humano",
     "gender": "Femenino",
@@ -1152,7 +1177,8 @@
       "Combate"
     ],
     "works": [
-      "Doctor Strange"
+      "Doctor Strange",
+      "Doctor Strange in the Multiverse of Madness"
     ],
     "tier": 3,
     "source": "https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)"
@@ -1847,7 +1873,8 @@
       "Ingeniería"
     ],
     "works": [
-      "Black Panther: Wakanda Forever"
+      "Black Panther: Wakanda Forever",
+      "Ironheart"
     ],
     "tier": 2,
     "source": "https://en.wikipedia.org/wiki/Black_Panther%3A_Wakanda_Forever"

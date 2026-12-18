@@ -1,3 +1,5 @@
+import { spanishTitle } from './content/titles'
+import { Verdict } from './Verdict'
 import { readPractice, savePractice } from './practiceSave'
 import { memoryDeck } from './content/memory'
 import { timelineRound } from './content/sequences'
@@ -127,7 +129,7 @@ function Round({ game, seed, reset }: { game: GameId; seed: string; reset: () =>
 
   return <section className="panel game-panel">
     {game === 'timeline' ? <>
-      <h2>{chronology.release ? 'Orden de estreno' : chronology.work}</h2><p>{chronology.release ? 'Ordena del estreno más antiguo al más reciente. Fechas de EE. UU.' : 'Ordena los sucesos tal como se ven en la película.'}</p>
+      <h2>{chronology.release ? 'Orden de estreno' : spanishTitle(chronology.work)}</h2><p>{chronology.release ? 'Ordena del estreno más antiguo al más reciente. Fechas de EE. UU.' : 'Ordena los sucesos tal como se ven en la película.'}</p>
       <ol className="timeline">{timeline.map((item, position) => <li key={item}><span>{item}</span><button aria-label={`Subir ${item}`} disabled={done || position === 0} onClick={() => move(position, -1)}><ArrowUp size={16} /></button><button aria-label={`Bajar ${item}`} disabled={done || position === timeline.length - 1} onClick={() => move(position, 1)}><ArrowDown size={16} /></button></li>)}</ol>
       {!done && <button className="primary" onClick={() => {
         const correct = timeline.every((item, position) => item === chronology.order[position])
@@ -152,7 +154,7 @@ function Round({ game, seed, reset }: { game: GameId; seed: string; reset: () =>
       <h2>{rounds[index].prompt}</h2>
       <div className="choices">{rounds[index].options.map(option => <button key={option} onClick={() => answer(option)}>{option}</button>)}</div>
     </>}
-    <p role="status">{feedback}</p>
+    <Verdict text={feedback} turn={index + guesses.length} />
     {done && <button onClick={reset}><RotateCcw size={16} /> Volver a jugar</button>}
   </section>
 }

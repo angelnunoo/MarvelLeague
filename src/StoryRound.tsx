@@ -1,3 +1,4 @@
+import { Verdict } from './Verdict'
 import { useEffect, useRef, useState } from 'react'
 import { practiceRounds, size, type SharedGame } from './content/bank'
 import type { Difficulty } from './content/catalogue'
@@ -57,7 +58,7 @@ export function StoryRound({ game,seed,difficulty,watched,reset }: {
       <h2>{round.prompt}</h2>
       <div className="choices" key={round.id}>{round.options.map((value,i)=>
         <button key={value} onClick={()=>answer(value)}><span aria-hidden="true">{'ABCD'[i]}</span>{value}</button>)}</div>
-      <p role="status">{last && (answers[index-1]===last.answer?'✓ Acierto':'× Fallo · '+last.answer)}</p>
+      <Verdict text={last ? (answers[index-1]===last.answer ? '¡Correcto!' : 'Incorrecto. Era: '+last.answer) : ''} turn={index} />
     </> : <>
       <h2>Partida terminada · {hits} aciertos</h2>
       <p>{index} respuestas · {Math.round((now-start)/1000)} s · Práctica sin puntos de liga</p>

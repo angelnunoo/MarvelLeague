@@ -47,3 +47,19 @@ a.card[style]:hover{background:linear-gradient(155deg,hsl(var(--tone) 75% 40%),h
 @media(prefers-reduced-motion:no-preference){.portraits button:hover .art,.seen-grid button:hover{transform:translateY(-3px)}}
 .card h4{margin:14px 0 0;font-size:1.3rem;font-weight:850;letter-spacing:-.03em}
 main>h1{margin-bottom:16px}
+
+/* Acierto o fallo, bien visible. */
+.verdict:empty{display:none}
+.verdict span{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px 20px;border-radius:16px;font-size:1.25rem;font-weight:900;color:#fff;background:#2b2342;border:2px solid #ffffff2e}
+.verdict.good span{background:linear-gradient(100deg,#0f9d58,#2fd17f);border-color:#8dffc0;box-shadow:0 14px 34px -14px #2fd17f;color:#052414}
+.verdict.bad span{background:linear-gradient(100deg,#c5162e,#ff5a4c);border-color:#ffb0a8;box-shadow:0 14px 34px -14px #ff4d5e}
+.verdict.good span::before,.verdict.bad span::before{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:50%;background:#fff;font-size:1.6rem}
+.verdict.good span::before{content:'✓';color:#0f9d58}
+.verdict.bad span::before{content:'✗';color:#c5162e}
+@media(prefers-reduced-motion:no-preference){
+  .verdict span{animation:verdict-pop .45s cubic-bezier(.2,1.6,.4,1)}
+  .verdict.bad span{animation:verdict-shake .45s ease-out}
+  @keyframes verdict-pop{from{opacity:0;transform:scale(.7)}}
+  @keyframes verdict-shake{0%{opacity:0;transform:scale(.85)}30%{transform:translateX(-10px)}55%{transform:translateX(8px)}80%{transform:translateX(-4px)}}
+}
+.game-panel p.verdict,p.verdict{background:none;border:0;padding:0;margin:0;box-shadow:none}

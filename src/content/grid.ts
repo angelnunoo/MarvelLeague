@@ -24,7 +24,7 @@ const rows = [
   filter('Debutó en la fase 4 o posterior', item => item.phase >= 4),
   filter('Género femenino', item => item.gender === 'Femenino'),
   filter('Especie humana', item => item.species === 'Humano'),
-  filter('No es humano', item => item.species !== 'Humano'),
+  filter('No es humano', item => !!item.species && item.species !== 'Humano'),
 ]
 const columns = [
   filter('Héroe', item => item.role === 'Héroe'),

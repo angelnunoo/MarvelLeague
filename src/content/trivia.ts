@@ -6,6 +6,7 @@ import { characters, characterPool, tierFor, type Difficulty } from './catalogue
 import { emojiRounds } from './emoji'
 import { quizRounds } from './quiz'
 import { connectionGroups } from './connections'
+import { appearsIn } from './appearances'
 
 export const locations = [
   ['Asgard', 'Thor', 'Reino de Odín al que se llega por el Bifröst.', 0],
@@ -64,7 +65,7 @@ const dialogues = [
   ['The Avengers', '¿Quién confiesa que su secreto es estar siempre enfadado?', 'Hulk', 0],
   ['Guardians of the Galaxy', '¿Quién repite una única frase para presentarse, hasta que al final habla en plural?', 'Groot', 0],
   ['Captain America: The First Avenger', '¿Quién insiste en que puede aguantar así todo el día?', 'Captain America', 1],
-  ['Avengers: Infinity War', '¿Quién asegura que el fin era inevitable al reunir las Gemas?', 'Thanos', 1],
+  ['Avengers: Endgame', '¿Quién dice «Yo soy inevitable» justo antes de chasquear los dedos?', 'Thanos', 1],
   ['Black Panther', '¿Quién pide que lo entierren en el océano, como a sus antepasados?', 'Killmonger', 2],
   ['Spider-Man: Homecoming', '¿Quién recuerda a Peter que si no es nada sin el traje, no debería tenerlo?', 'Iron Man', 2],
   ['Doctor Strange', '¿Quién se presenta una y otra vez ante Dormammu para negociar?', 'Doctor Strange', 0],
@@ -78,13 +79,13 @@ const lineups = [
   { title: 'Vengadores en la Batalla de Nueva York', names: ['Iron Man', 'Hulk', 'Black Widow', 'Captain America', 'Thor', 'Hawkeye'] },
   { title: 'Guardianes en la primera película del equipo', names: ['Star-Lord', 'Gamora', 'Rocket', 'Groot', 'Drax'] },
   { title: 'Protagonistas de Black Widow', names: ['Black Widow', 'Yelena Belova', 'Red Guardian', 'Taskmaster'] },
-  { title: 'Defensores de Wakanda en Infinity War', names: ['Black Panther', 'Okoye', 'M’Baku', 'Captain America', 'Falcon'] },
+  { title: 'Defensores de Wakanda en Infinity War', names: ['Black Panther', 'Okoye', 'M’Baku', 'Captain America', 'Falcon'], also: ['Black Widow', 'War Machine', 'Hulk', 'Winter Soldier', 'Vision', 'Shuri', 'Thor', 'Rocket', 'Groot'] },
   { title: 'Héroes en Titán contra Thanos', names: ['Iron Man', 'Spider-Man', 'Doctor Strange', 'Star-Lord', 'Drax', 'Mantis', 'Nebula'] },
-  { title: 'Equipo de Scott en la primera Ant-Man', names: ['Ant-Man', 'Hank Pym', 'Wasp'] },
+  { title: 'Quienes preparan el golpe en Ant-Man', names: ['Ant-Man', 'Hank Pym', 'Wasp'] },
   { title: 'Bando de Tony en el aeropuerto de Civil War', names: ['Iron Man', 'War Machine', 'Black Widow', 'Black Panther', 'Vision', 'Spider-Man'] },
   { title: 'Bando de Steve en el aeropuerto de Civil War', names: ['Captain America', 'Winter Soldier', 'Falcon', 'Hawkeye', 'Ant-Man'] },
   { title: 'Amigos de Peter en Far From Home y No Way Home', names: ['Spider-Man', 'MJ', 'Ned Leeds'] },
-  { title: 'Eternos destacados del catálogo', names: ['Sersi', 'Ikaris', 'Thena'] },
+  { title: 'Protagonistas de Eternals', names: ['Sersi', 'Ikaris', 'Thena'] },
 ]
 
 const allFilms = films
@@ -114,7 +115,7 @@ export function contentRounds(game: GameId, seed: string, difficulty: Difficulty
         const inside = shuffle(group.members, random).slice(0, 3)
         const outsiders = connectionGroups.flatMap(other => other.members).filter(member => !group.members.includes(member))
         const answer = outsiders[Math.floor(random() * outsiders.length)]
-        return { prompt: `${group.title}: ¿cuál no pertenece al grupo?`, answer, options: shuffle([answer, ...inside], random) }
+        return { prompt: `¿Cuál de estos no pertenece al grupo «${group.title}»?`, answer, options: shuffle([answer, ...inside], random) }
       })
     case 'cast':
       return need(shuffle(pool.length >= 5 ? pool : seen, random).slice(0, 5), 3).map(character =>
@@ -122,7 +123,7 @@ export function contentRounds(game: GameId, seed: string, difficulty: Difficulty
     case 'missing-hero':
       return need(shuffle(lineups.filter(lineup => !getScope() || lineup.names.every(name => seen.some(item => item.name === name)))
         .flatMap(lineup => lineup.names.map(answer => ({ ...lineup, answer }))), random).slice(0, 5), 3).map(item =>
-        build(`${item.title}: ${item.names.filter(name => name !== item.answer).join(', ')}. ¿Quién falta?`, item.answer, charNames, item.names))
+        build(`${item.title}. Ya están ${item.names.filter(name => name !== item.answer).join(', ')}. ¿Quién falta?`, item.answer, charNames, [...item.names, ...('also' in item && item.also ? item.also : [])]))
     case 'movie-link': {
       const source = pool.length >= 5 ? pool : seen
       const pairs = source.flatMap(one => seen.flatMap(two => {
@@ -131,7 +132,7 @@ export function contentRounds(game: GameId, seed: string, difficulty: Difficulty
         return shared.length ? [{ one, two, shared }] : []
       }))
       return need(shuffle(pairs, random).slice(0, 5), 3).map(({ one, two, shared }) =>
-        build(`¿Qué película aparece en las dos fichas de ${one.name} y ${two.name}?`, shared[0], filmNames.filter(title => !one.works.includes(title) && !two.works.includes(title)), shared))
+        build(`¿En cuál de estos títulos salen tanto ${one.name} como ${two.name}?`, shared[0], filmNames.filter(title => !(one.works.includes(title) || appearsIn(title, one.id)) || !(two.works.includes(title) || appearsIn(title, two.id))), shared))
     }
     case 'quotes':
       return prioritize(dialogues.filter(item => inScope(item[0])), item => item[3]).map(([, prompt, answer]) => build(prompt, answer, charNames))
