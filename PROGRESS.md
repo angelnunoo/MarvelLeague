@@ -297,3 +297,8 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - Ejecutado: ESLint, build, Vitest, test:db y Playwright 76/76.
 - Vercel: protección de despliegues desactivada en marvelleague-app; las cuatro direcciones responden 200 sin sesión.
 - Queda `scripts/_cov.mjs`, archivo temporal sin usar y fuera de Git, para borrar a mano.
+
+## 18/12/2026 — Universo en el móvil
+
+- En pantallas de hasta 640 px el menú inferior ocultaba Universo; ahora tiene un botón en la cabecera.
+- Ejecutado: ESLint, build, Vitest y Playwright 76/76. Publicado.

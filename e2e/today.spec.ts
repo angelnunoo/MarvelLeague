@@ -100,7 +100,12 @@ test('dos cuentas: reto de hoy, puntos una vez, perfil, amigos y cambio de día'
 
 test('universo: el filtro de spoilers oculta fichas y cabe en 320 px', async ({ page }, testInfo) => {
   if (testInfo.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 720 })
-  await page.goto('/#universo')
+  if (testInfo.project.name === 'mobile') {
+    await page.goto('/#inicio')
+    await page.getByRole('banner').getByRole('link', { name: 'Universo' }).click()
+    await expect(page.getByRole('heading', { name: 'Universo', exact: true })).toBeVisible()
+    expect(await fits(page)).toBe(true)
+  } else await page.goto('/#universo')
   await expect(page.getByRole('link', { name: 'Thor', exact: true })).toBeVisible()
   expect(await fits(page)).toBe(true)
   if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/universo-${testInfo.project.name}.png` })

@@ -193,7 +193,7 @@ function App() {
       <div className="sidebar-footer"><Shield size={17} /> Proyecto de fans independiente</div>
     </aside>
     <div className="page">
-      <header className="top"><div className="top-label"><img src="/mark.svg" width="27" height="27" alt="" /> <span>MARVELLEAGUE</span></div><a href="#cuenta" className="identity"><IdentityChip name={session ? me?.displayName || me?.handle || 'Mi cuenta' : 'Invitado'} favorite={session ? me?.favoriteCharacter : null} /><ChevronRight size={14} /></a></header>
+      <header className="top"><div className="top-label"><img src="/mark.svg" width="27" height="27" alt="" /> <span>MARVELLEAGUE</span></div><a className="top-universe" href="#universo" aria-current={universePath !== undefined ? 'page' : undefined}><Film size={17} /> Universo</a><a href="#cuenta" className="identity"><IdentityChip name={session ? me?.displayName || me?.handle || 'Mi cuenta' : 'Invitado'} favorite={session ? me?.favoriteCharacter : null} /><ChevronRight size={14} /></a></header>
       <main id="contenido" tabIndex={-1}>
         {!online && <p className="network" role="alert">Sin conexión. Puedes seguir practicando. Las partidas de liga necesitan conexión.</p>}
         {home && <>

@@ -136,3 +136,12 @@ main>h1{margin-bottom:16px}
 .universe-search label:not(.game-toggle){display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:12px}
 .universe-search input[type=search],.universe-search select{width:100%;min-width:0;max-width:100%}
 .universe-search input[type=search]{border:1px solid var(--line);border-radius:10px;background:#140f1f;color:inherit;padding:10px 12px}
+
+/* En el móvil el menú de abajo no tiene sitio para Universo: va arriba, junto al nombre. */
+.top-universe{display:none}
+@media(max-width:640px){
+ .top{gap:8px}
+ .top-label span{display:none}
+ .top-universe{display:flex;align-items:center;gap:6px;min-height:44px;margin-right:auto;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;font-weight:700}
+ .top-universe[aria-current]{border-color:var(--gold);color:var(--gold)}
+}
