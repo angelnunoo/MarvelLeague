@@ -1,5 +1,6 @@
 import type { GameId } from '../catalog'
 import { films } from '../films'
+import { getScope, inScope, need, scopedCharacters, scopedFilms } from './scope'
 import { questions, randomFrom, shuffle, type Question } from '../engine'
 import { characters, characterPool, tierFor, type Difficulty } from './catalogue'
 import { emojiRounds } from './emoji'
@@ -86,62 +87,73 @@ const lineups = [
   { title: 'Eternos destacados del catálogo', names: ['Sersi', 'Ikaris', 'Thena'] },
 ]
 
+const allFilms = films
 export const contentGames = new Set<GameId>(['impostor', 'cast', 'missing-hero', 'movie-link', 'quotes', 'locations', 'post-credits', 'endgame'])
 
 export function contentRounds(game: GameId, seed: string, difficulty: Difficulty): Question[] {
   const random = randomFrom(seed)
   const tier = tierFor(difficulty)
-  const charNames = characters.map(item => item.name)
-  const filmNames = films.map(([name]) => name)
+  const seen = scopedCharacters()
+  const pool = characterPool(difficulty).filter(item => inScope(item.debut))
+  // Las opciones falsas salen de lo visto; si no bastan, de todo el catálogo.
+  const charNames = (seen.length >= 6 ? seen : characters).map(item => item.name)
+  const filmNames = (scopedFilms().length >= 6 ? scopedFilms() : [...scopedFilms(), ...allFilms]).map(([name]) => name)
   const build = (prompt: string, answer: string, choices: readonly string[], forbidden: readonly string[] = []) => {
     const distractors = [...new Set(choices)].filter(choice => choice !== answer && !forbidden.includes(choice))
     const count = tier === 0 ? 2 : tier === 3 ? 5 : 3
     return { prompt, answer, options: shuffle([answer, ...shuffle(distractors, random).slice(0, count)], random) }
   }
-  const prioritize = <T>(items: readonly T[], rank: (item: T) => number) => shuffle(items, random)
-    .sort((left, right) => Math.abs(rank(left) - tier) - Math.abs(rank(right) - tier)).slice(0, 5)
+  const prioritize = <T>(items: readonly T[], rank: (item: T) => number) => need(shuffle(items, random)
+    .sort((left, right) => Math.abs(rank(left) - tier) - Math.abs(rank(right) - tier)).slice(0, 5), 3)
 
   switch (game) {
     case 'impostor':
-      return shuffle(connectionGroups, random).slice(0, 5).map(group => {
+      return need(shuffle(!getScope() ? connectionGroups : connectionGroups
+        .map(group => ({ title: group.title, members: group.members.filter(member => seen.some(item => item.name === member)) }))
+        .filter(group => group.members.length >= 3), random).slice(0, 5), 2).map(group => {
         const inside = shuffle(group.members, random).slice(0, 3)
         const outsiders = connectionGroups.flatMap(other => other.members).filter(member => !group.members.includes(member))
         const answer = outsiders[Math.floor(random() * outsiders.length)]
         return { prompt: `${group.title}: ¿cuál no pertenece al grupo?`, answer, options: shuffle([answer, ...inside], random) }
       })
     case 'cast':
-      return shuffle(characterPool(difficulty), random).slice(0, 5).map(character =>
+      return need(shuffle(pool.length >= 5 ? pool : seen, random).slice(0, 5), 3).map(character =>
         build(`¿A quién interpretó ${character.actor} en ${character.debut}?`, character.name, charNames))
     case 'missing-hero':
-      return shuffle(lineups.flatMap(lineup => lineup.names.map(answer => ({ ...lineup, answer }))), random).slice(0, 5).map(item =>
+      return need(shuffle(lineups.filter(lineup => !getScope() || lineup.names.every(name => seen.some(item => item.name === name)))
+        .flatMap(lineup => lineup.names.map(answer => ({ ...lineup, answer }))), random).slice(0, 5), 3).map(item =>
         build(`${item.title}: ${item.names.filter(name => name !== item.answer).join(', ')}. ¿Quién falta?`, item.answer, charNames, item.names))
     case 'movie-link': {
-      const pairs = characterPool(difficulty).flatMap(one => characters.flatMap(two => {
-        if (one.id === two.id || (characters.indexOf(two) < characters.indexOf(one) && characterPool(difficulty).includes(two))) return []
-        const shared = one.works.filter(work => two.works.includes(work))
+      const source = pool.length >= 5 ? pool : seen
+      const pairs = source.flatMap(one => seen.flatMap(two => {
+        if (one.id === two.id || (characters.indexOf(two) < characters.indexOf(one) && source.includes(two))) return []
+        const shared = one.works.filter(work => two.works.includes(work) && inScope(work))
         return shared.length ? [{ one, two, shared }] : []
       }))
-      return shuffle(pairs, random).slice(0, 5).map(({ one, two, shared }) =>
+      return need(shuffle(pairs, random).slice(0, 5), 3).map(({ one, two, shared }) =>
         build(`¿Qué película aparece en las dos fichas de ${one.name} y ${two.name}?`, shared[0], filmNames.filter(title => !one.works.includes(title) && !two.works.includes(title)), shared))
     }
     case 'quotes':
-      return prioritize(dialogues, item => item[3]).map(([, prompt, answer]) => build(prompt, answer, charNames))
+      return prioritize(dialogues.filter(item => inScope(item[0])), item => item[3]).map(([, prompt, answer]) => build(prompt, answer, charNames))
     case 'locations':
-      return prioritize(locations, item => item[3]).map(([answer, , description]) =>
+      return prioritize(locations.filter(item => inScope(item[1])), item => item[3]).map(([answer, , description]) =>
         build(`¿Qué lugar es? ${description}`, answer, locations.map(item => item[0])))
     case 'post-credits':
-      return prioritize(credits, item => item[2]).map(([answer, scene]) =>
+      return prioritize(credits.filter(item => inScope(item[0])), item => item[2]).map(([answer, scene]) =>
         build(`¿En qué película aparece esta escena de créditos? ${scene}`, answer, filmNames))
     case 'endgame': {
-      const emoji = emojiRounds(seed, difficulty)[0]
-      return shuffle([
-        questions('higher-lower', random)[0],
-        questions('true-false', random)[0],
-        contentRounds('cast', seed, difficulty)[0],
-        contentRounds('locations', seed, difficulty)[0],
-        quizRounds(seed, difficulty)[0],
-        { prompt: `${emoji.category}: ${emoji.symbols.join(' ')}`, answer: emoji.answer, options: emoji.options },
-      ], random).slice(0, 5)
+      const attempt = (build: () => Question | undefined) => { try { return build() } catch { return undefined } }
+      return need(shuffle([
+        attempt(() => questions('higher-lower', random)[0]),
+        attempt(() => questions('true-false', random)[0]),
+        attempt(() => contentRounds('cast', seed, difficulty)[0]),
+        attempt(() => contentRounds('locations', seed, difficulty)[0]),
+        attempt(() => quizRounds(seed, difficulty, getScope())[0]),
+        attempt(() => {
+          const emoji = emojiRounds(seed, difficulty, getScope())[0]
+          return emoji && { prompt: `${emoji.category}: ${emoji.symbols.join(' ')}`, answer: emoji.answer, options: emoji.options }
+        }),
+      ].filter((item): item is Question => !!item), random).slice(0, 5), 3)
     }
     default:
       return []

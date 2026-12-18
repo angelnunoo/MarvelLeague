@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react'
 import { characterPool, identify, type Difficulty } from './content/catalogue'
 import { randomFrom } from './engine'
+import { inScope, need } from './content/scope'
 import { guesserScore } from './Guesser'
 
 export function WhoAmI({ seed, difficulty, reset }: { seed: string; difficulty: Difficulty; reset: () => void }) {
-  const pool = characterPool(difficulty)
+  const preferred = characterPool(difficulty).filter(item => inScope(item.debut))
+  const pool = need(preferred.length >= 3 ? preferred : characterPool('Experto').filter(item => inScope(item.debut)), 3)
   const target = pool[Math.floor(randomFrom(seed)() * pool.length)]
   const levels = [
     `Debuté en la fase ${target.phase}.`,

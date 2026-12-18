@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { dailySeed } from '../src/content/daily'
 import { characterPool } from '../src/content/catalogue'
 import { buildConnections } from '../src/content/connections'
 
@@ -274,7 +275,7 @@ test('la PWA muestra su página sin conexión', async ({ page, context }) => {
 test('Connections valida los cuatro grupos', async ({ page }) => {
   await page.addInitScript(() => { crypto.randomUUID = () => '11111111-1111-4111-8111-111111111111' })
   await page.goto('/#juego/connections')
-  const groups = buildConnections('11111111-1111-4111-8111-111111111111').map(group => group.entries)
+  const groups = buildConnections(dailySeed('connections')).map(group => group.entries)
   for (const group of groups) {
     for (const title of group) await page.getByRole('button', { name: title, exact: true }).click()
     await page.getByRole('button', { name: 'Comprobar grupo' }).click()
@@ -327,9 +328,26 @@ test('Emoji pide respuesta escrita en difícil', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /Partida terminada/ })).toBeVisible()
   await expect(page.locator('.social-list li')).toHaveCount(5)
 })
-test('el filtro local oculta una partida de Emoji si faltan obras vistas', async ({ page }) => {
+test('mis películas: con muy poco marcado, Emoji lo explica', async ({ page }) => {
+  await page.goto('/#mis-peliculas')
+  await page.getByRole('button', { name: 'Iron Man', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Iron Man', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.goto('/#juego/emoji')
-  await page.getByLabel('Filtrar por obras vistas').check()
   await expect(page.getByRole('heading', { name: 'Faltan obras vistas' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Descifra los emojis' })).toHaveCount(0)
+})
+
+test('mis películas: los minijuegos se preparan con las fases vistas', async ({ page }) => {
+  test.setTimeout(90_000)
+  await page.goto('/#mis-peliculas')
+  for (const phase of ['Fase 1', 'Fase 2', 'Fase 3']) await page.getByRole('region', { name: phase }).getByRole('button', { name: 'He visto todo' }).click()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  const games = ['guesser', 'grid', 'draft', 'who-am-i', 'connections', 'timeline', 'impostor', 'quotes', 'quiz', 'higher-lower', 'wordle', 'cast', 'survival',
+    'speedrun', 'true-false', 'missing-hero', 'movie-link', 'endgame', 'locations', 'post-credits', 'memory', 'emoji']
+  for (const game of games) {
+    await page.goto('/#juego/' + game)
+    await expect(page.locator('.scope-note'), game).toContainText('Basada en tus 23 obras vistas')
+    await expect(page.locator('.game-panel').first(), game).toBeVisible()
+    await expect(page.getByRole('heading', { name: /Faltan obras vistas|No se pudo preparar/ }), game).toHaveCount(0)
+  }
 })

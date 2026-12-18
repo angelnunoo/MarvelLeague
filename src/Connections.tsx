@@ -2,9 +2,8 @@ import { useState } from 'react'
 import { randomFrom, shuffle } from './engine'
 import { buildConnections } from './content/connections'
 
-export function Connections({ reset }: { reset: () => void }) {
+export function Connections({ seed, reset }: { seed: string; reset: () => void }) {
   const [{ groups, tiles }] = useState(() => {
-    const seed = crypto.randomUUID()
     const groups = buildConnections(seed)
     return { groups, tiles: shuffle(groups.flatMap(group => group.entries), randomFrom(seed)) }
   })

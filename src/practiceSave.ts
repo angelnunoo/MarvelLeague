@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import { difficulties, type Difficulty } from './content/catalogue'
+import { dailySeed } from './content/daily'
 
 const key = (game:string) => 'ml-guest-v1:'+game
 export function readPractice(game:string) {
   try {
     const data = JSON.parse(sessionStorage.getItem(key(game)) ?? 'null')
     if (!data || typeof data.seed !== 'string' || !difficulties.includes(data.difficulty)) return
+    // La partida del día anterior no se recupera.
+    if (data.seed.startsWith('dia:') && data.seed !== dailySeed(game)) return
     return {
       seed:data.seed as string, difficulty:data.difficulty as Difficulty, filtered:data.filtered===true,
       ids:Array.isArray(data.ids) ? data.ids.filter((id:unknown)=>typeof id==='string') as string[] : [],

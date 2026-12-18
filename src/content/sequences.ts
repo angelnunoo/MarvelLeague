@@ -1,5 +1,5 @@
 import { randomFrom, shuffle } from '../engine.ts'
-import { films } from '../films.ts'
+import { inScope, need, scopedFilms } from './scope.ts'
 
 // Sucesos en el orden en que se ven dentro de una misma película; el orden no depende de fechas de estreno.
 export const sequences: { work: string; events: string[] }[] = [
@@ -34,10 +34,14 @@ export const sequences: { work: string; events: string[] }[] = [
 // Tres de cada cuatro partidas ordenan sucesos de la historia; el resto, fechas de estreno.
 export function timelineRound(seed: string) {
   const random = randomFrom('timeline:' + seed)
-  const release = random() < 0.25
-  const sequence = sequences[Math.floor(random() * sequences.length)]
+  const stories = sequences.filter(item => inScope(item.work))
+  const seenFilms = scopedFilms()
+  const roll = random()
+  const release = !stories.length || (roll < 0.25 && seenFilms.length >= 4)
+  if (release) need([...seenFilms], 4)
+  const sequence = stories.length ? stories[Math.floor(random() * stories.length)] : sequences[0]
   const order: string[] = release
-    ? shuffle(films, random).slice(0, 8).sort((a, b) => a[1].localeCompare(b[1])).map(([title]) => title)
+    ? shuffle(seenFilms, random).slice(0, 8).sort((a, b) => a[1].localeCompare(b[1])).map(([title]) => title)
     : sequence.events
   const start = shuffle(order, random)
   // Nunca se entrega ya resuelta.

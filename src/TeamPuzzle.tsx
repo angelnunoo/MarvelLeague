@@ -4,7 +4,7 @@ import { buildDraft, buildGrid, solveAssignments } from './content/grid'
 
 export function TeamPuzzle({ game, seed, difficulty, reset }: { game: 'grid' | 'draft'; seed: string; difficulty: Difficulty; reset: () => void }) {
   const [board] = useState(() => game === 'grid' ? buildGrid(seed, difficulty) : null)
-  const [draft] = useState(() => buildDraft(seed, difficulty))
+  const [draft] = useState(() => game === 'draft' ? buildDraft(seed, difficulty) : [])
   const slots = board?.slots ?? draft.map(item => item.accepts)
   const [filled, setFilled] = useState<Record<number, string>>({})
   const [selected, setSelected] = useState(0)

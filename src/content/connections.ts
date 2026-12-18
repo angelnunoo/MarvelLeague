@@ -1,4 +1,6 @@
 import { randomFrom, shuffle } from '../engine.ts'
+import { characters } from './catalogue.ts'
+import { getScope, inScope, NotEnough } from './scope.ts'
 
 // Cada grupo enumera todos sus miembros conocidos, para descartar tableros con dos agrupaciones posibles.
 export const connectionGroups: { title: string; members: string[] }[] = [
@@ -24,12 +26,17 @@ export const connectionGroups: { title: string; members: string[] }[] = [
 
 export function buildConnections(seed: string) {
   const random = randomFrom('connections:' + seed)
-  for (let attempt = 0; attempt < 200; attempt++) {
-    const picked = shuffle(connectionGroups, random).slice(0, 4)
+  // Con obras marcadas solo quedan los grupos de personajes ya presentados.
+  const debut = new Map<string, string>(characters.map(item => [item.name, item.debut]))
+  const available = !getScope() ? connectionGroups : connectionGroups
+    .map(group => ({ title: group.title, members: group.members.filter(member => debut.has(member) && inScope(debut.get(member)!)) }))
+    .filter(group => group.members.length >= 4)
+  for (let attempt = 0; available.length >= 4 && attempt < 200; attempt++) {
+    const picked = shuffle(available, random).slice(0, 4)
     // Solo valen las fichas que pertenecen a un único grupo de los cuatro elegidos.
     const groups = picked.map(group => ({ title: group.title,
       entries: shuffle(group.members.filter(member => picked.filter(other => other.members.includes(member)).length === 1), random).slice(0, 4) }))
     if (groups.every(group => group.entries.length === 4)) return groups
   }
-  throw Error('No hay grupos suficientes para un tablero único.')
+  throw new NotEnough('No hay grupos suficientes para un tablero único.')
 }

@@ -11,6 +11,10 @@ export function savedWatched(): string[] {
   } catch { return [] }
 }
 
+export function saveWatched(list: string[]) {
+  try { localStorage.setItem(storageKey, JSON.stringify(list)) } catch { /* Continue without browser storage. */ }
+}
+
 export function SpoilerSettings({ enabled, toggle, watched, update }: {
   enabled: boolean; toggle: (value: boolean) => void; watched: string[]; update: (value: string[]) => void
 }) {
@@ -19,7 +23,7 @@ export function SpoilerSettings({ enabled, toggle, watched, update }: {
     {enabled && <details><summary>Elegir películas y series · {watched.length} vistas</summary>
       <div className="spoiler-list">{titles.map(title => <label key={title}><input type="checkbox" checked={watched.includes(title)} onChange={event => {
         const next = event.target.checked ? [...watched, title] : watched.filter(item => item !== title)
-        try { localStorage.setItem(storageKey,JSON.stringify(next)) } catch { /* Continue without browser storage. */ }
+        saveWatched(next)
         update(next)
       }} />{title}</label>)}</div>
     </details>}

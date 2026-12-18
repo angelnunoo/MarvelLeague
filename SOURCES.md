@@ -30,3 +30,7 @@ Revisión de la ampliación del catálogo el 11 de diciembre de 2026. Las migrac
 - Los carteles, las portadas y los retratos sin foto son composiciones originales generadas por `src/art.tsx` (formas SVG, color e iniciales o título). No hay carteles ni imágenes oficiales porque Marvel y Disney no las publican con licencia libre.
 - Los retratos de personajes usan fotos de cosplay, figuras y trajes del propio personaje en Wikimedia Commons (34 de 81), no de los intérpretes. `scripts/fetch-images.mjs <salida.json>` propone candidatas con licencia CC BY, CC BY-SA, CC0 o dominio público; se revisan a la vista y solo las elegidas se copian a `src/content/art.json` con autor, licencia y origen. No son imágenes oficiales de Marvel. Las imágenes se cargan desde `upload.wikimedia.org` y los créditos están en Universo → Créditos de las imágenes. Los demás personajes muestran el retrato original con iniciales.
 - Si una foto no carga, queda el retrato original con las iniciales.
+
+## Ilustraciones de personajes
+
+`src/avatars.ts` contiene dibujos originales generados con formas SVG para este proyecto; no copian arte oficial ni usan imágenes externas.

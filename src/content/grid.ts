@@ -1,5 +1,13 @@
 import { randomFrom, shuffle } from '../engine'
 import { characters, tierFor, type Difficulty } from './catalogue'
+import { getScope, NotEnough, scopedCharacters } from './scope'
+
+// Limita cada casilla a los personajes ya presentados en obras vistas.
+const limit = (list: Criterion[]) => {
+  if (!getScope()) return list
+  const allowed = new Set<string>(scopedCharacters().map(item => item.id))
+  return list.map(item => ({ ...item, accepts: item.accepts.filter(id => allowed.has(id)) }))
+}
 
 type Criterion = { label: string; accepts: (typeof characters)[number]['id'][] }
 const filter = (label: string, predicate: (character: typeof characters[number]) => boolean): Criterion => ({
@@ -54,23 +62,23 @@ export function solveAssignments(slots: readonly (readonly string[])[], taken = 
 export function buildGrid(seed: string, difficulty: Difficulty) {
   const random = randomFrom(seed)
   const spread = tierFor(difficulty)
-  const options = shuffle(columns, random).sort((a, b) => spread >= 2 ? a.accepts.length - b.accepts.length : b.accepts.length - a.accepts.length)
+  const options = shuffle(limit(columns), random).sort((a, b) => spread >= 2 ? a.accepts.length - b.accepts.length : b.accepts.length - a.accepts.length)
   const candidates = options.flatMap((first, index) => options.slice(index + 1).flatMap((second, next) => options.slice(index + next + 2).map(third => [first, second, third])))
   for (const group of shuffle(candidates.slice(0, Math.ceil(candidates.length / 2)), random)) {
-    const arrangedRows = shuffle(rows, random).slice(0, 3)
+    const arrangedRows = shuffle(limit(rows), random).slice(0, 3)
     const arrangedColumns = shuffle(group, random)
     const slots = arrangedRows.flatMap(row => arrangedColumns.map(column => row.accepts.filter(id => column.accepts.includes(id))))
     if (solveAssignments(slots)) return { rows: arrangedRows, columns: arrangedColumns, slots }
   }
-  throw Error('El catálogo no permite un tablero con nueve personajes distintos.')
+  throw new NotEnough('El catálogo no permite un tablero con nueve personajes distintos.')
 }
 
 export function buildDraft(seed: string, difficulty: Difficulty) {
   const random = randomFrom(seed)
-  const pool = [...rows, ...columns.slice(tierFor(difficulty) >= 2 ? 3 : 0)]
+  const pool = limit([...rows, ...columns.slice(tierFor(difficulty) >= 2 ? 3 : 0)])
   for (let attempt = 0; attempt < 100; attempt++) {
     const picked = shuffle(pool, random).slice(0, 5)
     if (solveAssignments(picked.map(item => item.accepts))) return picked
   }
-  throw Error('El catálogo no permite un equipo de cinco.')
+  throw new NotEnough('El catálogo no permite un equipo de cinco.')
 }

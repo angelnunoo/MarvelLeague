@@ -72,3 +72,4 @@
  .sheet{grid-template-columns:80px 1fr}
 }
 .credits ul{columns:2;font-size:.78rem;color:var(--muted);padding-left:18px}.credits a,.sheet small a{text-decoration:underline}@media(max-width:640px){.credits ul{columns:1}}
+.universe-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}.universe-tabs button{min-height:46px}.universe-tabs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.group-title{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--muted)}.group-title small{color:var(--muted);font-weight:400}

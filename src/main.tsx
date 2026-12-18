@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowLeft, ArrowRight, CalendarDays, ChevronRight, Clock3, Film, Gamepad2, House, Shield, Trophy, UserRound, UsersRound, Zap } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, ChevronRight, Clock3, Clapperboard, Film, Gamepad2, House, Shield, Trophy, UserRound, UsersRound, Zap } from 'lucide-react'
 import type { Session } from '@supabase/supabase-js'
 import { catalog, playable, type GameId } from './catalog'
 import { nextMadridDay } from './engine'
@@ -19,6 +19,10 @@ import './game-profile.css'
 import './arena.css'
 import './polish.css'
 import './redesign.css'
+import './vivid.css'
+import { MyFilms } from './MyFilms'
+import { savedWatched } from './SpoilerSettings'
+import { characters } from './content/catalogue'
 import { Today, gameName } from './Today'
 import { Universe } from './Universe'
 import { Art, gameLook } from './art'
@@ -181,6 +185,7 @@ function App() {
       <a className="brand" href="#inicio"><img src="/mark.svg" width="38" height="38" alt="" /><span>MARVEL<strong>LEAGUE</strong></span></a>
       <nav aria-label="Principal">{destinations.map(([id, title, Icon]) => <a href={`#${id}`} key={id} aria-current={section === id ? 'page' : undefined}><Icon size={19} /><span>{title}</span></a>)}</nav>
       <a className="universe-link" href="#universo"><Film size={19} /> Universo</a>
+      <a className="universe-link" href="#mis-peliculas"><Clapperboard size={19} /> Mis películas</a>
       <div className="sidebar-footer"><Shield size={17} /> Proyecto de fans independiente</div>
     </aside>
     <div className="page">
@@ -197,6 +202,11 @@ function App() {
               <div className="hero-actions"><a className="primary" href={'#diario/' + spotlight}><Zap size={17} /> Jugar al reto de hoy <ArrowRight size={17} /></a><a className="secondary" href="#juegos">Explorar minijuegos</a></div>
             </div>
           </section>
+          <section className="seen-banner" aria-label="Mis películas">
+            <div><h2>¿Qué has visto?</h2><p>{savedWatched().length ? savedWatched().length + ' obras marcadas: los minijuegos se basan en ellas.' : 'Marca tus películas y series y juega solo con lo que conoces.'}</p></div>
+            <a className="primary" href="#mis-peliculas"><Clapperboard size={17} /> Elegir mis películas</a>
+          </section>
+          <ul className="hero-strip" aria-label="Personajes destacados">{characters.slice(0, 16).map(item => <li key={item.id}><Art id={item.id} title={item.name} shape="portrait" decorative />{item.name}</li>)}</ul>
           {session && player && <PlayerStatus key={session.user.id} player={player} />}
           {session && <><Today key={'today:' + session.user.id} compact /><ChallengeInbox key={'inbox:' + session.user.id} onlyPending />
             <p className="friends-actions"><a className="secondary" href="#diario">Todos los retos de hoy</a><a className="secondary" href="#amigos/esta-semana">Amigos · Esta semana</a></p></>}
@@ -206,14 +216,18 @@ function App() {
           <div className="section-title"><div><p className="eyebrow">CATÁLOGO</p>{home ? <h2 id="library-title">Minijuegos</h2> : <h1 id="library-title">Minijuegos</h1>}</div>
           <label className="filter"><input type="checkbox" checked={available} onChange={event => setAvailable(event.target.checked)} /> Solo disponibles</label></div>
           {last && <a className="secondary resume" href={'#juego/' + last[0]}>Volver a {last[1]} <ArrowRight size={16}/></a>}
-          <div className="cards">{list.map(([id, title, description, genre]) => {
+          {[...new Set(list.map(item => item[3]))].map(genre => <div key={genre}>
+          <h3 className="genre">{genre}</h3>
+          <div className="cards">{list.filter(item => item[3] === genre).map(([id, title, description, genre]) => {
             const ready = playable.has(id)
             const [Icon, hue] = gameLook(id)
-            const body = <><div className="card-top"><span className="card-icon"><Icon size={25} /></span><span>{genre}</span></div><h3>{title}</h3><p>{description}</p><div className="card-footer">{ready ? id === 'boss-battle' || id === 'last-standing' ? 'Sala privada' : 'Jugar · Práctica' : 'Faltan imágenes autorizadas'}{ready && <ArrowRight size={17} />}</div></>
+            const body = <><div className="card-top"><span className="card-icon"><Icon size={25} /></span><span>{genre}</span></div><h4>{title}</h4><p>{description}</p><div className="card-footer">{ready ? id === 'boss-battle' || id === 'last-standing' ? 'Sala privada' : 'Jugar · Práctica' : 'Faltan imágenes autorizadas'}{ready && <ArrowRight size={17} />}</div></>
             return ready ? <a key={id} className="card" data-genre={genre} style={{ '--tone': hue } as CSSProperties} href={`#juego/${id}`}>{body}</a> : <article key={id} className="card pending">{body}</article>
           })}</div>
+          </div>)}
         </section>}
         {game && playable.has(game[0]) && <><a href="#juegos" className="back"><ArrowLeft size={17} /> Minijuegos</a><h1>{game[1]}</h1><p className="intro">{game[2]} · {roomMode ? 'Sala privada' : 'Práctica'}</p>{roomMode ? session ? <Rooms key={session.user.id + roomMode} playerId={session.user.id} initialMode={roomMode} /> : <section className="panel game-panel"><p>Inicia sesión para jugar en una sala privada.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section> : <Practice key={game[0]} game={game[0] as GameId} />}</>}
+        {route === 'mis-peliculas' && <><h1>Mis películas</h1><MyFilms /></>}
         {route === 'universo' && <><h1>Universo</h1><Universe /></>}
         {(route === 'diario' || dailyGame) && <><div className="section-title"><h1>Hoy</h1><Countdown /></div>{session ? <>
           {dailyGame ? <><a href="#diario" className="back"><ArrowLeft size={17} /> Retos de hoy</a><Daily key={session.user.id + dailyGame} initial={dailyGame} /></>
@@ -256,8 +270,8 @@ function App() {
           <Account session={session} recovery={recovery} finishRecovery={finishRecovery} player={player} profileLoading={!currentSummary} profileError={currentSummary?.error} refreshPlayer={refreshPlayer} />
           {session && !recovery && <SecuritySettings key={'security:' + session.user.id} />}
         </>}</>}
-        {!dailyGame && !chatHandle && !friendHandle && !friendsTab && !linkedRoom && !challengeHandle && !comparisonHandle && !showCatalog && !(game && playable.has(game[0])) && !['universo', 'diario', 'clasificacion', 'cuenta', 'salas', 'admin', 'alianzas', 'torneos'].includes(route) && <section className="panel"><h1>Página no disponible</h1><a className="primary" href="#inicio">Volver a inicio</a></section>}
-        <footer><p><a href="#universo">Personajes, películas y series</a></p><p>MarvelLeague · Proyecto de fans independiente</p><Install /></footer>
+        {!dailyGame && !chatHandle && !friendHandle && !friendsTab && !linkedRoom && !challengeHandle && !comparisonHandle && !showCatalog && !(game && playable.has(game[0])) && !['mis-peliculas', 'universo', 'diario', 'clasificacion', 'cuenta', 'salas', 'admin', 'alianzas', 'torneos'].includes(route) && <section className="panel"><h1>Página no disponible</h1><a className="primary" href="#inicio">Volver a inicio</a></section>}
+        <footer><p><a href="#universo">Personajes, películas y series</a> · <a href="#mis-peliculas">Mis películas</a></p><p>MarvelLeague · Proyecto de fans independiente</p><Install /></footer>
       </main>
     </div>
   </div>

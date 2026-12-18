@@ -11,7 +11,10 @@ import { Guesser } from './Guesser'
 import { Emoji } from './Emoji'
 import { TeamPuzzle } from './TeamPuzzle'
 import { WhoAmI } from './WhoAmI'
-import { SpoilerSettings, savedWatched } from './SpoilerSettings'
+import { savedWatched } from './SpoilerSettings'
+import { getScope, need, scopedCharacters, setScope } from './content/scope'
+import { dailySeed } from './content/daily'
+import { ScopeGuard } from './ScopeGuard'
 import { ContentRound } from './ContentRound'
 import { contentGames } from './content/trivia'
 import { difficulties, type Difficulty } from './content/catalogue'
@@ -19,39 +22,53 @@ import { gradeWord, normalizeWord, questions, randomFrom, words } from './engine
 
 export function Practice({ game }: { game: GameId }) {
   const [saved] = useState(()=>readPractice(game))
-  const [seed, setSeed] = useState(() => saved?.seed ?? crypto.randomUUID())
+  const [seed, setSeed] = useState(() => saved?.seed ?? dailySeed(game))
   const reset = () => { savePractice(game,null); setSeed(crypto.randomUUID()) }
   const [difficulty, setDifficulty] = useState<Difficulty>(saved?.difficulty ?? 'Media')
-  const [spoilerFilter, setSpoilerFilter] = useState(saved?.filtered ?? false)
-  const [watched, setWatched] = useState(savedWatched)
-  const settings = { seed, difficulty, reset, watched: spoilerFilter ? new Set(watched) : undefined }
+  const [watched] = useState(() => new Set(savedWatched()))
+  setScope(watched)
+  const settings = { seed, difficulty, reset, watched: watched.size ? watched : undefined }
   const key = seed + difficulty
   const usesDifficulty = game === 'guesser' || game === 'emoji' || game === 'quiz' || game === 'grid' || game === 'draft' || game === 'who-am-i' || contentGames.has(game)
   return <>
+    <p className="scope-note">
+      <span>{seed === dailySeed(game) ? 'Partida del día: mañana cambia.' : 'Partida extra.'} {watched.size ? `Basada en tus ${watched.size} obras vistas.` : 'Usa todo el catálogo.'}</span>
+      <a href="#mis-peliculas">{watched.size ? 'Cambiar mis películas' : 'Elegir mis películas'}</a>
+    </p>
     {usesDifficulty && <div className="practice-bar">
       <label className="game-difficulty">Dificultad<select value={difficulty} onChange={event => {
         setDifficulty(event.target.value as Difficulty)
         reset()
       }}>{difficulties.map(option => <option key={option}>{option}</option>)}</select></label>
-      {(game === 'guesser' || game === 'emoji' || game === 'quiz') && <SpoilerSettings enabled={spoilerFilter} watched={watched} toggle={value => { setSpoilerFilter(value); reset() }} update={value => { setWatched(value); reset() }} />}
     </div>}
-    {shared(game) ? <StoryRound key={key} game={game} {...settings} />
+    <ScopeGuard key={key}>{shared(game) ? <StoryRound key={key} game={game} {...settings} />
       : game === 'guesser' ? <Guesser key={key} {...settings} />
       : game === 'emoji' ? <Emoji key={key} {...settings} />
       : game === 'grid' || game === 'draft' ? <TeamPuzzle key={key} game={game} {...settings} />
       : game === 'who-am-i' ? <WhoAmI key={key} {...settings} />
       : contentGames.has(game) ? <ContentRound key={key} game={game} {...settings} />
-      : game === 'connections' ? <section className="panel game-panel"><Connections key={key} reset={reset} /></section>
-      : <Round key={key} game={game} seed={seed} reset={reset} />}
+      : game === 'connections' ? <section className="panel game-panel"><Connections key={key} seed={seed} reset={reset} /></section>
+      : <Round key={key} game={game} seed={seed} reset={reset} />}</ScopeGuard>
   </>
 }
 
+// Con obras marcadas, Wordle solo pide nombres de personajes ya presentados.
+function scopedWords() {
+  if (!getScope()) return words
+  const names = new Set(scopedCharacters().flatMap(item => (item.name + ' ' + item.alias).split(/[\s-]+/).map(normalizeWord)))
+  return need(words.filter(word => names.has(word)), 1)
+}
+
 function Round({ game, seed, reset }: { game: GameId; seed: string; reset: () => void }) {
-  const [rounds] = useState(() => questions(game, randomFrom(seed)))
-  const [chronology] = useState(() => timelineRound(seed))
-  const [timeline, setTimeline] = useState(() => chronology.start)
-  const [{ cast, deck }] = useState(() => memoryDeck(seed))
-  const [word] = useState(() => words[Math.floor(randomFrom(seed)() * words.length)])
+  const [rounds] = useState(() => ['timeline', 'wordle', 'memory'].includes(game) ? [] : questions(game, randomFrom(seed)))
+  const [chronology] = useState(() => game === 'timeline' ? timelineRound(seed) : { release: false, work: '', order: [], start: [] })
+  const [timeline, setTimeline] = useState<string[]>(() => chronology.start)
+  const [{ cast, deck }] = useState(() => game === 'memory' ? memoryDeck(seed) : { cast: false, deck: [] })
+  const [word] = useState(() => {
+    if (game !== 'wordle') return ''
+    const pool = scopedWords()
+    return pool[Math.floor(randomFrom(seed)() * pool.length)]
+  })
   const [guesses, setGuesses] = useState<string[]>([])
   const [entry, setEntry] = useState('')
   const [selected, setSelected] = useState<number[]>([])
