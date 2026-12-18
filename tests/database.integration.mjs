@@ -98,6 +98,7 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
       assert.ok(mode.distinct_days >= 360, mode.game)
       console.log(`Reto ampliado ${mode.game}: ${mode.distinct_days} días distintos de 365.`)
     }
+    for (let pass = 0; pass < 2; pass++) await db.exec(await readFile(new URL('../supabase/migrations/202612180035_hard_questions.sql', import.meta.url), 'utf8'))
     const practiceBank = JSON.parse(await readFile(new URL('../src/content/quiz.json', import.meta.url),'utf8'))
     const dailyBank = await sql('select item from marvelleague.narrative_quiz_bank order by id')
     assert.deepEqual(dailyBank.map(row => row.item),practiceBank.sort((a,b) => a.id.localeCompare(b.id)))

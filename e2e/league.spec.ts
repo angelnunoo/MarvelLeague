@@ -292,6 +292,7 @@ test('la navegación funciona con teclado y cabe en el ancho del dispositivo', a
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
 })
 test('Guesser conserva intentos, anuncia las pistas y aplica la penalización', async ({ page }, testInfo) => {
+  test.slow()
   if (testInfo.project.name === 'mobile') await page.setViewportSize({ width: 320, height: 720 })
   await page.addInitScript(() => { crypto.randomUUID = () => '11111111-1111-4111-8111-111111111111' })
   await page.goto('/#juego/guesser')

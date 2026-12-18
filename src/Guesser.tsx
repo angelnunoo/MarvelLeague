@@ -1,9 +1,10 @@
 import { readPractice, savePractice, PersonalBest } from './practiceSave'
 import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowDown, ArrowUp, Check, CircleHelp, Minus, X } from 'lucide-react'
-import { characters, characterPool, namesOf, normalizeAnswer, type Character, type Difficulty } from './content/catalogue'
+import { characters, characterPool, normalizeAnswer, type Character, type Difficulty } from './content/catalogue'
 import { randomFrom } from './engine'
 import { Art } from './art'
+import { CharacterPicker } from './CharacterPicker'
 
 export function compareSet(guess: string[], answer: string[]) {
   if (!guess.length || !answer.length) return 'unknown'
@@ -65,6 +66,10 @@ export function Guesser({ seed, difficulty, reset, watched }: { seed: string; di
       setMessage('Selecciona un personaje nuevo del catálogo.')
       return
     }
+    add(candidate)
+  }
+
+  function add(candidate: Character) {
     if (won) return
     setGuesses([...guesses, candidate])
     setQuery('')
@@ -74,8 +79,7 @@ export function Guesser({ seed, difficulty, reset, watched }: { seed: string; di
   return <section className="panel game-panel game-wide">
     <div className="game-top"><div><p className="eyebrow">PERSONAJE SECRETO</p><h2>¿Quién es?</h2></div><strong className="game-score">{ended ? 0 : guesserScore(guesses.length - Number(won), hints)} pts de práctica</strong></div>
     {!won && !ended && <form className="game-form" onSubmit={submit}>
-      <label>Personaje o alias<input value={query} onChange={event => setQuery(event.target.value)} list="guesser-characters" autoComplete="off" required /></label>
-      <datalist id="guesser-characters">{matching.map(item => <option key={item.id} value={item.name}>{namesOf(item).slice(1).join(" · ")}</option>)}</datalist>
+      <CharacterPicker label="Personaje o alias" value={query} onChange={setQuery} items={visible.filter(item => !guesses.includes(item))} onPick={item => add(visible.find(other => other.id === item.id)!)} />
       <button className="primary">Comparar</button>
     </form>}
     {!won && !ended && <div className="friends-actions">

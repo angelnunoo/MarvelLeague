@@ -119,7 +119,7 @@ export function contentRounds(game: GameId, seed: string, difficulty: Difficulty
       })
     case 'cast':
       return need(shuffle(pool.length >= 5 ? pool : seen, random).slice(0, 5), 3).map(character =>
-        build(`¿A quién interpretó ${character.actor} en ${character.debut}?`, character.name, charNames))
+        build(`¿A qué personaje dio vida ${character.actor} en «${character.debut}»?`, character.name, charNames))
     case 'missing-hero':
       return need(shuffle(lineups.filter(lineup => !getScope() || lineup.names.every(name => seen.some(item => item.name === name)))
         .flatMap(lineup => lineup.names.map(answer => ({ ...lineup, answer }))), random).slice(0, 5), 3).map(item =>

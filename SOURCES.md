@@ -42,3 +42,6 @@ Revisión de la ampliación del catálogo el 11 de diciembre de 2026. Las migrac
 ## Carteles y logo (18 de diciembre)
 - `public/posters/`: copias recortadas de los carteles aportados por el propietario en `imagenes/`. Origen y licencia sin comprobar.
 - `public/mark.svg`, `icon-192.png`, `icon-512.png`: dibujo original hecho para el proyecto.
+
+## Preguntas difíciles (18 de diciembre)
+- Redactadas para el proyecto. `scripts/add-hard-questions.mjs` exige que un término clave aparezca en el artículo de Wikipedia en inglés de la obra (URL guardada en cada pregunta). No revisa la respuesta completa.

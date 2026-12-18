@@ -88,3 +88,16 @@ main>h1{margin-bottom:16px}
   .profile-cover .favourites figure{transition:transform .2s}
   .profile-cover .favourites figure:hover{transform:translateY(-6px) rotate(-2deg)}
 }
+
+/* Selector de personajes con fotos. */
+.game-form:has(.hero-picker){display:flex;flex-direction:column;align-items:stretch}
+.hero-picker{width:100%}
+.hero-picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;max-height:360px;overflow-y:auto;padding:6px 2px;margin-top:10px}
+.hero-picker-grid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border:2px solid transparent;border-radius:14px;font-size:.78rem;line-height:1.15;text-align:center}
+.hero-picker-grid button[hidden]{display:none}
+.hero-picker-grid button{content-visibility:auto;contain-intrinsic-size:92px 108px}
+.hero-picker-grid button:hover,.hero-picker-grid button:focus-visible{border-color:var(--gold);transform:translateY(-3px)}
+.hero-picker-grid .art{width:68px;height:68px;border-radius:50%}
+.team-tiles strong{display:flex;flex-direction:column;align-items:center;gap:6px}
+.team-tiles strong .art{width:64px;height:64px;border-radius:50%}
+.story h2{white-space:pre-line}

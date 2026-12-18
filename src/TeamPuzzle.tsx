@@ -1,4 +1,6 @@
 import { Verdict } from './Verdict'
+import { Art } from './art'
+import { CharacterPicker } from './CharacterPicker'
 import { useState, type FormEvent } from 'react'
 import { characters, identify, type Difficulty } from './content/catalogue'
 import { buildDraft, buildGrid, solveAssignments } from './content/grid'
@@ -19,7 +21,10 @@ export function TeamPuzzle({ game, seed, difficulty, reset }: { game: 'grid' | '
 
   function submit(event: FormEvent) {
     event.preventDefault()
-    const candidate = identify(characters, entry)
+    choose(identify(characters, entry))
+  }
+
+  function choose(candidate: { id: string; name: string } | undefined) {
     if (!candidate || Object.values(filled).includes(candidate.id)) {
       setFeedback('Selecciona un personaje del catálogo que todavía no hayas usado.')
       return
@@ -46,11 +51,10 @@ export function TeamPuzzle({ game, seed, difficulty, reset }: { game: 'grid' | '
     <div className="game-top"><div><p className="eyebrow">{attempts} / {limit} INTENTOS</p><h2>{game === 'grid' ? 'Cruza los atributos' : 'Construye tu equipo'}</h2></div><strong className="game-score">{Object.keys(filled).length} / {slots.length} casillas</strong></div>
     <div className={board ? 'team-tiles team-grid' : 'team-tiles'}>{slots.map((_, index) =>
       <button key={labels[index]} disabled={done || Boolean(filled[index])} aria-pressed={selected === index} onClick={() => setSelected(index)}>
-        <span>{labels[index]}</span>{filled[index] && <strong>{characters.find(item => item.id === filled[index])?.name}</strong>}
+        <span>{labels[index]}</span>{filled[index] && <strong><Art id={filled[index]} title={filled[index]} shape="portrait" decorative />{characters.find(item => item.id === filled[index])?.name}</strong>}
       </button>)}</div>
     {!done ? <form className="game-form" onSubmit={submit}>
-      <label>Personaje para la casilla<input value={entry} onChange={event => setEntry(event.target.value)} list="team-characters" required /></label>
-      <datalist id="team-characters">{characters.filter(item => !Object.values(filled).includes(item.id)).map(item => <option key={item.id} value={item.name}>{item.alias}</option>)}</datalist>
+      <CharacterPicker label="Personaje para la casilla" value={entry} onChange={setEntry} items={characters.filter(item => !Object.values(filled).includes(item.id))} onPick={choose} />
       <button className="primary">Añadir</button>
     </form> : <><h3>{won ? '¡Equipo completo!' : 'Intentos agotados'}</h3><button onClick={reset}>Jugar de nuevo</button></>}
     <Verdict text={feedback} />

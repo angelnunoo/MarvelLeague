@@ -271,3 +271,10 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - Fallo revisado en los registros de Supabase: contraseña incorrecta en una cuenta ya existente.
 - Casilla «Mostrar contraseña» y aviso en español cuando el correo ya tiene cuenta.
 - Ejecutado: ESLint, build y 74/74 Playwright.
+
+## Selector con fotos y preguntas difíciles · 18 de diciembre
+- Grid, Draft y Guesser eligen personaje tocando su foto.
+- 210 preguntas narrativas difíciles nuevas (333 en total), que salen antes que las fáciles; fuera las de fase.
+- Nueva redacción de verdadero/falso, antes o después y reparto.
+- Migración 202612180035 para el reto diario, pendiente de aplicar en Supabase.
+- Ejecutado: ESLint, build, 8/8 Vitest, test:db 1/1. Playwright: 73/74 en la última pasada y las dos inestables, repetidas aparte.

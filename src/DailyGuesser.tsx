@@ -1,11 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { CircleHelp } from 'lucide-react'
 import { supabase } from './supabase'
-import { namesOf, normalizeAnswer } from './content/catalogue'
+import { normalizeAnswer } from './content/catalogue'
 import { Comparison, type ComparisonRow } from './Guesser'
 import { ChallengeReport } from './ChallengeReport'
 import { Won } from './Rewards'
 import { Art } from './art'
+import { CharacterPicker } from './CharacterPicker'
 
 type State = { day: string; hints: number; finished: boolean; surrendered?: boolean; points: number; rows: ComparisonRow[]
   clues: string[]; options: { id: string; name: string; alias: string }[] | null }
@@ -58,8 +59,7 @@ export function DailyGuesser({archiveDay}:{archiveDay?:string}) {
     <div className="game-top"><div><p className="eyebrow">MODO COMPETITIVO</p><h2>{state?.surrendered ? 'Guesser cerrado' : state?.finished ? 'Guesser completado' : 'Personaje del día'}</h2></div>
       {state && <strong className="game-score">{state.points} pts</strong>}</div>
     {state && !state.finished && <><form className="game-form" onSubmit={submit}>
-      <label>Personaje o alias<input value={text} onChange={event => setText(event.target.value)} list="daily-guess-options" required autoComplete="off" /></label>
-      <datalist id="daily-guess-options">{state.options?.map(option => <option key={option.id} value={option.name}>{namesOf(option).slice(1).join(" · ")}</option>)}</datalist>
+      <CharacterPicker label="Personaje o alias" value={text} onChange={setText} items={(state.options ?? []).filter(option => !state.rows.some(row => row.id === option.id))} disabled={pending} onPick={item => void send('guess', item.id)} />
       <button className="primary" disabled={pending}>Comparar</button></form>
       <div className="friends-actions">
         {state.hints < 2 && <button className="hint-button" disabled={pending} onClick={() => void send('hint', String(state.hints))}><CircleHelp size={17} /> Usar pista · 120 pts</button>}
