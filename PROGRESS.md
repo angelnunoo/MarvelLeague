@@ -219,3 +219,10 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - A petición del propietario se quitó el código de invitación. `/#cuenta` pide correo, contraseña y usuario; hay que confirmar el correo. Cualquiera con el enlace puede entrar en la liga.
 - `202612170034_open_registration.sql` añade `ml_join_open` (denegada a invitados), aplicada en `marvelleague-dev`. Las funciones y tablas de invitaciones se conservan sin uso.
 - ESLint, TypeScript, build, 8 Vitest, integración PostgreSQL y 72 Playwright pasan. La web de Vercel aún pide código hasta que se publique.
+
+## Fotos de personajes · 18 de diciembre de 2026
+
+- `scripts/fetch-images.mjs` busca la foto principal de cada intérprete en Wikipedia y conserva solo las de Wikimedia Commons con licencia CC BY, CC BY-SA, CC0 o dominio público. Resultado: 80 de 81 personajes (falta Tony Leung). Las 80 direcciones respondieron como imagen.
+- Universo muestra la foto con su autor y licencia en cada ficha, y la lista completa en «Créditos de las fotos». Si una foto no carga, queda el retrato original con iniciales.
+- Películas y series siguen con carteles originales: no existen carteles oficiales con licencia libre. Origen y criterio en SOURCES.md.
+- ESLint, build, 8 Vitest y 72 Playwright pasan. Publicado en `main` a petición del propietario.

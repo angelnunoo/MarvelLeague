@@ -25,6 +25,8 @@ Revisión de la ampliación del catálogo el 11 de diciembre de 2026. Las migrac
 - Secuencias de sucesos, lugares, diálogos, escenas poscréditos, alineaciones, grupos de Connections y acertijos de Emoji: redacción propia a partir de las obras indicadas, sin verificación automática.
 - No se han añadido imágenes ni fuentes externas.
 
-## Arte de la interfaz · 17 de diciembre de 2026
+## Arte de la interfaz · 17 y 18 de diciembre de 2026
 
-Los pósters, portadas y retratos son composiciones originales generadas por `src/art.tsx` (formas SVG, color e iniciales o título). No usan material de terceros salvo los iconos de Lucide ya incluidos en el proyecto. Para añadir una imagen, registra en `src/content/art.json` su clave (identificador de personaje o título) con `src`, `author`, `license` y `source`, documéntala aquí y usa nombres de archivo que no revelen soluciones.
+- Los carteles, las portadas y los retratos sin foto son composiciones originales generadas por `src/art.tsx` (formas SVG, color e iniciales o título). No hay carteles ni imágenes oficiales porque Marvel y Disney no las publican con licencia libre.
+- Los retratos de personajes usan la foto del intérprete en Wikimedia Commons (80 de 81; falta Tony Leung, sin foto libre localizada; la de Chris Evans se localizó por búsqueda en Commons). `scripts/fetch-images.mjs` consulta las API de Wikipedia y Commons, conserva solo CC BY, CC BY-SA, CC0 y dominio público, y guarda dirección en miniatura, autor, licencia y página de origen en `src/content/art.json`. Las imágenes no se copian al repositorio: se cargan desde `upload.wikimedia.org`. Los créditos se muestran en Universo → Créditos de las fotos.
+- Si una foto no carga, queda el retrato original con las iniciales.

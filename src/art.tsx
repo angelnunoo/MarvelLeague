@@ -1,10 +1,15 @@
 import { useState } from 'react'
 import { Activity, BookOpen, Brain, Clapperboard, Clock3, Crosshair, Dices, Film, Flame, Grid2X2, Heart, Image, Layers, Link2, MapPin, MessageSquareQuote, Puzzle, Rocket, Search, Shield, Skull, Smile, Star, Swords, Timer, UsersRound, type LucideIcon } from 'lucide-react'
 import manifest from './content/art.json' with { type: 'json' }
+import { characters } from './content/catalogue'
 
 // Solo entran aquí imágenes con licencia documentada en SOURCES.md. Sin entrada se dibuja arte original.
-type Licensed = { src: string; author: string; license: string; source: string }
+export type Licensed = { src: string; author: string; license: string; source: string }
 const licensed = manifest as Record<string, Licensed>
+const idByName = new Map(characters.map(item => [item.name, item.id]))
+/** Foto con licencia libre de un personaje (por identificador o por nombre), si existe. */
+export const photoOf = (key: string): Licensed | undefined => licensed[key] ?? licensed[idByName.get(key) ?? '']
+export const photoCredits = () => characters.flatMap(item => licensed[item.id] ? [{ id: item.id, name: item.name, actor: item.actor, ...licensed[item.id] }] : [])
 
 const look: Record<string, [LucideIcon, number]> = {
   guesser: [Crosshair, 352], grid: [Grid2X2, 210], frames: [Image, 265], connections: [Layers, 165], timeline: [Clock3, 38],
@@ -21,7 +26,7 @@ const initials = (value: string) => value.split(/[\s-]+/).filter(word => word.le
 export function Art({ id, title, shape = 'poster', hue, decorative = false }: {
   id?: string; title: string; shape?: 'poster' | 'cover' | 'portrait'; hue?: number; decorative?: boolean
 }) {
-  const image = licensed[id ?? title]
+  const image = photoOf(id ?? title)
   const [broken, setBroken] = useState(false)
   const seed = hash(title)
   const tone = hue ?? seed % 360
@@ -36,6 +41,6 @@ export function Art({ id, title, shape = 'poster', hue, decorative = false }: {
       <path d={`M0 ${height * (.58 + (seed % 17) / 100)} L${width} ${height * (.34 + (seed % 23) / 100)} V${height} H0 Z`} fill={`hsl(${(tone + 310) % 360} 48% 11%)`} opacity=".86" />
     </svg>
     {shape === 'portrait' ? <b aria-hidden="true">{initials(title)}</b> : <strong aria-hidden="true">{title}</strong>}
-    {image && !broken && <img src={image.src} alt="" loading="lazy" decoding="async" width={width} height={height} onError={() => setBroken(true)} />}
+    {image && !broken && <img src={image.src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" width={width} height={height} onError={() => setBroken(true)} />}
   </span>
 }
