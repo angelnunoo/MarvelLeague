@@ -258,3 +258,11 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 
 - 81 fotos aportadas por el usuario, recortadas a 400×400 en `public/personajes/`; se usan en retratos y portadas. Se retiran los créditos de Wikimedia de Universo.
 - Verificado en local: ESLint, build, 8/8 Vitest y 74/74 Playwright.
+
+## Carteles, logo, retos y perfil · 18 de diciembre
+- 67 carteles de películas y series a 400×600 en `public/posters/`. Falta el de Guardians of the Galaxy Vol. 3.
+- Logo y favicon nuevos (escudo con rayo); iconos PWA regenerados y caché del service worker en v2.
+- Perfil: avatar desde los personajes, portada desde los carteles, botón «Sorpréndeme» y portada animada.
+- Retos entre amigos: prueba de base de datos con un duelo completo (invitar, aceptar, 5 rondas, resultado y comparativa).
+- Ejecutado: ESLint sin avisos, build, 8/8 Vitest, test:db 1/1 y 74/74 Playwright.
+- Sin probar: un reto con dos cuentas reales en la web publicada.

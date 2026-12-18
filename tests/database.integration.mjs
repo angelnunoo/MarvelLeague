@@ -446,6 +446,33 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
       }
     }
     assert.equal((await playPrivate('state')).status,'finished')
+    // Duelo completo entre dos amistades: invitar, aceptar, jugar las cinco rondas y ver el resultado.
+    await assume(ids[1])
+    const [{ id: duel }] = await sql("select public.ml_challenge_friends(array['Gamma'],'duel',false) as id")
+    await assume(ids[2])
+    assert.equal((await sql('select direction, status from public.ml_room_invitations() where room = $1', [duel]))[0].status, 'pending')
+    await sql('select public.ml_reply_room_invite($1,true)', [duel])
+    const playDuel = (operation, index = null, choice = null) =>
+      sql('select public.ml_room_action($1,$2,$3,$4) as state', [duel, operation, index, choice]).then(rows => rows[0].state)
+    for (const id of [ids[1], ids[2]]) { await assume(id); await playDuel('ready') }
+    await assume(ids[1])
+    assert.equal((await playDuel('start')).status, 'playing')
+    await db.exec('reset role')
+    const [{ questions: duelQuestions }] = await sql('select questions from marvelleague.rooms where id = $1', [duel])
+    for (let index = 0; index < 5; index++) {
+      await assume(ids[1])
+      await playDuel('answer', index, duelQuestions[index].answer)
+      await assume(ids[2])
+      await playDuel('answer', index, duelQuestions[index].options.find(option => option !== duelQuestions[index].answer))
+    }
+    await assume(ids[1])
+    const finished = await playDuel('state')
+    assert.equal(finished.status, 'finished')
+    assert.deepEqual(finished.members.map(member => [member.handle, member.hits]).sort(), [['Beta', 5], ['Gamma', 0]])
+    const [{ result }] = await sql("select public.ml_compare_friend('Gamma') as result")
+    assert.ok(result.wins >= 1)
+    assert.equal(result.recent[0].room, duel)
+
     await assume(ids[1])
     const [{ id: blockedRoom }] = await sql("select public.ml_challenge_friends(array['Gamma'],'duel',false) as id")
     await db.exec('reset role')

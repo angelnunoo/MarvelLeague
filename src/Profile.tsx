@@ -5,7 +5,8 @@ import { films } from './films'
 import { catalog, playable } from './catalog'
 import { Collection, type RewardsState } from './Rewards'
 import { cosmetics, type Reward } from './rewardNames'
-import { Art } from './art'
+import { Art, photoOf } from './art'
+import { posterOf } from './content/posters'
 import { supabase } from './supabase'
 
 const avatars = { star: Sparkles, shield: Shield, moon: Moon, bolt: Zap }
@@ -189,6 +190,24 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
   const favouriteCharacter = characters.find(item => item.id === display.favoriteCharacter)
   const busy = pending || preparingImage
 
+  // Una foto de personaje o un cartel se guardan como cualquier imagen subida, ya reducidos.
+  async function pickImage(source: string, kind: 'avatarImage' | 'coverImage') {
+    try {
+      const response = await fetch(source)
+      if (!response.ok) throw Error('La imagen no está disponible.')
+      await changeImage(new File([await response.blob()], 'galeria.webp', { type: 'image/webp' }), kind)
+    } catch (error) { setSaveError(error instanceof Error ? error.message : 'No se pudo preparar la imagen.') }
+  }
+
+  function surprise() {
+    const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)]
+    const hero = pick(characters)
+    setDraft(previous => previous && { ...previous, favoriteCharacter: hero.id, accent: pick(Object.keys(accents) as Style['accent'][]),
+      cover: pick(Object.keys(covers) as Style['cover'][]), showCover: true, favoriteFilm: pick(filmChoices),
+      favoriteSeries: pick(works.filter(item => item.kind === 'series')).title })
+    void pickImage(photoOf(hero.id)!, 'avatarImage')
+  }
+
   function toggleGame(game: string) {
     if (!draft) return
     const games = draft.favoriteGames
@@ -239,6 +258,16 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
     </article>
     {draft && <form className="panel profile-form" onSubmit={submit}>
       <h3>Editar perfil</h3>
+      <button type="button" className="secondary profile-span" disabled={busy} onClick={surprise}>🎲 Sorpréndeme con un estilo</button>
+      <details className="profile-span"><summary>Elegir un personaje como avatar</summary>
+        <div className="profile-picker">{characters.map(item => <button key={item.id} type="button" disabled={busy} aria-label={'Avatar de ' + item.name}
+          onClick={() => void pickImage(photoOf(item.id)!, 'avatarImage')}><Art id={item.id} title={item.name} shape="portrait" decorative /></button>)}</div>
+      </details>
+      <details className="profile-span"><summary>Elegir un cartel como portada</summary>
+        <div className="profile-picker posters-picker">{[...films.map(film => String(film[0])), ...works.map(item => item.title)].filter(posterOf).map(title =>
+          <button key={title} type="button" disabled={busy} aria-label={'Portada de ' + title}
+            onClick={() => void pickImage(posterOf(title)!, 'coverImage')}><Art title={title} decorative /></button>)}</div>
+      </details>
       <label>Nombre visible<input value={draft.displayName} maxLength={40} onChange={event => change('displayName',event.target.value)} /></label>
       <label>@Usuario<input value={draft.handle} required pattern="[A-Za-z0-9_]{3,24}" maxLength={24} onChange={event => change('handle',event.target.value)} /></label>
       <label className="profile-span">Biografía<textarea value={draft.bio} maxLength={280} rows={3} onChange={event => change('bio',event.target.value)} /></label>

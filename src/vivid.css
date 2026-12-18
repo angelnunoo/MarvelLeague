@@ -67,3 +67,24 @@ main>h1{margin-bottom:16px}
 /* Fotos de personajes: mismo encuadre en toda la página. */
 .art img{object-position:center}
 .art-poster strong{z-index:3;left:0;right:0;bottom:0;padding:34px 8px 10px;text-align:center;background:linear-gradient(transparent,#000d 55%)}
+
+/* Carteles: la imagen ya lleva el título. */
+.art.has-poster strong{display:none}
+
+/* Perfil con vida. */
+.profile-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;max-height:260px;overflow-y:auto;padding:4px;margin-top:8px}
+.profile-picker button{padding:4px;background:transparent;border:2px solid transparent;border-radius:12px}
+.profile-picker button:hover{border-color:var(--gold)}
+.profile-picker .art{width:100%}
+.profile-picker.posters-picker{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
+.profile-cover{border:2px solid var(--profile-accent);box-shadow:0 24px 50px -28px var(--profile-accent)}
+.profile-avatar{box-shadow:0 0 0 3px var(--profile-accent),0 0 28px var(--profile-accent)}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+@media(prefers-reduced-motion:no-preference){
+  .profile-cover.ember,.profile-cover.cosmic,.profile-cover.midnight{background-size:180% 180%;animation:cover-drift 9s ease-in-out infinite alternate}
+  @keyframes cover-drift{to{background-position:100% 100%}}
+  .profile-avatar{animation:avatar-glow 2.4s ease-in-out infinite alternate}
+  @keyframes avatar-glow{to{box-shadow:0 0 0 4px var(--profile-accent),0 0 44px var(--profile-accent)}}
+  .profile-cover .favourites figure{transition:transform .2s}
+  .profile-cover .favourites figure:hover{transform:translateY(-6px) rotate(-2deg)}
+}

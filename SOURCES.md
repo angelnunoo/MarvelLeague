@@ -38,3 +38,7 @@ Revisión de la ampliación del catálogo el 11 de diciembre de 2026. Las migrac
 ## Fotos de personajes
 
 `public/personajes/` contiene 81 imágenes aportadas por el propietario del proyecto, recortadas a 400×400. Parecen material promocional y fotogramas de las películas: su origen y licencia no están verificados. Sustituyen a las fotos de Wikimedia Commons de `src/content/art.json`, que ya no se muestran.
+
+## Carteles y logo (18 de diciembre)
+- `public/posters/`: copias recortadas de los carteles aportados por el propietario en `imagenes/`. Origen y licencia sin comprobar.
+- `public/mark.svg`, `icon-192.png`, `icon-512.png`: dibujo original hecho para el proyecto.

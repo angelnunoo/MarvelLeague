@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Activity, BookOpen, Brain, Clapperboard, Clock3, Crosshair, Dices, Film, Flame, Grid2X2, Heart, Image, Layers, Link2, MapPin, MessageSquareQuote, Puzzle, Rocket, Search, Shield, Skull, Smile, Star, Swords, Timer, UsersRound, type LucideIcon } from 'lucide-react'
 import { characters } from './content/catalogue'
 import { avatarSvg } from './avatars'
+import { posterOf } from './content/posters'
 
 const idByName = new Map(characters.map(item => [item.name, item.id]))
 const known = new Set<string>(characters.map(item => item.id))
@@ -41,11 +42,12 @@ export function Art({ id, title, shape = 'poster', hue, decorative = false }: {
   const lead = shape === 'poster' && !id ? leads.find(([pattern]) => pattern.test(title))?.[1] : undefined
   const drawing = shape === 'portrait' ? avatarSvg(id ?? idByName.get(title) ?? '') : lead ? avatarSvg(lead) : undefined
   // El retrato usa la foto del personaje; la portada, la de su protagonista. El dibujo queda de reserva.
-  const image = shape === 'portrait' ? photoOf(id ?? title) : lead ? photoOf(lead) : undefined
+  const poster = shape === 'poster' && !id ? posterOf(title) : undefined
+  const image = shape === 'portrait' ? photoOf(id ?? title) : poster ?? (lead ? photoOf(lead) : undefined)
   const [width, height] = shape === 'poster' ? [200, 300] : shape === 'cover' ? [320, 180] : [200, 200]
   const x = width * (.25 + (seed % 50) / 100)
   const y = height * (.2 + ((seed >> 6) % 30) / 100)
-  return <span className={'art art-' + shape} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : title} aria-hidden={decorative || undefined}>
+  return <span className={'art art-' + shape + (poster && broken !== poster ? ' has-poster' : '')} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : title} aria-hidden={decorative || undefined}>
     <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width={width} height={height} fill={`hsl(${tone} 46% 17%)`} />
       <circle cx={x} cy={y} r={width * .62} fill={`hsl(${(tone + 34) % 360} 62% 34%)`} opacity=".55" />
@@ -54,6 +56,6 @@ export function Art({ id, title, shape = 'poster', hue, decorative = false }: {
       {drawing && <g className="avatar" transform={shape === 'poster' ? 'translate(0 55)' : undefined} dangerouslySetInnerHTML={{ __html: drawing }} />}
     </svg>
     {shape === 'portrait' ? !drawing && <b aria-hidden="true">{initials(title)}</b> : <strong aria-hidden="true">{title}</strong>}
-    {image && broken !== image && <img src={image} alt="" loading="lazy" decoding="async" width={400} height={400} onError={() => setBroken(image)} />}
+    {image && broken !== image && <img src={image} alt="" loading="lazy" decoding="async" width={400} height={poster ? 600 : 400} onError={() => setBroken(image)} />}
   </span>
 }
