@@ -126,3 +126,96 @@ Rama `unir-codigos`: une `angelnunoo/marvel_league` (13 de diciembre) con este r
 - Las entradas fechadas en DECISIONS.md y TESTING.md procedentes del 13 de diciembre mencionan el sistema descartado y sus pruebas.
 - Con Node 24: ESLint, TypeScript, build, 7 pruebas Vitest, integración PostgreSQL local (incluye 029 a 031) y 68 pruebas Playwright. Supabase real sin cambios.
 - Ensayo antes de aplicar: `npm run check:supabase -- --rehearse-upgrade`. Aplicación: `npm run check:supabase -- --upgrade`.
+
+## Ampliación de contenido y diseño · 17 de diciembre de 2026
+
+Rama local `contenido-y-diseno`, sin publicar ni subir. Supabase remoto sin cambios.
+
+- Catálogo: de 20 a 81 personajes (héroes, villanos y antihéroes), 107 preguntas narrativas nuevas, 30 acertijos de Emoji (28 activos al quitar dos nombres duplicados), 13 lugares, 12 escenas poscréditos, 12 diálogos, 8 alineaciones, 26 secuencias de sucesos, 18 grupos de Connections/Impostor y más criterios de Grid.
+- Diseño: nueva hoja `src/polish.css`.
+- Migración nueva `202612170032_content_expansion.sql` para los retos diarios (repetible; no cambia días ya preparados). Los personajes que debutan en series quedan solo en prácticas porque la tabla exige debut en película.
+
+### Contenido único por juego (práctica)
+
+Medido con `scripts/content-audit.test.mts` (1500 semillas por dificultad). «Antes» de Impostor, Timeline, Higher or Lower y Memory se calcula a partir de las 23 películas que usaban. Los niveles son editoriales.
+
+| Juego | Antes | Después | Factor | Fácil / Media / Difícil / Experto | Personajes nuevos elegibles | Qué se cuenta |
+|---|---:|---:|---:|---|---:|---|
+| guesser | 20 | 81 | 4,0× | 29 / 81 / 75 / 52 | 61 |  |
+| who-am-i | 20 | 81 | 4,0× | 29 / 81 / 75 / 52 | 61 |  |
+| quiz | 82 | 214 | 2,6× | 89 / 166 / 180 / 125 | — |  |
+| survival | 141 | 316 | 2,2× | 140 / 214 / 251 / 201 | — |  |
+| speedrun | 141 | 316 | 2,2× | 140 / 214 / 251 / 201 | — |  |
+| true-false | 141 | 315 | 2,2× | 122 / 207 / 223 / 198 | — |  |
+| emoji | 22 | 50 | 2,3× | 26 / 42 / 42 / 24 | — |  |
+| grid | 2 | 4996 | 2498,0× | 1397 / 1403 / 1401 / 1404 | 61 | combinaciones de filas y columnas |
+| draft | 20 | 5186 | 259,3× | 1460 / 1456 / 1408 / 1409 | 61 | combinaciones de condiciones |
+| connections | 1 | 2619 | 2619,0× | 1194 / 1193 / 1187 / 1193 | — | combinaciones de cuatro grupos |
+| impostor | 23 | 1594 | 69,3× | 1575 / 1575 / 1580 / 1575 | — | antes: películas como respuesta; después: grupo y elemento intruso |
+| cast | 20 | 81 | 4,0× | 29 / 81 / 75 / 52 | 61 |  |
+| missing-hero | 11 | 47 | 4,3× | 47 / 47 / 47 / 47 | — |  |
+| movie-link | 109 | 942 | 8,6× | 445 / 591 / 583 / 448 | 61 | parejas de fichas |
+| quotes | 6 | 18 | 3,0× | 5 / 5 / 5 / 8 | — |  |
+| locations | 7 | 20 | 2,9× | 5 / 6 / 5 / 9 | — |  |
+| post-credits | 8 | 20 | 2,5× | 5 / 7 / 5 / 8 | — |  |
+| endgame | 601 | 1322 | 2,2× | 900 / 983 / 981 / 876 | 61 | pruebas distintas |
+| timeline | 23 | 152 | 6,6× | sin niveles | — | sucesos y películas ordenables |
+| higher-lower | 506 | 1026 | 2,0× | sin niveles | — | comparaciones en ambos sentidos |
+| memory | 23 | 98 | 4,3× | sin niveles | 61 | parejas |
+| wordle | 8 | 54 | 6,8× | sin niveles | — | palabras |
+
+### Siguen cortos o sin medir
+
+- Frames: 0 antes y 0 después; faltan imágenes autorizadas.
+- Endgame: 2,2× en muestra, pero sus cinco pruebas reutilizan contenido de otros juegos.
+- Last Standing y Boss Battle: multijugador, no medidos; necesitan Supabase.
+- Quotes, Locations y Post-Credits: pocas opciones por nivel (5 a 9 por partida de 5), así que se repiten pronto dentro de un mismo nivel.
+- Grid y Draft: cuentan combinaciones; las condiciones base son 10 filas y 12 columnas.
+- El filtro de spoilers sigue disponible solo en Guesser, Emoji y Quiz.
+
+### Repeticiones detectadas
+
+- Dos respuestas de Emoji duplicadas (Ant-Man y Loki como personaje y como obra): se quitó la segunda.
+- Connections tenía un único tablero; ahora una prueba comprueba en 365 tableros que cada ficha pertenece a un solo grupo.
+- Guesser diario: 77 personajes en 368 fechas, separación mínima de 31 días.
+
+### Comprobaciones (Node 24)
+
+- ESLint, TypeScript, build, 8 pruebas Vitest, 68 pruebas Playwright y `test:variety` (0 partidas incompletas).
+- Integración PostgreSQL local: 365 días de Quiz, Survival, Speedrun, Emoji y Cast, sin días inválidos.
+- Chromium local: tres partidas seguidas de Guesser (acierto de Ant-Man y Ghost, nuevos, escribiendo alias), tres de Emoji y tres de Quiz sin errores de página; a 320 px sin desbordamiento en Grid, Connections, Timeline y Memory.
+
+## Rediseño visual, perfil que evoluciona y sección Hoy · 17 de diciembre de 2026
+
+Cambios locales en la rama `contenido-y-diseno`, sin publicar.
+
+| Ruta | Qué cambia | Cómo probarlo |
+| --- | --- | --- |
+| `/#inicio` | Portada con el reto destacado (rota entre Guesser, Emoji y Quiz) y «Jugar al reto de hoy»; con sesión, progreso del día, tres retos, invitaciones pendientes y acceso a Esta semana. Cada minijuego tiene icono y color. | Abrir sin sesión y con sesión, en móvil y escritorio. |
+| `/#diario` («Hoy») | Retos del día con estado, progreso, puntos, cuenta atrás de Madrid y aviso si falta Guesser, Emoji o Quiz; se recarga al cambiar de día. Misiones diarias y semanales. | Abrir un reto desde su tarjeta, terminarlo y volver. |
+| `/#diario/<juego>` | Abre el reto directamente. Al cerrar muestra puntos de temporada, XP y recompensas nuevas. | Terminar un Emoji y recargar: no vuelve a conceder. |
+| `/#cuenta`, `/#perfil/<usuario>` | Portada coleccionable, favoritos con arte, próximo logro, cara a cara por amigo y pestaña Colección (portadas, títulos, marcos, misiones e historial). | Colección → «Usar portada» tras el primer diario. |
+| `/#universo` | Nueva: búsqueda, sagas por fase, retratos, fichas y pósters, con filtro de obras vistas. | Activar el filtro sin marcar obras: no aparece ninguna ficha. |
+| Guesser, Emoji, Quiz | Retrato en comparaciones y al revelar; arte de la respuesta en las explicaciones finales. | Terminar una práctica de cada uno. |
+
+- **Imágenes:** todo es arte original generado en el navegador a partir del nombre. No se incluyen pósters ni fotografías oficiales. `src/content/art.json` (vacío) admite imágenes con licencia; si una falla queda el arte original.
+- **Diarios:** el repositorio programa Quiz, Guesser y otros 13 modos (15 competitivos) con ocho días de antelación mediante `pg_cron`, con control de repeticiones. No se ha verificado cuáles están activos en el Supabase remoto.
+- **Recompensas (solo cosméticas):** ocho hitos con insignia, título, marco y portada (primer diario, 10/10 en Quiz, cinco Guesser, primer duelo, racha de siete, cien aciertos, 1350 XP, diez misiones) y misiones rotativas diarias y semanales. PostgreSQL las concede una sola vez (`202612170033_progression.sql`). La única misión con amigos es el duelo semanal; siempre hay misiones individuales.
+- **Puntuación:** sin cambios. La práctica y el archivo no dan puntos ni XP; el encargo mencionaba XP por práctica, pero las reglas actuales no la conceden.
+- **Comprobaciones (Node 24):** ESLint, TypeScript, build, 8 Vitest, 72 Playwright e integración PostgreSQL local. La integración recorre dos cuentas nuevas: reto de hoy, puntos una sola vez, perfil, marcador de amistades, tercero bloqueado y cambio de día. Playwright repite el recorrido con dos contextos y Supabase simulado, a 320 px y escritorio. La imagen que falla se comprobó a mano en Chromium.
+- **Bloqueo:** falta `MARVELLEAGUE_DB_URL` en `.env.supabase.local`. Las migraciones 023 a 033 siguen sin aplicar en remoto y falta la prueba con dos cuentas reales. Sin la 033, «Hoy» usa `ml_daily_available` (sin progreso parcial ni puntos) y no hay misiones nuevas ni portadas coleccionables.
+
+## Migraciones aplicadas en Supabase de desarrollo · 17 de diciembre de 2026
+
+- Proyecto `marvelleague-dev` (`csjbbcyxvixshzfssprl`), desde el editor SQL del panel. Antes había 006 a 022; se ensayó en una transacción revertida y después se aplicaron 023 a 033, sin borrar datos (no había jugadores).
+- pgTAP: 32 de 33. Falla «the single administrator is configured» porque aún no hay administrador.
+- Verificado: 15 diarios activos (Quiz, Guesser y 13 modos) preparados para ocho días, tres tareas `pg_cron` activas, `ml_today` denegada a invitados y 78 personajes.
+- Se movió el comentario inicial de la migración 032 detrás de `begin;` para que `check-supabase` la acepte.
+- Con autorización del propietario: la cuenta confirmada se dio de alta como jugador (`Nuno`, editable) y administrador; Site URL y una URL de redirección apuntan a `https://marvelleague-app.vercel.app`.
+- Pendiente: activar MFA en esa cuenta (necesaria para emitir invitaciones), comprobar el correo de confirmación real y probar con dos cuentas. El sitio de Vercel sigue con el código anterior al rediseño.
+
+## Alta sin código de invitación · 17 de diciembre de 2026
+
+- A petición del propietario se quitó el código de invitación. `/#cuenta` pide correo, contraseña y usuario; hay que confirmar el correo. Cualquiera con el enlace puede entrar en la liga.
+- `202612170034_open_registration.sql` añade `ml_join_open` (denegada a invitados), aplicada en `marvelleague-dev`. Las funciones y tablas de invitaciones se conservan sin uso.
+- ESLint, TypeScript, build, 8 Vitest, integración PostgreSQL y 72 Playwright pasan. La web de Vercel aún pide código hasta que se publique.

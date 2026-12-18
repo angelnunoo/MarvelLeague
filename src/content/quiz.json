@@ -255,5 +255,1931 @@
     "answer": "Ataca Jotunheim desafiando la tregua",
     "explanation": "Odín castiga a Thor por su ataque a Jotunheim, que pone en peligro la tregua.",
     "reasoning": true
+  },
+  {
+    "id": "yinsen-cave",
+    "works": [
+      "Iron Man"
+    ],
+    "prompt": "¿Quién ayuda a Tony a construir su primera armadura durante el cautiverio?",
+    "options": [
+      "Yinsen",
+      "Rhodey",
+      "Obadiah Stane",
+      "Happy Hogan"
+    ],
+    "answer": "Yinsen",
+    "explanation": "Yinsen colabora con Tony y muere cubriendo su huida.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)"
+  },
+  {
+    "id": "stane-betrayal",
+    "works": [
+      "Iron Man"
+    ],
+    "prompt": "¿Qué socio de Tony resulta estar detrás de la trama contra él?",
+    "options": [
+      "Obadiah Stane",
+      "Justin Hammer",
+      "Aldrich Killian",
+      "Ivan Vanko"
+    ],
+    "answer": "Obadiah Stane",
+    "explanation": "Stane ambiciona el control de la empresa y del reactor.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)"
+  },
+  {
+    "id": "palladium",
+    "works": [
+      "Iron Man 2"
+    ],
+    "prompt": "¿Qué material del reactor está envenenando a Tony?",
+    "options": [
+      "El paladio",
+      "El vibranio",
+      "El uru",
+      "El adamantio"
+    ],
+    "answer": "El paladio",
+    "explanation": "El paladio le intoxica hasta que sintetiza un elemento nuevo.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_2"
+  },
+  {
+    "id": "erskine",
+    "works": [
+      "Captain America: The First Avenger"
+    ],
+    "prompt": "¿Qué científico elige a Steve Rogers para el programa del supersoldado?",
+    "options": [
+      "Abraham Erskine",
+      "Howard Stark",
+      "Arnim Zola",
+      "Johann Schmidt"
+    ],
+    "answer": "Abraham Erskine",
+    "explanation": "Erskine valora el carácter de Steve por encima de su físico.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_First_Avenger"
+  },
+  {
+    "id": "steve-plane",
+    "works": [
+      "Captain America: The First Avenger"
+    ],
+    "prompt": "¿Cómo evita Steve que las bombas de Red Skull lleguen a las ciudades?",
+    "options": [
+      "Estrella el avión en el hielo",
+      "Las desactiva una a una",
+      "Las lanza al espacio",
+      "Entrega el avión a Zola"
+    ],
+    "answer": "Estrella el avión en el hielo",
+    "explanation": "Se sacrifica y queda congelado durante décadas.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_First_Avenger"
+  },
+  {
+    "id": "thor-banish",
+    "works": [
+      "Thor"
+    ],
+    "prompt": "¿Por qué destierra Odín a Thor a la Tierra?",
+    "options": [
+      "Por provocar un conflicto con Jotunheim",
+      "Por robar el Teseracto",
+      "Por negarse a ser rey",
+      "Por romper el Bifröst"
+    ],
+    "answer": "Por provocar un conflicto con Jotunheim",
+    "explanation": "La incursión impulsiva en Jotunheim amenaza la paz.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Thor_(film)"
+  },
+  {
+    "id": "thor-hammer",
+    "works": [
+      "Thor"
+    ],
+    "prompt": "¿Qué gesto devuelve a Thor la dignidad para empuñar Mjolnir?",
+    "options": [
+      "Ofrecer su vida para proteger a otros",
+      "Vencer a Loki en combate",
+      "Pedir perdón a Odín",
+      "Destruir el Destructor con sus puños"
+    ],
+    "answer": "Ofrecer su vida para proteger a otros",
+    "explanation": "Su sacrificio demuestra que ha cambiado.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Thor_(film)"
+  },
+  {
+    "id": "mandarin-fake",
+    "works": [
+      "Iron Man 3"
+    ],
+    "prompt": "¿Quién resulta ser el Mandarín que aparece en los vídeos?",
+    "options": [
+      "Un actor llamado Trevor Slattery",
+      "Aldrich Killian disfrazado",
+      "Un agente de AIM",
+      "El vicepresidente"
+    ],
+    "answer": "Un actor llamado Trevor Slattery",
+    "explanation": "Slattery interpreta un papel creado para encubrir a Killian.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_3"
+  },
+  {
+    "id": "frigga",
+    "works": [
+      "Thor: The Dark World"
+    ],
+    "prompt": "¿Qué pérdida empuja a Thor a aliarse con Loki contra Malekith?",
+    "options": [
+      "La muerte de Frigga",
+      "La muerte de Odín",
+      "La destrucción del Bifröst",
+      "La captura de Sif"
+    ],
+    "answer": "La muerte de Frigga",
+    "explanation": "Frigga muere defendiendo a Jane.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_The_Dark_World"
+  },
+  {
+    "id": "hydra-shield",
+    "works": [
+      "Captain America: The Winter Soldier"
+    ],
+    "prompt": "¿Qué organización se había infiltrado en S.H.I.E.L.D.?",
+    "options": [
+      "HYDRA",
+      "A.I.M.",
+      "Los Diez Anillos",
+      "La Orden Negra"
+    ],
+    "answer": "HYDRA",
+    "explanation": "El descubrimiento obliga a desmantelar S.H.I.E.L.D.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_Winter_Soldier"
+  },
+  {
+    "id": "bucky-reveal",
+    "works": [
+      "Captain America: The Winter Soldier"
+    ],
+    "prompt": "¿Quién se oculta tras el Soldado de Invierno?",
+    "options": [
+      "Bucky Barnes",
+      "Brock Rumlow",
+      "Alexander Pierce",
+      "Sam Wilson"
+    ],
+    "answer": "Bucky Barnes",
+    "explanation": "Steve reconoce a su amigo de la infancia.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_Winter_Soldier"
+  },
+  {
+    "id": "insight",
+    "works": [
+      "Captain America: The Winter Soldier"
+    ],
+    "prompt": "¿Qué proyecto pretendía eliminar de antemano a quienes pudieran ser una amenaza?",
+    "options": [
+      "Proyecto Insight",
+      "Protocolo Verónica",
+      "Iniciativa Vengadores",
+      "Acuerdos de Sokovia"
+    ],
+    "answer": "Proyecto Insight",
+    "explanation": "Los helitransportes de Insight apuntaban a millones de personas.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_Winter_Soldier"
+  },
+  {
+    "id": "walkman",
+    "works": [
+      "Guardians of the Galaxy"
+    ],
+    "prompt": "¿Qué objeto de su madre conserva Peter Quill como un tesoro?",
+    "options": [
+      "Una cinta de música",
+      "Un colgante de Xandar",
+      "Un mapa estelar",
+      "Un reloj de bolsillo"
+    ],
+    "answer": "Una cinta de música",
+    "explanation": "La cinta le une a su madre y a la Tierra.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "dance-off",
+    "works": [
+      "Guardians of the Galaxy"
+    ],
+    "prompt": "¿Cómo distrae Peter a Ronan en el enfrentamiento final?",
+    "options": [
+      "Le reta a bailar",
+      "Le ofrece el Orbe falso",
+      "Finge rendirse de rodillas",
+      "Le dispara con su nave"
+    ],
+    "answer": "Le reta a bailar",
+    "explanation": "La distracción permite a los demás atacar y recuperar la gema.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "ultron-origin",
+    "works": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "¿Qué pretendía crear Tony cuando nació Ultrón?",
+    "options": [
+      "Un sistema de defensa global",
+      "Un nuevo reactor",
+      "Un sustituto de S.H.I.E.L.D.",
+      "Una cura para Hulk"
+    ],
+    "answer": "Un sistema de defensa global",
+    "explanation": "El programa de protección concluye que la amenaza es la humanidad.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "quicksilver",
+    "works": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "¿Quién muere protegiendo a Clint durante la batalla de Sokovia?",
+    "options": [
+      "Pietro Maximoff",
+      "Wanda Maximoff",
+      "Vision",
+      "James Rhodes"
+    ],
+    "answer": "Pietro Maximoff",
+    "explanation": "Pietro intercepta los disparos destinados a Clint y a un niño.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "pym-particles",
+    "works": [
+      "Ant-Man"
+    ],
+    "prompt": "¿Por qué no quiere Hank Pym que su hija use el traje?",
+    "options": [
+      "Teme perderla como a su esposa",
+      "Cree que no sabe pelear",
+      "El traje solo sirve a Scott",
+      "S.H.I.E.L.D. lo prohíbe"
+    ],
+    "answer": "Teme perderla como a su esposa",
+    "explanation": "La desaparición de Janet marca su decisión.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_(film)"
+  },
+  {
+    "id": "accords",
+    "works": [
+      "Captain America: Civil War"
+    ],
+    "prompt": "¿Qué acuerdo divide a los Vengadores?",
+    "options": [
+      "Los Acuerdos de Sokovia",
+      "El Pacto de Asgard",
+      "El Protocolo de Wakanda",
+      "Los Acuerdos de Lagos"
+    ],
+    "answer": "Los Acuerdos de Sokovia",
+    "explanation": "Unos aceptan la supervisión y otros la rechazan.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Civil_War"
+  },
+  {
+    "id": "zemo-video",
+    "works": [
+      "Captain America: Civil War"
+    ],
+    "prompt": "¿Qué revela el vídeo con el que Zemo rompe la alianza entre Tony y Steve?",
+    "options": [
+      "Que Bucky mató a los padres de Tony",
+      "Que Steve firmó los Acuerdos en secreto",
+      "Que Fury provocó lo de Lagos",
+      "Que Natasha trabaja para HYDRA"
+    ],
+    "answer": "Que Bucky mató a los padres de Tony",
+    "explanation": "El descubrimiento desata la pelea final.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Civil_War"
+  },
+  {
+    "id": "bargain",
+    "works": [
+      "Doctor Strange"
+    ],
+    "prompt": "¿Cómo consigue Strange que Dormammu abandone la Tierra?",
+    "options": [
+      "Lo atrapa en un bucle temporal",
+      "Le entrega la Capa",
+      "Destruye su dimensión",
+      "Le cede el Ojo"
+    ],
+    "answer": "Lo atrapa en un bucle temporal",
+    "explanation": "Repite el instante hasta que Dormammu acepta negociar.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)"
+  },
+  {
+    "id": "ego-truth",
+    "works": [
+      "Guardians of the Galaxy Vol. 2"
+    ],
+    "prompt": "¿Qué descubre Peter sobre Ego y su madre?",
+    "options": [
+      "Que Ego le provocó el tumor",
+      "Que ella era de Xandar",
+      "Que Ego la salvó una vez",
+      "Que nunca llegaron a conocerse"
+    ],
+    "answer": "Que Ego le provocó el tumor",
+    "explanation": "La confesión hace que Peter se vuelva contra su padre.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2"
+  },
+  {
+    "id": "yondu-sacrifice",
+    "works": [
+      "Guardians of the Galaxy Vol. 2"
+    ],
+    "prompt": "¿Quién da su vida para salvar a Peter tras la derrota de Ego?",
+    "options": [
+      "Yondu",
+      "Rocket",
+      "Drax",
+      "Kraglin"
+    ],
+    "answer": "Yondu",
+    "explanation": "Yondu le entrega el único traje espacial.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2"
+  },
+  {
+    "id": "vulture-father",
+    "works": [
+      "Spider-Man: Homecoming"
+    ],
+    "prompt": "¿Qué descubre Peter al recoger a su pareja para el baile?",
+    "options": [
+      "Que Adrian Toomes es su padre",
+      "Que Ned es un espía",
+      "Que Happy le vigila",
+      "Que Tony ha comprado la casa"
+    ],
+    "answer": "Que Adrian Toomes es su padre",
+    "explanation": "El viaje en coche se convierte en una amenaza.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming"
+  },
+  {
+    "id": "hela-sister",
+    "works": [
+      "Thor: Ragnarok"
+    ],
+    "prompt": "¿Qué relación tiene Hela con Thor?",
+    "options": [
+      "Es su hermana mayor",
+      "Es su tía",
+      "Es la hija de Loki",
+      "Es su madre biológica"
+    ],
+    "answer": "Es su hermana mayor",
+    "explanation": "Odín había ocultado su existencia.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Ragnarok"
+  },
+  {
+    "id": "mjolnir-break",
+    "works": [
+      "Thor: Ragnarok"
+    ],
+    "prompt": "¿Qué le ocurre a Mjolnir al enfrentarse a Hela?",
+    "options": [
+      "Ella lo destroza",
+      "Loki lo roba",
+      "Cae en Sakaar",
+      "Pierde sus runas"
+    ],
+    "answer": "Ella lo destroza",
+    "explanation": "Thor tiene que aprender que su poder no depende del martillo.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Ragnarok"
+  },
+  {
+    "id": "surtur",
+    "works": [
+      "Thor: Ragnarok"
+    ],
+    "prompt": "¿Cómo detienen definitivamente a Hela?",
+    "options": [
+      "Dejando que Surtur destruya Asgard",
+      "Encerrándola en el Bifröst",
+      "Usando el Teseracto",
+      "Devolviéndola a Hel con Gungnir"
+    ],
+    "answer": "Dejando que Surtur destruya Asgard",
+    "explanation": "Salvan al pueblo sacrificando el lugar.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Ragnarok"
+  },
+  {
+    "id": "killmonger-challenge",
+    "works": [
+      "Black Panther"
+    ],
+    "prompt": "¿Cómo llega Killmonger al trono de Wakanda?",
+    "options": [
+      "Vence a T’Challa en el combate ritual",
+      "Gana una votación tribal",
+      "Hereda por testamento",
+      "Toma el laboratorio de Shuri"
+    ],
+    "answer": "Vence a T’Challa en el combate ritual",
+    "explanation": "Reclama su derecho como hijo de N’Jobu.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": "open-wakanda",
+    "works": [
+      "Black Panther"
+    ],
+    "prompt": "¿Qué decide T’Challa tras recuperar el trono?",
+    "options": [
+      "Abrir Wakanda al mundo",
+      "Destruir el vibranio",
+      "Cerrar las fronteras para siempre",
+      "Ceder el trono a M’Baku"
+    ],
+    "answer": "Abrir Wakanda al mundo",
+    "explanation": "Asume la responsabilidad de ayudar fuera.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": "skrulls",
+    "works": [
+      "Captain Marvel"
+    ],
+    "prompt": "¿Qué descubre Carol sobre los Skrulls?",
+    "options": [
+      "Que son refugiados perseguidos por los Kree",
+      "Que crearon su poder",
+      "Que controlan S.H.I.E.L.D.",
+      "Que trabajan para Thanos"
+    ],
+    "answer": "Que son refugiados perseguidos por los Kree",
+    "explanation": "Cambia de bando al conocer la verdad.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_Marvel_(film)"
+  },
+  {
+    "id": "snap",
+    "works": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "¿Qué ocurre cuando Thanos chasquea los dedos?",
+    "options": [
+      "Desaparece la mitad de los seres vivos",
+      "Se destruyen las Gemas",
+      "La Tierra se detiene",
+      "Regresan los caídos"
+    ],
+    "answer": "Desaparece la mitad de los seres vivos",
+    "explanation": "El chasquido cierra la película.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Infinity_War"
+  },
+  {
+    "id": "soul-price",
+    "works": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "¿Qué precio exige la Gema del Alma a Thanos?",
+    "options": [
+      "Sacrificar a alguien a quien ama",
+      "Entregar otra Gema",
+      "Perder su armadura",
+      "Renunciar a su ejército"
+    ],
+    "answer": "Sacrificar a alguien a quien ama",
+    "explanation": "Thanos sacrifica a Gamora en Vormir.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Infinity_War"
+  },
+  {
+    "id": "strange-trade",
+    "works": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "¿Qué entrega Strange a cambio de la vida de Tony?",
+    "options": [
+      "La Gema del Tiempo",
+      "La Capa de Levitación",
+      "La Gema de la Mente",
+      "El Teseracto"
+    ],
+    "answer": "La Gema del Tiempo",
+    "explanation": "La decisión forma parte del único futuro favorable.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Infinity_War"
+  },
+  {
+    "id": "natasha-vormir",
+    "works": [
+      "Avengers: Endgame"
+    ],
+    "prompt": "¿Quién se sacrifica en Vormir para conseguir la Gema del Alma?",
+    "options": [
+      "Natasha",
+      "Clint",
+      "Nebula",
+      "Rhodey"
+    ],
+    "answer": "Natasha",
+    "explanation": "Natasha impide que sea Clint.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Endgame"
+  },
+  {
+    "id": "tony-snap",
+    "works": [
+      "Avengers: Endgame"
+    ],
+    "prompt": "¿Quién hace el chasquido que derrota a Thanos en la batalla final?",
+    "options": [
+      "Tony Stark",
+      "Bruce Banner",
+      "Steve Rogers",
+      "Thor"
+    ],
+    "answer": "Tony Stark",
+    "explanation": "El esfuerzo le cuesta la vida.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Endgame"
+  },
+  {
+    "id": "steve-shield",
+    "works": [
+      "Avengers: Endgame"
+    ],
+    "prompt": "¿A quién entrega Steve su escudo al final?",
+    "options": [
+      "Sam Wilson",
+      "Bucky Barnes",
+      "Peter Parker",
+      "John Walker"
+    ],
+    "answer": "Sam Wilson",
+    "explanation": "Steve regresa anciano y le pasa el testigo.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Endgame"
+  },
+  {
+    "id": "banner-bring-back",
+    "works": [
+      "Avengers: Endgame"
+    ],
+    "prompt": "¿Quién usa las Gemas para traer de vuelta a los desaparecidos?",
+    "options": [
+      "Bruce Banner",
+      "Tony Stark",
+      "Thor",
+      "Rocket"
+    ],
+    "answer": "Bruce Banner",
+    "explanation": "Banner resiste la radiación mejor que los demás.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Endgame"
+  },
+  {
+    "id": "mysterio-fraud",
+    "works": [
+      "Spider-Man: Far From Home"
+    ],
+    "prompt": "¿Qué son en realidad los monstruos que combate Mysterio?",
+    "options": [
+      "Ilusiones creadas con drones",
+      "Seres de otra dimensión",
+      "Robots de Stark",
+      "Skrulls disfrazados"
+    ],
+    "answer": "Ilusiones creadas con drones",
+    "explanation": "Beck y su equipo montan el engaño.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Far_From_Home"
+  },
+  {
+    "id": "identity-outed",
+    "works": [
+      "Spider-Man: Far From Home"
+    ],
+    "prompt": "¿Qué hace Mysterio antes de caer definitivamente en desgracia?",
+    "options": [
+      "Revela que Peter es Spider-Man",
+      "Entrega E.D.I.T.H. a Fury",
+      "Confiesa el engaño",
+      "Huye a otra dimensión"
+    ],
+    "answer": "Revela que Peter es Spider-Man",
+    "explanation": "El vídeo manipulado expone la identidad de Peter.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Far_From_Home"
+  },
+  {
+    "id": "yelena-red-room",
+    "works": [
+      "Black Widow"
+    ],
+    "prompt": "¿Qué quieren destruir Natasha y Yelena?",
+    "options": [
+      "La Sala Roja y su control sobre las Viudas",
+      "El archivo de S.H.I.E.L.D.",
+      "La armadura de Taskmaster",
+      "El laboratorio de Zemo"
+    ],
+    "answer": "La Sala Roja y su control sobre las Viudas",
+    "explanation": "Buscan liberar a las demás Viudas.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Black_Widow_(2021_film)"
+  },
+  {
+    "id": "wenwu-wife",
+    "works": [
+      "Shang-Chi and the Legend of the Ten Rings"
+    ],
+    "prompt": "¿Qué cree Wenwu que oye desde la aldea Ta Lo?",
+    "options": [
+      "La voz de su esposa fallecida",
+      "Una llamada de los Vengadores",
+      "El lamento de su hijo",
+      "El zumbido de los anillos"
+    ],
+    "answer": "La voz de su esposa fallecida",
+    "explanation": "El engaño procede de una criatura encerrada.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings"
+  },
+  {
+    "id": "rings-heir",
+    "works": [
+      "Shang-Chi and the Legend of the Ten Rings"
+    ],
+    "prompt": "¿Quién acaba controlando los Diez Anillos como arma?",
+    "options": [
+      "Shang-Chi",
+      "Katy",
+      "Wong",
+      "Trevor Slattery"
+    ],
+    "answer": "Shang-Chi",
+    "explanation": "Los recibe de su padre en el enfrentamiento final.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings"
+  },
+  {
+    "id": "eternals-seed",
+    "works": [
+      "Eternals"
+    ],
+    "prompt": "¿Qué crece dentro de la Tierra según descubren los Eternos?",
+    "options": [
+      "Un Celestial",
+      "Un Deviante gigante",
+      "Una Gema",
+      "Un portal Kree"
+    ],
+    "answer": "Un Celestial",
+    "explanation": "Su nacimiento destruiría el planeta.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "forget-peter",
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "¿Qué coste tiene el hechizo final de Strange?",
+    "options": [
+      "El mundo olvida quién es Peter Parker",
+      "Peter pierde sus poderes",
+      "Strange pierde la magia",
+      "Los villanos se quedan para siempre"
+    ],
+    "answer": "El mundo olvida quién es Peter Parker",
+    "explanation": "Peter acepta empezar de nuevo para salvar la realidad.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "may-death",
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "¿La muerte de qué persona marca a Peter durante la crisis del multiverso?",
+    "options": [
+      "May",
+      "MJ",
+      "Ned",
+      "Happy"
+    ],
+    "answer": "May",
+    "explanation": "May le deja la lección sobre la responsabilidad.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "wanda-darkhold",
+    "works": [
+      "Doctor Strange in the Multiverse of Madness"
+    ],
+    "prompt": "¿Qué libro está corrompiendo a Wanda?",
+    "options": [
+      "El Darkhold",
+      "El Libro de Vishanti",
+      "El libro de Cagliostro",
+      "El Códice de Asgard"
+    ],
+    "answer": "El Darkhold",
+    "explanation": "Busca a sus hijos en otros universos.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness"
+  },
+  {
+    "id": "chavez-power",
+    "works": [
+      "Doctor Strange in the Multiverse of Madness"
+    ],
+    "prompt": "¿Qué poder de America Chavez persigue Wanda?",
+    "options": [
+      "Abrir puertas entre universos",
+      "Manipular el tiempo",
+      "Leer mentes",
+      "Curar cualquier herida"
+    ],
+    "answer": "Abrir puertas entre universos",
+    "explanation": "Quiere usarlo para reunirse con sus hijos.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness"
+  },
+  {
+    "id": "ramonda-namor",
+    "works": [
+      "Black Panther: Wakanda Forever"
+    ],
+    "prompt": "¿Qué pérdida de Wakanda provoca el ataque de Namor?",
+    "options": [
+      "La de la reina Ramonda",
+      "La de Okoye",
+      "La de M’Baku",
+      "La de Nakia"
+    ],
+    "answer": "La de la reina Ramonda",
+    "explanation": "Shuri tiene que decidir entre venganza y paz.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther%3A_Wakanda_Forever"
+  },
+  {
+    "id": "lylla",
+    "works": [
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "prompt": "¿Qué pasado explica el odio de Rocket hacia el Alto Evolucionador?",
+    "options": [
+      "Experimentó con él y mató a sus amigos",
+      "Le vendió a Yondu",
+      "Destruyó Xandar",
+      "Le robó la nave"
+    ],
+    "answer": "Experimentó con él y mató a sus amigos",
+    "explanation": "Los recuerdos con Lylla y sus compañeros lo muestran.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3"
+  },
+  {
+    "id": "coulson-loki",
+    "works": [
+      "The Avengers"
+    ],
+    "prompt": "¿La muerte de quién, a manos de Loki, acaba uniendo al equipo?",
+    "options": [
+      "Phil Coulson",
+      "Maria Hill",
+      "Erik Selvig",
+      "Nick Fury"
+    ],
+    "answer": "Phil Coulson",
+    "explanation": "Fury usa la pérdida de Coulson para unir a los héroes.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+  },
+  {
+    "id": "nuke-portal",
+    "works": [
+      "The Avengers"
+    ],
+    "prompt": "¿Qué hace Tony con el misil lanzado contra Manhattan?",
+    "options": [
+      "Lo lleva a través del portal",
+      "Lo desactiva en el mar",
+      "Lo estrella en el cetro",
+      "Lo devuelve al helitransporte"
+    ],
+    "answer": "Lo lleva a través del portal",
+    "explanation": "Guía el misil hasta la flota invasora.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+  },
+  {
+    "id": "tesseract-tfa",
+    "works": [
+      "Captain America: The First Avenger"
+    ],
+    "prompt": "¿Qué fuente de energía usa Red Skull para sus armas?",
+    "options": [
+      "El Teseracto",
+      "El vibranio",
+      "La Gema de la Mente",
+      "El reactor Arc"
+    ],
+    "answer": "El Teseracto",
+    "explanation": "HYDRA extrae su poder del cubo.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_First_Avenger"
+  },
+  {
+    "id": "peggy-dance",
+    "works": [
+      "Captain America: The First Avenger"
+    ],
+    "prompt": "¿Qué deja pendiente Steve con Peggy antes de estrellar el avión?",
+    "options": [
+      "Un baile",
+      "Una cena en Londres",
+      "Entregarle el escudo",
+      "Una fotografía"
+    ],
+    "answer": "Un baile",
+    "explanation": "La cita queda pendiente durante décadas.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_First_Avenger"
+  },
+  {
+    "id": "loki-jotun",
+    "works": [
+      "Thor"
+    ],
+    "prompt": "¿Qué descubre Loki sobre su origen?",
+    "options": [
+      "Que es hijo del rey de los gigantes de hielo",
+      "Que es hermano de Hela",
+      "Que nació en la Tierra",
+      "Que es hijo de Frigga"
+    ],
+    "answer": "Que es hijo del rey de los gigantes de hielo",
+    "explanation": "La revelación alimenta su resentimiento.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor_(film)"
+  },
+  {
+    "id": "ivan-father",
+    "works": [
+      "Iron Man 2"
+    ],
+    "prompt": "¿Por qué Ivan Vanko quiere vengarse de Tony?",
+    "options": [
+      "Por lo ocurrido entre su padre y Howard Stark",
+      "Porque Tony le despidió",
+      "Por un ataque de la armadura en Rusia",
+      "Porque Hammer le engañó"
+    ],
+    "answer": "Por lo ocurrido entre su padre y Howard Stark",
+    "explanation": "Su padre trabajó con Howard en el reactor.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_2"
+  },
+  {
+    "id": "monaco",
+    "works": [
+      "Iron Man 2"
+    ],
+    "prompt": "¿En qué evento ataca Vanko a Tony con sus látigos?",
+    "options": [
+      "Una carrera de coches en Mónaco",
+      "La Expo Stark",
+      "Una gala benéfica",
+      "Una vista ante el Senado"
+    ],
+    "answer": "Una carrera de coches en Mónaco",
+    "explanation": "Tony se había puesto al volante.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_2"
+  },
+  {
+    "id": "avengers-shawarma",
+    "works": [
+      "The Avengers"
+    ],
+    "prompt": "¿Qué hace el equipo tras la batalla en la escena final de los créditos?",
+    "options": [
+      "Comer shawarma en silencio",
+      "Firmar un contrato con Fury",
+      "Reparar la torre Stark",
+      "Devolver el cetro"
+    ],
+    "answer": "Comer shawarma en silencio",
+    "explanation": "Tony había propuesto probarlo.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+  },
+  {
+    "id": "banner-secret",
+    "works": [
+      "The Avengers"
+    ],
+    "prompt": "¿Cuál es el secreto de Banner para transformarse cuando quiere?",
+    "options": [
+      "Que siempre está enfadado",
+      "Que medita cada mañana",
+      "Que usa un brazalete",
+      "Que respira radiación gamma"
+    ],
+    "answer": "Que siempre está enfadado",
+    "explanation": "Lo confiesa antes de golpear a la criatura gigante.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+  },
+  {
+    "id": "extremis",
+    "works": [
+      "Iron Man 3"
+    ],
+    "prompt": "¿Cómo se llama el tratamiento que da poderes a los soldados de Killian?",
+    "options": [
+      "Extremis",
+      "Centipede",
+      "El suero del supersoldado",
+      "Insight"
+    ],
+    "answer": "Extremis",
+    "explanation": "Regenera tejidos pero puede hacerlos explotar.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_3"
+  },
+  {
+    "id": "house-party",
+    "works": [
+      "Iron Man 3"
+    ],
+    "prompt": "¿Qué hace Tony con sus armaduras al final?",
+    "options": [
+      "Las destruye como gesto hacia Pepper",
+      "Las dona a S.H.I.E.L.D.",
+      "Las guarda bajo la torre",
+      "Se las entrega a Rhodey"
+    ],
+    "answer": "Las destruye como gesto hacia Pepper",
+    "explanation": "Celebra así que puede dejar de refugiarse en ellas.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_3"
+  },
+  {
+    "id": "aether",
+    "works": [
+      "Thor: The Dark World"
+    ],
+    "prompt": "¿Qué se introduce en el cuerpo de Jane Foster?",
+    "options": [
+      "El Éter",
+      "El Teseracto",
+      "Una semilla Celestial",
+      "El veneno de Jotunheim"
+    ],
+    "answer": "El Éter",
+    "explanation": "Malekith lo busca para sumir el universo en la oscuridad.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_The_Dark_World"
+  },
+  {
+    "id": "project-insight-zola",
+    "works": [
+      "Captain America: The Winter Soldier"
+    ],
+    "prompt": "¿Qué antiguo científico de HYDRA sobrevive como programa informático?",
+    "options": [
+      "Arnim Zola",
+      "Abraham Erskine",
+      "Johann Schmidt",
+      "El barón Strucker"
+    ],
+    "answer": "Arnim Zola",
+    "explanation": "Explica cómo HYDRA creció dentro de S.H.I.E.L.D.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_Winter_Soldier"
+  },
+  {
+    "id": "fury-fake",
+    "works": [
+      "Captain America: The Winter Soldier"
+    ],
+    "prompt": "¿Qué hace Nick Fury tras el atentado contra él?",
+    "options": [
+      "Finge su muerte",
+      "Huye a Wakanda",
+      "Se entrega a Pierce",
+      "Se jubila"
+    ],
+    "answer": "Finge su muerte",
+    "explanation": "Actúa desde la sombra contra HYDRA.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_Winter_Soldier"
+  },
+  {
+    "id": "collector",
+    "works": [
+      "Guardians of the Galaxy"
+    ],
+    "prompt": "¿A quién intentan vender el Orbe antes de saber lo que contiene?",
+    "options": [
+      "Al Coleccionista",
+      "Al Gran Maestro",
+      "A Yondu",
+      "A Ayesha"
+    ],
+    "answer": "Al Coleccionista",
+    "explanation": "Su asistente toca la gema y provoca una explosión.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "groot-sacrifice",
+    "works": [
+      "Guardians of the Galaxy"
+    ],
+    "prompt": "¿Cómo protege Groot a sus compañeros cuando cae la nave de Ronan?",
+    "options": [
+      "Los envuelve con sus ramas",
+      "Frena la nave con raíces",
+      "Les entrega paracaídas",
+      "Sujeta a Ronan"
+    ],
+    "answer": "Los envuelve con sus ramas",
+    "explanation": "Se sacrifica y después vuelve a crecer.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "prison",
+    "works": [
+      "Guardians of the Galaxy"
+    ],
+    "prompt": "¿Dónde se forma la alianza de los futuros Guardianes?",
+    "options": [
+      "En la prisión Kyln",
+      "En un bar de Knowhere",
+      "En la nave de Yondu",
+      "En Xandar"
+    ],
+    "answer": "En la prisión Kyln",
+    "explanation": "La fuga les obliga a colaborar.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "klaue-arm",
+    "works": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "¿Qué pierde Ulysses Klaue al enfadar a Ultrón?",
+    "options": [
+      "Un brazo",
+      "Un ojo",
+      "Su barco",
+      "Una pierna"
+    ],
+    "answer": "Un brazo",
+    "explanation": "Después lo sustituye por un arma.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "vision-hammer",
+    "works": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "¿Qué hace Vision que convence al equipo de que se puede confiar en él?",
+    "options": [
+      "Levanta el martillo de Thor",
+      "Entrega la Gema de la Mente",
+      "Desactiva a Ultrón",
+      "Salva a Fury"
+    ],
+    "answer": "Levanta el martillo de Thor",
+    "explanation": "Se lo tiende a Thor con naturalidad.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "hulk-leaves",
+    "works": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "¿Qué hace Hulk al terminar la batalla de Sokovia?",
+    "options": [
+      "Se marcha solo en un Quinjet",
+      "Vuelve a ser Banner ante el equipo",
+      "Se queda a reconstruir",
+      "Acompaña a Thor a Asgard"
+    ],
+    "answer": "Se marcha solo en un Quinjet",
+    "explanation": "Más tarde reaparece lejos de la Tierra.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "falcon-gear",
+    "works": [
+      "Ant-Man"
+    ],
+    "prompt": "¿A qué héroe se enfrenta Scott al robar un aparato en unas instalaciones de los Vengadores?",
+    "options": [
+      "Falcon",
+      "War Machine",
+      "Vision",
+      "Hawkeye"
+    ],
+    "answer": "Falcon",
+    "explanation": "El encuentro le pone en el radar del equipo.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_(film)"
+  },
+  {
+    "id": "subatomic",
+    "works": [
+      "Ant-Man"
+    ],
+    "prompt": "¿Qué hace Scott para derrotar a Yellowjacket dentro de su traje?",
+    "options": [
+      "Se reduce a escala subatómica",
+      "Crece hasta romper la casa",
+      "Le corta las partículas desde fuera",
+      "Usa una hormiga gigante"
+    ],
+    "answer": "Se reduce a escala subatómica",
+    "explanation": "Consigue volver, algo que parecía imposible.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_(film)"
+  },
+  {
+    "id": "lagos",
+    "works": [
+      "Captain America: Civil War"
+    ],
+    "prompt": "¿En qué ciudad ocurre la misión que termina con víctimas civiles y precipita los Acuerdos?",
+    "options": [
+      "Lagos",
+      "Sokovia",
+      "Budapest",
+      "Viena"
+    ],
+    "answer": "Lagos",
+    "explanation": "Una explosión desviada por Wanda alcanza un edificio.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Civil_War"
+  },
+  {
+    "id": "vienna",
+    "works": [
+      "Captain America: Civil War"
+    ],
+    "prompt": "¿Qué rey muere en el atentado durante la firma de los Acuerdos en Viena?",
+    "options": [
+      "T’Chaka",
+      "N’Jobu",
+      "Odín",
+      "Laufey"
+    ],
+    "answer": "T’Chaka",
+    "explanation": "Su hijo busca venganza.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Civil_War"
+  },
+  {
+    "id": "giant-man",
+    "works": [
+      "Captain America: Civil War"
+    ],
+    "prompt": "¿Qué hace Scott Lang en la pelea del aeropuerto para sorprender a todos?",
+    "options": [
+      "Se vuelve gigante",
+      "Se hace invisible",
+      "Controla la armadura de Rhodey",
+      "Lanza el escudo de Steve"
+    ],
+    "answer": "Se vuelve gigante",
+    "explanation": "Sirve de distracción para la huida.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Civil_War"
+  },
+  {
+    "id": "rhodey-fall",
+    "works": [
+      "Captain America: Civil War"
+    ],
+    "prompt": "¿Qué le ocurre a Rhodey en el enfrentamiento entre ambos bandos?",
+    "options": [
+      "Cae y queda gravemente herido",
+      "Pierde un brazo",
+      "Cambia de bando",
+      "Es arrestado"
+    ],
+    "answer": "Cae y queda gravemente herido",
+    "explanation": "Un disparo de Vision le alcanza por error.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Civil_War"
+  },
+  {
+    "id": "car-crash",
+    "works": [
+      "Doctor Strange"
+    ],
+    "prompt": "¿Qué lleva a Stephen Strange a buscar ayuda en Kamar-Taj?",
+    "options": [
+      "Las lesiones en sus manos tras un accidente",
+      "Una visión de Dormammu",
+      "La muerte de un paciente",
+      "Una invitación de Wong"
+    ],
+    "answer": "Las lesiones en sus manos tras un accidente",
+    "explanation": "Ya no puede operar.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)"
+  },
+  {
+    "id": "mordo-leaves",
+    "works": [
+      "Doctor Strange"
+    ],
+    "prompt": "¿Por qué se aleja Mordo al final?",
+    "options": [
+      "No acepta que se rompan las leyes naturales",
+      "Quiere el Ojo para él",
+      "Se une a Kaecilius",
+      "Pierde sus poderes"
+    ],
+    "answer": "No acepta que se rompan las leyes naturales",
+    "explanation": "La flexibilidad de los demás le decepciona.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)"
+  },
+  {
+    "id": "ego-ship",
+    "works": [
+      "Guardians of the Galaxy Vol. 2"
+    ],
+    "prompt": "¿Qué robo de Rocket desata la persecución de los Soberanos?",
+    "options": [
+      "Unas baterías",
+      "Un mapa",
+      "El Orbe",
+      "Una flecha"
+    ],
+    "answer": "Unas baterías",
+    "explanation": "Los habían contratado para protegerlas.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2"
+  },
+  {
+    "id": "baby-groot",
+    "works": [
+      "Guardians of the Galaxy Vol. 2"
+    ],
+    "prompt": "¿Quién recibe el encargo de activar la bomba en el núcleo de Ego?",
+    "options": [
+      "El pequeño Groot",
+      "Rocket",
+      "Mantis",
+      "Nebula"
+    ],
+    "answer": "El pequeño Groot",
+    "explanation": "Cabe por los conductos, aunque le cuesta entender las instrucciones.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2"
+  },
+  {
+    "id": "toomes-salvage",
+    "works": [
+      "Spider-Man: Homecoming"
+    ],
+    "prompt": "¿Qué pierde Toomes que le empuja a traficar con tecnología?",
+    "options": [
+      "El contrato para limpiar los restos de la batalla",
+      "Su casa",
+      "Su licencia de piloto",
+      "Un juicio contra Stark"
+    ],
+    "answer": "El contrato para limpiar los restos de la batalla",
+    "explanation": "Control de Daños se queda con el trabajo.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming"
+  },
+  {
+    "id": "ferry",
+    "works": [
+      "Spider-Man: Homecoming"
+    ],
+    "prompt": "¿Qué le quita Tony a Peter tras el desastre del ferri?",
+    "options": [
+      "El traje",
+      "Los lanzarredes",
+      "El teléfono",
+      "La beca"
+    ],
+    "answer": "El traje",
+    "explanation": "Peter tiene que actuar sin él.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming"
+  },
+  {
+    "id": "washington",
+    "works": [
+      "Spider-Man: Homecoming"
+    ],
+    "prompt": "¿En qué monumento salva Peter a sus compañeros del concurso académico?",
+    "options": [
+      "El monumento a Washington",
+      "La Estatua de la Libertad",
+      "El Lincoln Memorial",
+      "El Empire State"
+    ],
+    "answer": "El monumento a Washington",
+    "explanation": "El núcleo alienígena provoca el accidente en el ascensor.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming"
+  },
+  {
+    "id": "sakaar-champion",
+    "works": [
+      "Thor: Ragnarok"
+    ],
+    "prompt": "¿A quién tiene que enfrentarse Thor como campeón del Gran Maestro?",
+    "options": [
+      "Hulk",
+      "Korg",
+      "Valkyrie",
+      "Loki"
+    ],
+    "answer": "Hulk",
+    "explanation": "Se alegra al reconocerle.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Ragnarok"
+  },
+  {
+    "id": "thor-eye",
+    "works": [
+      "Thor: Ragnarok"
+    ],
+    "prompt": "¿Qué pierde Thor en su combate contra Hela?",
+    "options": [
+      "Un ojo",
+      "Una mano",
+      "La voz",
+      "La memoria"
+    ],
+    "answer": "Un ojo",
+    "explanation": "Recuerda así a su padre.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Ragnarok"
+  },
+  {
+    "id": "odin-death",
+    "works": [
+      "Thor: Ragnarok"
+    ],
+    "prompt": "¿En qué país de la Tierra se despide Odín de sus hijos?",
+    "options": [
+      "Noruega",
+      "Islandia",
+      "Suecia",
+      "Escocia"
+    ],
+    "answer": "Noruega",
+    "explanation": "Allí aparece Hela.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Ragnarok"
+  },
+  {
+    "id": "challenge-mbaku",
+    "works": [
+      "Black Panther"
+    ],
+    "prompt": "¿Quién acoge y protege a T’Challa tras su caída?",
+    "options": [
+      "M’Baku",
+      "W’Kabi",
+      "Zuri",
+      "Klaue"
+    ],
+    "answer": "M’Baku",
+    "explanation": "La tribu Jabari le mantiene con vida en la nieve.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": "heart-herb",
+    "works": [
+      "Black Panther"
+    ],
+    "prompt": "¿Qué ordena Killmonger hacer con las hierbas en forma de corazón?",
+    "options": [
+      "Quemarlas",
+      "Venderlas",
+      "Enviarlas a Oakland",
+      "Guardarlas en el laboratorio"
+    ],
+    "answer": "Quemarlas",
+    "explanation": "Quiere evitar que haya otro Black Panther.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": "supremor",
+    "works": [
+      "Captain Marvel"
+    ],
+    "prompt": "¿Con qué aspecto se manifiesta la Inteligencia Suprema ante Carol?",
+    "options": [
+      "Con el de Mar-Vell",
+      "Con el de un Skrull",
+      "Con el de Fury",
+      "Como una esfera de luz"
+    ],
+    "answer": "Con el de Mar-Vell",
+    "explanation": "Adopta la apariencia de alguien admirado.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Captain_Marvel_(film)"
+  },
+  {
+    "id": "fury-eye",
+    "works": [
+      "Captain Marvel"
+    ],
+    "prompt": "¿Quién es responsable de la herida en el ojo de Fury?",
+    "options": [
+      "Goose",
+      "Talos",
+      "Yon-Rogg",
+      "Ronan"
+    ],
+    "answer": "Goose",
+    "explanation": "Un arañazo inesperado.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_Marvel_(film)"
+  },
+  {
+    "id": "thanos-farm",
+    "works": [
+      "Avengers: Endgame"
+    ],
+    "prompt": "¿Qué había hecho Thanos con las Gemas cuando los héroes lo encuentran tras el chasquido?",
+    "options": [
+      "Destruirlas",
+      "Esconderlas en Vormir",
+      "Dárselas a Nebula",
+      "Lanzarlas al Reino Cuántico"
+    ],
+    "answer": "Destruirlas",
+    "explanation": "Ya no servían para deshacer el chasquido.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Endgame"
+  },
+  {
+    "id": "rat",
+    "works": [
+      "Avengers: Endgame"
+    ],
+    "prompt": "¿Qué saca accidentalmente a Scott del Reino Cuántico?",
+    "options": [
+      "Una rata que pisa los controles",
+      "Hope desde el laboratorio",
+      "Un pulso de Stormbreaker",
+      "La Capitana Marvel"
+    ],
+    "answer": "Una rata que pisa los controles",
+    "explanation": "Han pasado cinco años.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Endgame"
+  },
+  {
+    "id": "cap-hammer",
+    "works": [
+      "Avengers: Endgame"
+    ],
+    "prompt": "¿Qué hace Steve que asombra a Thor en la batalla final?",
+    "options": [
+      "Empuñar Mjolnir",
+      "Volar",
+      "Usar las Gemas",
+      "Invocar a Heimdall"
+    ],
+    "answer": "Empuñar Mjolnir",
+    "explanation": "El martillo responde a su llamada.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Endgame"
+  },
+  {
+    "id": "edith",
+    "works": [
+      "Spider-Man: Far From Home"
+    ],
+    "prompt": "¿Qué herencia de Tony entrega Peter a Beck?",
+    "options": [
+      "Las gafas E.D.I.T.H.",
+      "El reactor Arc",
+      "La armadura Iron Spider",
+      "El guantelete"
+    ],
+    "answer": "Las gafas E.D.I.T.H.",
+    "explanation": "Creía que Beck las merecía más.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Far_From_Home"
+  },
+  {
+    "id": "yelena-pheromone",
+    "works": [
+      "Black Widow"
+    ],
+    "prompt": "¿Cómo supera Natasha el bloqueo que le impide atacar a Dreykov?",
+    "options": [
+      "Se rompe la nariz para cortar el nervio",
+      "Usa un antídoto de Melina",
+      "Contiene la respiración",
+      "Le hipnotiza Yelena"
+    ],
+    "answer": "Se rompe la nariz para cortar el nervio",
+    "explanation": "Las feromonas dejan de afectarla.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Black_Widow_(2021_film)"
+  },
+  {
+    "id": "dragon",
+    "works": [
+      "Shang-Chi and the Legend of the Ten Rings"
+    ],
+    "prompt": "¿Qué criatura protectora de Ta Lo ayuda a Shang-Chi en la batalla?",
+    "options": [
+      "La Gran Protectora, un dragón",
+      "Morris",
+      "Un Celestial",
+      "Un fénix"
+    ],
+    "answer": "La Gran Protectora, un dragón",
+    "explanation": "Surge del agua para enfrentarse al devorador de almas.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings"
+  },
+  {
+    "id": "eternals-ajak",
+    "works": [
+      "Eternals"
+    ],
+    "prompt": "¿De quién recibe Sersi el liderazgo de los Eternos?",
+    "options": [
+      "Ajak",
+      "Ikaris",
+      "Thena",
+      "Kingo"
+    ],
+    "answer": "Ajak",
+    "explanation": "Hereda la comunicación con Arishem.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "nwh-cures",
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "¿Qué propone Peter en lugar de devolver a los villanos a su destino?",
+    "options": [
+      "Curarlos",
+      "Encerrarlos en la Balsa",
+      "Borrar su memoria",
+      "Entregarlos a S.H.I.E.L.D."
+    ],
+    "answer": "Curarlos",
+    "explanation": "Quiere darles una segunda oportunidad.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "nwh-three",
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "¿Quiénes llegan para ayudar al Peter del UCM?",
+    "options": [
+      "Otros dos Peter Parker",
+      "Dos Doctor Strange",
+      "Daredevil y Echo",
+      "Los Guardianes"
+    ],
+    "answer": "Otros dos Peter Parker",
+    "explanation": "Vienen de otros universos.",
+    "reasoning": false,
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "mom-illuminati",
+    "works": [
+      "Doctor Strange in the Multiverse of Madness"
+    ],
+    "prompt": "¿Cómo se llama el grupo de líderes que juzga a Strange en otro universo?",
+    "options": [
+      "Los Illuminati",
+      "Los Eternos",
+      "La Orden Negra",
+      "Los Thunderbolts"
+    ],
+    "answer": "Los Illuminati",
+    "explanation": "Wanda los ataca cuando irrumpe.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness"
+  },
+  {
+    "id": "wf-shuri",
+    "works": [
+      "Black Panther: Wakanda Forever"
+    ],
+    "prompt": "¿Quién termina como nueva Black Panther?",
+    "options": [
+      "Shuri",
+      "Okoye",
+      "Nakia",
+      "Ramonda"
+    ],
+    "answer": "Shuri",
+    "explanation": "Recrea la hierba en el laboratorio.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther%3A_Wakanda_Forever"
+  },
+  {
+    "id": "gg3-leave",
+    "works": [
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "prompt": "¿Quién queda al mando de los nuevos Guardianes al final?",
+    "options": [
+      "Rocket",
+      "Nebula",
+      "Drax",
+      "Mantis"
+    ],
+    "answer": "Rocket",
+    "explanation": "Peter decide volver a la Tierra.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3"
+  },
+  {
+    "id": "gg3-knowhere",
+    "works": [
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "prompt": "¿Quién ataca Knowhere al comienzo y deja malherido a Rocket?",
+    "options": [
+      "Adam Warlock",
+      "Ayesha",
+      "Gamora",
+      "El Alto Evolucionador"
+    ],
+    "answer": "Adam Warlock",
+    "explanation": "El ataque obliga a buscar un código para operarle.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3"
+  },
+  {
+    "id": "wandavision-agnes",
+    "works": [
+      "WandaVision"
+    ],
+    "prompt": "¿Quién se ocultaba bajo la vecina Agnes?",
+    "options": [
+      "Agatha Harkness",
+      "Monica Rambeau",
+      "Dottie",
+      "Hayward"
+    ],
+    "answer": "Agatha Harkness",
+    "explanation": "Llevaba tiempo observando a Wanda.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/WandaVision"
+  },
+  {
+    "id": "loki-sylvie",
+    "works": [
+      "Loki"
+    ],
+    "prompt": "¿A quién conoce Loki como variante suya que huye de la AVT?",
+    "options": [
+      "Sylvie",
+      "Ravonna",
+      "Hunter B-15",
+      "Miss Minutes"
+    ],
+    "answer": "Sylvie",
+    "explanation": "Su alianza cambia el destino de las líneas temporales.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Loki"
+  },
+  {
+    "id": "loki-pruned",
+    "works": [
+      "Loki"
+    ],
+    "prompt": "¿Qué organización arresta a Loki por salirse de la línea temporal?",
+    "options": [
+      "La AVT",
+      "S.W.O.R.D.",
+      "S.H.I.E.L.D.",
+      "Los Nova Corps"
+    ],
+    "answer": "La AVT",
+    "explanation": "Mobius le recluta para una investigación.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Loki"
+  },
+  {
+    "id": "fatws-walker",
+    "works": [
+      "The Falcon and the Winter Soldier"
+    ],
+    "prompt": "¿A quién nombra el gobierno nuevo Capitán América antes de que Sam asuma el escudo?",
+    "options": [
+      "John Walker",
+      "Bucky Barnes",
+      "Isaiah Bradley",
+      "Lemar Hoskins"
+    ],
+    "answer": "John Walker",
+    "explanation": "Su conducta acaba costándole el puesto.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/The_Falcon_and_the_Winter_Soldier"
+  },
+  {
+    "id": "moon-marc",
+    "works": [
+      "Moon Knight"
+    ],
+    "prompt": "¿Qué identidad del protagonista cree llevar una vida normal trabajando en la tienda de un museo?",
+    "options": [
+      "Steven Grant",
+      "Marc Spector",
+      "Jake Lockley",
+      "Arthur Harrow"
+    ],
+    "answer": "Steven Grant",
+    "explanation": "Comparte cuerpo con Marc.",
+    "reasoning": false,
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Moon_Knight"
+  },
+  {
+    "id": "msm-bangle",
+    "works": [
+      "Ms. Marvel"
+    ],
+    "prompt": "¿Qué objeto familiar despierta los poderes de Kamala?",
+    "options": [
+      "Un brazalete",
+      "Un anillo",
+      "Un colgante de su abuelo",
+      "Un reloj"
+    ],
+    "answer": "Un brazalete",
+    "explanation": "Perteneció a su bisabuela.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Ms._Marvel"
   }
 ]

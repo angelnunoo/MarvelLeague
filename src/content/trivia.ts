@@ -3,6 +3,8 @@ import { films } from '../films'
 import { questions, randomFrom, shuffle, type Question } from '../engine'
 import { characters, characterPool, tierFor, type Difficulty } from './catalogue'
 import { emojiRounds } from './emoji'
+import { quizRounds } from './quiz'
+import { connectionGroups } from './connections'
 
 export const locations = [
   ['Asgard', 'Thor', 'Reino de Odín al que se llega por el Bifröst.', 0],
@@ -12,6 +14,19 @@ export const locations = [
   ['Sakaar', 'Thor: Ragnarok', 'Planeta donde el Gran Maestro organiza combates.', 1],
   ['Kamar-Taj', 'Doctor Strange', 'Centro de aprendizaje de los Maestros de las Artes Místicas.', 1],
   ['Vormir', 'Avengers: Infinity War', 'Planeta donde se esconde la Gema del Alma.', 3],
+  ['Sokovia', 'Avengers: Age of Ultron', 'País europeo cuya capital Ultrón eleva por los aires.', 0],
+  ['Jotunheim', 'Thor', 'Mundo helado de los gigantes, donde nació Loki.', 1],
+  ['Titán', 'Avengers: Infinity War', 'Mundo en ruinas del que procede Thanos.', 1],
+  ['Nidavellir', 'Avengers: Infinity War', 'Forja de los enanos donde se crea Stormbreaker.', 2],
+  ['Morag', 'Guardians of the Galaxy', 'Planeta abandonado donde Quill encuentra el Orbe.', 3],
+  ['Ta Lo', 'Shang-Chi and the Legend of the Ten Rings', 'Aldea oculta de la que procede la madre de Shang-Chi.', 2],
+  ['Talokan', 'Black Panther: Wakanda Forever', 'Ciudad submarina gobernada por Namor.', 1],
+  ['Westview', 'WandaVision', 'Pueblo que Wanda envuelve en una realidad de comedia televisiva.', 0],
+  ['Ego', 'Guardians of the Galaxy Vol. 2', 'Planeta que es a la vez el padre de Peter Quill.', 1],
+  ['Hala', 'Captain Marvel', 'Capital del imperio Kree.', 3],
+  ['El Reino Cuántico', 'Ant-Man and the Wasp', 'Dimensión microscópica donde Janet quedó atrapada.', 0],
+  ['La Balsa', 'Captain America: Civil War', 'Prisión en mitad del océano para los héroes que rompen los Acuerdos.', 2],
+  ['Contraxia', 'Guardians of the Galaxy Vol. 2', 'Mundo nevado de bares donde los Saqueadores se divierten.', 3],
 ] as const
 
 export const credits = [
@@ -23,6 +38,18 @@ export const credits = [
   ['Thor: The Dark World', 'Sif y Volstagg entregan el Éter al Coleccionista.', 3],
   ['Captain Marvel', 'Goose expulsa el Teseracto en la oficina de Fury.', 2],
   ['Spider-Man: Homecoming', 'El Capitán América da una lección sobre la paciencia.', 3],
+  ['Iron Man 2', 'Coulson informa de un hallazgo en un cráter de Nuevo México: un martillo.', 1],
+  ['Captain America: The Winter Soldier', 'El barón Strucker muestra a dos gemelos con poderes.', 1],
+  ['Avengers: Age of Ultron', 'Thanos se pone un guantelete y decide actuar por sí mismo.', 0],
+  ['Ant-Man', 'Hank Pym enseña a Hope un prototipo del traje de Avispa.', 1],
+  ['Captain America: Civil War', 'Bucky decide volver a la criogenia en Wakanda.', 2],
+  ['Doctor Strange', 'Mordo arrebata la magia a un hombre y concluye que hay demasiados hechiceros.', 3],
+  ['Guardians of the Galaxy Vol. 2', 'Ayesha presenta una cápsula de la que saldrá Adam.', 2],
+  ['Thor: Ragnarok', 'Una nave gigantesca intercepta a los refugiados de Asgard.', 0],
+  ['Black Panther', 'Bucky, al que llaman Lobo Blanco, conversa con Shuri.', 1],
+  ['Ant-Man and the Wasp', 'Scott queda atrapado en el Reino Cuántico mientras sus aliados se desvanecen.', 1],
+  ['Avengers: Infinity War', 'Fury envía una señal justo antes de desintegrarse.', 0],
+  ['Spider-Man: Far From Home', 'Dos Skrulls resultan haber estado suplantando a Fury y a Maria Hill.', 2],
 ] as const
 
 const dialogues = [
@@ -32,14 +59,34 @@ const dialogues = [
   ['Iron Man', '¿Quién presenta la Iniciativa Vengadores en la escena tras los créditos?', 'Nick Fury', 2],
   ['Thor', '¿Quién usa el Teseracto para proponer una colaboración a Erik Selvig?', 'Nick Fury', 3],
   ['Thor: The Dark World', '¿A quién explican Sif y Volstagg que no quieren reunir dos gemas en Asgard?', 'El Coleccionista', 3],
+  ['Avengers: Endgame', '¿Quién afirma ser Iron Man justo antes de su último chasquido?', 'Iron Man', 0],
+  ['The Avengers', '¿Quién confiesa que su secreto es estar siempre enfadado?', 'Hulk', 0],
+  ['Guardians of the Galaxy', '¿Quién repite una única frase para presentarse, hasta que al final habla en plural?', 'Groot', 0],
+  ['Captain America: The First Avenger', '¿Quién insiste en que puede aguantar así todo el día?', 'Captain America', 1],
+  ['Avengers: Infinity War', '¿Quién asegura que el fin era inevitable al reunir las Gemas?', 'Thanos', 1],
+  ['Black Panther', '¿Quién pide que lo entierren en el océano, como a sus antepasados?', 'Killmonger', 2],
+  ['Spider-Man: Homecoming', '¿Quién recuerda a Peter que si no es nada sin el traje, no debería tenerlo?', 'Iron Man', 2],
+  ['Doctor Strange', '¿Quién se presenta una y otra vez ante Dormammu para negociar?', 'Doctor Strange', 0],
+  ['Ant-Man and the Wasp', '¿Quién narra las historias atropellando las voces de todos los implicados?', 'Luis', 2],
+  ['Thor: Ragnarok', '¿Quién celebra que Hulk es un amigo del trabajo?', 'Thor', 1],
+  ['Captain Marvel', '¿Quién descubre que no tiene que demostrar nada a su antiguo mentor?', 'Captain Marvel', 3],
+  ['Black Widow', '¿Quién se burla de la pose de aterrizaje de su hermana?', 'Yelena Belova', 2],
 ] as const
 
 const lineups = [
   { title: 'Vengadores en la Batalla de Nueva York', names: ['Iron Man', 'Hulk', 'Black Widow', 'Captain America', 'Thor', 'Hawkeye'] },
   { title: 'Guardianes en la primera película del equipo', names: ['Star-Lord', 'Gamora', 'Rocket', 'Groot', 'Drax'] },
+  { title: 'Protagonistas de Black Widow', names: ['Black Widow', 'Yelena Belova', 'Red Guardian', 'Taskmaster'] },
+  { title: 'Defensores de Wakanda en Infinity War', names: ['Black Panther', 'Okoye', 'M’Baku', 'Captain America', 'Falcon'] },
+  { title: 'Héroes en Titán contra Thanos', names: ['Iron Man', 'Spider-Man', 'Doctor Strange', 'Star-Lord', 'Drax', 'Mantis', 'Nebula'] },
+  { title: 'Equipo de Scott en la primera Ant-Man', names: ['Ant-Man', 'Hank Pym', 'Wasp'] },
+  { title: 'Bando de Tony en el aeropuerto de Civil War', names: ['Iron Man', 'War Machine', 'Black Widow', 'Black Panther', 'Vision', 'Spider-Man'] },
+  { title: 'Bando de Steve en el aeropuerto de Civil War', names: ['Captain America', 'Winter Soldier', 'Falcon', 'Hawkeye', 'Ant-Man'] },
+  { title: 'Amigos de Peter en Far From Home y No Way Home', names: ['Spider-Man', 'MJ', 'Ned Leeds'] },
+  { title: 'Eternos destacados del catálogo', names: ['Sersi', 'Ikaris', 'Thena'] },
 ]
 
-export const contentGames = new Set<GameId>(['cast', 'missing-hero', 'movie-link', 'quotes', 'locations', 'post-credits', 'endgame'])
+export const contentGames = new Set<GameId>(['impostor', 'cast', 'missing-hero', 'movie-link', 'quotes', 'locations', 'post-credits', 'endgame'])
 
 export function contentRounds(game: GameId, seed: string, difficulty: Difficulty): Question[] {
   const random = randomFrom(seed)
@@ -55,6 +102,13 @@ export function contentRounds(game: GameId, seed: string, difficulty: Difficulty
     .sort((left, right) => Math.abs(rank(left) - tier) - Math.abs(rank(right) - tier)).slice(0, 5)
 
   switch (game) {
+    case 'impostor':
+      return shuffle(connectionGroups, random).slice(0, 5).map(group => {
+        const inside = shuffle(group.members, random).slice(0, 3)
+        const outsiders = connectionGroups.flatMap(other => other.members).filter(member => !group.members.includes(member))
+        const answer = outsiders[Math.floor(random() * outsiders.length)]
+        return { prompt: `${group.title}: ¿cuál no pertenece al grupo?`, answer, options: shuffle([answer, ...inside], random) }
+      })
     case 'cast':
       return shuffle(characterPool(difficulty), random).slice(0, 5).map(character =>
         build(`¿A quién interpretó ${character.actor} en ${character.debut}?`, character.name, charNames))
@@ -85,8 +139,9 @@ export function contentRounds(game: GameId, seed: string, difficulty: Difficulty
         questions('true-false', random)[0],
         contentRounds('cast', seed, difficulty)[0],
         contentRounds('locations', seed, difficulty)[0],
+        quizRounds(seed, difficulty)[0],
         { prompt: `${emoji.category}: ${emoji.symbols.join(' ')}`, answer: emoji.answer, options: emoji.options },
-      ], random)
+      ], random).slice(0, 5)
     }
     default:
       return []

@@ -441,8 +441,12 @@
     "year": 2021,
     "phase": 4,
     "teams": [],
-    "skills": ["Tiro con arco"],
-    "works": ["Hawkeye"],
+    "skills": [
+      "Tiro con arco"
+    ],
+    "works": [
+      "Hawkeye"
+    ],
     "tier": 1,
     "source": "https://thewaltdisneycompany.com/news/bringing-christmas-to-life-in-marvel-studios-hawkeye/"
   },
@@ -458,8 +462,15 @@
     "year": 2022,
     "phase": 4,
     "teams": [],
-    "skills": ["Alteración de tamaño", "Cambio de forma", "Cambio de apariencia"],
-    "works": ["Ms. Marvel", "The Marvels"],
+    "skills": [
+      "Alteración de tamaño",
+      "Cambio de forma",
+      "Cambio de apariencia"
+    ],
+    "works": [
+      "Ms. Marvel",
+      "The Marvels"
+    ],
     "tier": 1,
     "source": "https://www.marvel.com/tv-shows/ms-marvel/1"
   },
@@ -476,8 +487,1458 @@
     "phase": 4,
     "teams": [],
     "skills": [],
-    "works": ["Moon Knight"],
+    "works": [
+      "Moon Knight"
+    ],
     "tier": 2,
     "source": "https://www.marvel.com/tv-shows/moon-knight/1"
+  },
+  {
+    "id": "war-machine",
+    "name": "War Machine",
+    "alias": "James Rhodes",
+    "actor": "Terrence Howard",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Iron Man",
+    "year": 2008,
+    "phase": 1,
+    "teams": [
+      "Vengadores"
+    ],
+    "skills": [
+      "Armadura",
+      "Vuelo"
+    ],
+    "works": [
+      "Iron Man",
+      "Iron Man 2",
+      "Avengers: Age of Ultron",
+      "Captain America: Civil War"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)"
+  },
+  {
+    "id": "pepper-potts",
+    "name": "Pepper Potts",
+    "alias": "Virginia Potts",
+    "actor": "Gwyneth Paltrow",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Iron Man",
+    "year": 2008,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Estrategia"
+    ],
+    "works": [
+      "Iron Man",
+      "Iron Man 2",
+      "Iron Man 3",
+      "The Avengers",
+      "Avengers: Endgame"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)"
+  },
+  {
+    "id": "obadiah-stane",
+    "name": "Iron Monger",
+    "alias": "Obadiah Stane",
+    "actor": "Jeff Bridges",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Iron Man",
+    "year": 2008,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Armadura",
+      "Estrategia"
+    ],
+    "works": [
+      "Iron Man"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)"
+  },
+  {
+    "id": "phil-coulson",
+    "name": "Phil Coulson",
+    "alias": "Agente Coulson",
+    "actor": "Clark Gregg",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Iron Man",
+    "year": 2008,
+    "phase": 1,
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "skills": [
+      "Espionaje"
+    ],
+    "works": [
+      "Iron Man",
+      "Iron Man 2",
+      "Thor",
+      "The Avengers",
+      "Captain Marvel"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)"
+  },
+  {
+    "id": "whiplash",
+    "name": "Whiplash",
+    "alias": "Ivan Vanko",
+    "actor": "Mickey Rourke",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Iron Man 2",
+    "year": 2010,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Ingeniería",
+      "Combate"
+    ],
+    "works": [
+      "Iron Man 2"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_2"
+  },
+  {
+    "id": "red-skull",
+    "name": "Red Skull",
+    "alias": "Johann Schmidt",
+    "actor": "Hugo Weaving",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Captain America: The First Avenger",
+    "year": 2011,
+    "phase": 1,
+    "teams": [
+      "HYDRA"
+    ],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Estrategia"
+    ],
+    "works": [
+      "Captain America: The First Avenger"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_First_Avenger"
+  },
+  {
+    "id": "winter-soldier",
+    "name": "Winter Soldier",
+    "alias": "Bucky Barnes",
+    "actor": "Sebastian Stan",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Captain America: The First Avenger",
+    "year": 2011,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Combate",
+      "Puntería"
+    ],
+    "works": [
+      "Captain America: The First Avenger",
+      "Captain America: The Winter Soldier",
+      "Captain America: Civil War",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Thunderbolts*"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_First_Avenger"
+  },
+  {
+    "id": "peggy-carter",
+    "name": "Peggy Carter",
+    "alias": "Agente Carter",
+    "actor": "Hayley Atwell",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Captain America: The First Avenger",
+    "year": 2011,
+    "phase": 1,
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "skills": [
+      "Espionaje",
+      "Combate"
+    ],
+    "works": [
+      "Captain America: The First Avenger",
+      "Captain America: The Winter Soldier",
+      "Avengers: Age of Ultron",
+      "Ant-Man"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_First_Avenger"
+  },
+  {
+    "id": "odin",
+    "name": "Odin",
+    "alias": "Odín",
+    "actor": "Anthony Hopkins",
+    "species": "Asgardiano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Thor",
+    "year": 2011,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Magia",
+      "Combate"
+    ],
+    "works": [
+      "Thor",
+      "Thor: The Dark World",
+      "Thor: Ragnarok"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor_(film)"
+  },
+  {
+    "id": "heimdall",
+    "name": "Heimdall",
+    "alias": "Guardián del Bifröst",
+    "actor": "Idris Elba",
+    "species": "Asgardiano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Thor",
+    "year": 2011,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Visión cósmica",
+      "Combate"
+    ],
+    "works": [
+      "Thor",
+      "Thor: The Dark World",
+      "Avengers: Age of Ultron",
+      "Thor: Ragnarok",
+      "Avengers: Infinity War"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor_(film)"
+  },
+  {
+    "id": "aldrich-killian",
+    "name": "Aldrich Killian",
+    "alias": "Mandarín de Extremis",
+    "actor": "Guy Pearce",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Iron Man 3",
+    "year": 2013,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Regeneración",
+      "Estrategia"
+    ],
+    "works": [
+      "Iron Man 3"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_3"
+  },
+  {
+    "id": "malekith",
+    "name": "Malekith",
+    "alias": "Malekith el Maldito",
+    "actor": "Christopher Eccleston",
+    "species": "Elfo oscuro",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Thor: The Dark World",
+    "year": 2013,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Combate"
+    ],
+    "works": [
+      "Thor: The Dark World"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_The_Dark_World"
+  },
+  {
+    "id": "falcon",
+    "name": "Falcon",
+    "alias": "Sam Wilson",
+    "actor": "Anthony Mackie",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Captain America: The Winter Soldier",
+    "year": 2014,
+    "phase": 2,
+    "teams": [
+      "Vengadores"
+    ],
+    "skills": [
+      "Vuelo",
+      "Combate"
+    ],
+    "works": [
+      "Captain America: The Winter Soldier",
+      "Avengers: Age of Ultron",
+      "Ant-Man",
+      "Captain America: Civil War",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Captain America: Brave New World"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_Winter_Soldier"
+  },
+  {
+    "id": "sharon-carter",
+    "name": "Sharon Carter",
+    "alias": "Agente 13",
+    "actor": "Emily VanCamp",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "Captain America: The Winter Soldier",
+    "year": 2014,
+    "phase": 2,
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "skills": [
+      "Espionaje",
+      "Combate"
+    ],
+    "works": [
+      "Captain America: The Winter Soldier",
+      "Captain America: Civil War"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_The_Winter_Soldier"
+  },
+  {
+    "id": "nebula",
+    "name": "Nebula",
+    "alias": "Nébula",
+    "actor": "Karen Gillan",
+    "species": "Luphomoide",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "Guardians of the Galaxy",
+    "year": 2014,
+    "phase": 2,
+    "teams": [
+      "Guardianes de la Galaxia"
+    ],
+    "skills": [
+      "Combate",
+      "Implantes cibernéticos"
+    ],
+    "works": [
+      "Guardians of the Galaxy",
+      "Guardians of the Galaxy Vol. 2",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Thor: Love and Thunder",
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "ronan",
+    "name": "Ronan",
+    "alias": "Ronan el Acusador",
+    "actor": "Lee Pace",
+    "species": "Kree",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Guardians of the Galaxy",
+    "year": 2014,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Combate"
+    ],
+    "works": [
+      "Guardians of the Galaxy",
+      "Captain Marvel"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "yondu",
+    "name": "Yondu",
+    "alias": "Yondu Udonta",
+    "actor": "Michael Rooker",
+    "species": "Centauriano",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Guardians of the Galaxy",
+    "year": 2014,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Flecha controlada",
+      "Pilotaje"
+    ],
+    "works": [
+      "Guardians of the Galaxy",
+      "Guardians of the Galaxy Vol. 2"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "ultron",
+    "name": "Ultron",
+    "alias": "Ultrón",
+    "actor": "James Spader",
+    "species": "Inteligencia artificial",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Avengers: Age of Ultron",
+    "year": 2015,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Vuelo",
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Avengers: Age of Ultron"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "vision",
+    "name": "Vision",
+    "alias": "Visión",
+    "actor": "Paul Bettany",
+    "species": "Sintezoide",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Avengers: Age of Ultron",
+    "year": 2015,
+    "phase": 2,
+    "teams": [
+      "Vengadores"
+    ],
+    "skills": [
+      "Vuelo",
+      "Densidad variable"
+    ],
+    "works": [
+      "Avengers: Age of Ultron",
+      "Captain America: Civil War",
+      "Avengers: Infinity War"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "ant-man",
+    "name": "Ant-Man",
+    "alias": "Scott Lang",
+    "actor": "Paul Rudd",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Ant-Man",
+    "year": 2015,
+    "phase": 2,
+    "teams": [
+      "Vengadores"
+    ],
+    "skills": [
+      "Cambio de tamaño",
+      "Combate"
+    ],
+    "works": [
+      "Ant-Man",
+      "Captain America: Civil War",
+      "Ant-Man and the Wasp",
+      "Avengers: Endgame",
+      "Ant-Man and the Wasp: Quantumania"
+    ],
+    "tier": 0,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_(film)"
+  },
+  {
+    "id": "hank-pym",
+    "name": "Hank Pym",
+    "alias": "Henry Pym",
+    "actor": "Michael Douglas",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Ant-Man",
+    "year": 2015,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Cambio de tamaño",
+      "Ingeniería"
+    ],
+    "works": [
+      "Ant-Man",
+      "Ant-Man and the Wasp",
+      "Avengers: Endgame",
+      "Ant-Man and the Wasp: Quantumania"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_(film)"
+  },
+  {
+    "id": "wasp",
+    "name": "Wasp",
+    "alias": "Hope van Dyne",
+    "actor": "Evangeline Lilly",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Ant-Man",
+    "year": 2015,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Cambio de tamaño",
+      "Vuelo"
+    ],
+    "works": [
+      "Ant-Man",
+      "Ant-Man and the Wasp",
+      "Avengers: Endgame",
+      "Ant-Man and the Wasp: Quantumania"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_(film)"
+  },
+  {
+    "id": "yellowjacket",
+    "name": "Yellowjacket",
+    "alias": "Darren Cross",
+    "actor": "Corey Stoll",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Ant-Man",
+    "year": 2015,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Cambio de tamaño"
+    ],
+    "works": [
+      "Ant-Man"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_(film)"
+  },
+  {
+    "id": "zemo",
+    "name": "Baron Zemo",
+    "alias": "Helmut Zemo",
+    "actor": "Daniel Brühl",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Captain America: Civil War",
+    "year": 2016,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Estrategia",
+      "Espionaje"
+    ],
+    "works": [
+      "Captain America: Civil War"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Civil_War"
+  },
+  {
+    "id": "wong",
+    "name": "Wong",
+    "alias": "Hechicero Supremo Wong",
+    "actor": "Benedict Wong",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Doctor Strange",
+    "year": 2016,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Magia",
+      "Portales"
+    ],
+    "works": [
+      "Doctor Strange",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Shang-Chi and the Legend of the Ten Rings",
+      "Doctor Strange in the Multiverse of Madness"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)"
+  },
+  {
+    "id": "ancient-one",
+    "name": "Ancient One",
+    "alias": "Anciano",
+    "actor": "Tilda Swinton",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Doctor Strange",
+    "year": 2016,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Magia",
+      "Portales"
+    ],
+    "works": [
+      "Doctor Strange",
+      "Avengers: Endgame"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)"
+  },
+  {
+    "id": "mordo",
+    "name": "Mordo",
+    "alias": "Karl Mordo",
+    "actor": "Chiwetel Ejiofor",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Doctor Strange",
+    "year": 2016,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Magia",
+      "Combate"
+    ],
+    "works": [
+      "Doctor Strange"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)"
+  },
+  {
+    "id": "kaecilius",
+    "name": "Kaecilius",
+    "alias": "Caecilius",
+    "actor": "Mads Mikkelsen",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Doctor Strange",
+    "year": 2016,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Magia",
+      "Portales"
+    ],
+    "works": [
+      "Doctor Strange"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_(2016_film)"
+  },
+  {
+    "id": "mantis",
+    "name": "Mantis",
+    "alias": "Mantis de Ego",
+    "actor": "Pom Klementieff",
+    "species": "Extraterrestre",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Guardians of the Galaxy Vol. 2",
+    "year": 2017,
+    "phase": 3,
+    "teams": [
+      "Guardianes de la Galaxia"
+    ],
+    "skills": [
+      "Empatía"
+    ],
+    "works": [
+      "Guardians of the Galaxy Vol. 2",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Thor: Love and Thunder",
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2"
+  },
+  {
+    "id": "ego",
+    "name": "Ego",
+    "alias": "Ego el Planeta Viviente",
+    "actor": "Kurt Russell",
+    "species": "Celestial",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Guardians of the Galaxy Vol. 2",
+    "year": 2017,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Energía"
+    ],
+    "works": [
+      "Guardians of the Galaxy Vol. 2"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2"
+  },
+  {
+    "id": "vulture",
+    "name": "Vulture",
+    "alias": "Adrian Toomes",
+    "actor": "Michael Keaton",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Spider-Man: Homecoming",
+    "year": 2017,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Vuelo",
+      "Ingeniería"
+    ],
+    "works": [
+      "Spider-Man: Homecoming"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming"
+  },
+  {
+    "id": "mj",
+    "name": "MJ",
+    "alias": "Michelle Jones",
+    "actor": "Zendaya",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Spider-Man: Homecoming",
+    "year": 2017,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Deducción"
+    ],
+    "works": [
+      "Spider-Man: Homecoming",
+      "Spider-Man: Far From Home",
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming"
+  },
+  {
+    "id": "ned-leeds",
+    "name": "Ned Leeds",
+    "alias": "Ned",
+    "actor": "Jacob Batalon",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Spider-Man: Homecoming",
+    "year": 2017,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Informática"
+    ],
+    "works": [
+      "Spider-Man: Homecoming",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Spider-Man: Far From Home",
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming"
+  },
+  {
+    "id": "hela",
+    "name": "Hela",
+    "alias": "Diosa de la Muerte",
+    "actor": "Cate Blanchett",
+    "species": "Asgardiano",
+    "gender": "Femenino",
+    "role": "Villano",
+    "debut": "Thor: Ragnarok",
+    "year": 2017,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Magia",
+      "Combate"
+    ],
+    "works": [
+      "Thor: Ragnarok"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Ragnarok"
+  },
+  {
+    "id": "valkyrie",
+    "name": "Valkyrie",
+    "alias": "Valquiria",
+    "actor": "Tessa Thompson",
+    "species": "Asgardiano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Thor: Ragnarok",
+    "year": 2017,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Combate",
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Thor: Ragnarok",
+      "Avengers: Endgame",
+      "Thor: Love and Thunder",
+      "The Marvels"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Ragnarok"
+  },
+  {
+    "id": "korg",
+    "name": "Korg",
+    "alias": "Korg de Ria",
+    "actor": "Taika Waititi",
+    "species": "Kronan",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Thor: Ragnarok",
+    "year": 2017,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Thor: Ragnarok",
+      "Avengers: Endgame",
+      "Thor: Love and Thunder"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Ragnarok"
+  },
+  {
+    "id": "grandmaster",
+    "name": "Grandmaster",
+    "alias": "Gran Maestro",
+    "actor": "Jeff Goldblum",
+    "species": "Extraterrestre",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Thor: Ragnarok",
+    "year": 2017,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Estrategia"
+    ],
+    "works": [
+      "Thor: Ragnarok"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Ragnarok"
+  },
+  {
+    "id": "shuri",
+    "name": "Shuri",
+    "alias": "Princesa Shuri",
+    "actor": "Letitia Wright",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Black Panther",
+    "year": 2018,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Ingeniería",
+      "Combate"
+    ],
+    "works": [
+      "Black Panther",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Black Panther: Wakanda Forever"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": "okoye",
+    "name": "Okoye",
+    "alias": "General Okoye",
+    "actor": "Danai Gurira",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Black Panther",
+    "year": 2018,
+    "phase": 3,
+    "teams": [
+      "Dora Milaje"
+    ],
+    "skills": [
+      "Combate",
+      "Estrategia"
+    ],
+    "works": [
+      "Black Panther",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Black Panther: Wakanda Forever"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": "nakia",
+    "name": "Nakia",
+    "alias": "Nakia de Wakanda",
+    "actor": "Lupita Nyong'o",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Black Panther",
+    "year": 2018,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Espionaje",
+      "Combate"
+    ],
+    "works": [
+      "Black Panther",
+      "Black Panther: Wakanda Forever"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": "killmonger",
+    "name": "Killmonger",
+    "alias": "Erik Stevens",
+    "actor": "Michael B. Jordan",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Black Panther",
+    "year": 2018,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Combate",
+      "Estrategia"
+    ],
+    "works": [
+      "Black Panther",
+      "Black Panther: Wakanda Forever"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": "mbaku",
+    "name": "M'Baku",
+    "alias": "Líder jabari",
+    "actor": "Winston Duke",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Black Panther",
+    "year": 2018,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Combate"
+    ],
+    "works": [
+      "Black Panther",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Black Panther: Wakanda Forever"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+    "id": "ulysses-klaue",
+    "name": "Ulysses Klaue",
+    "alias": "Klaw",
+    "actor": "Andy Serkis",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Avengers: Age of Ultron",
+    "year": 2015,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Puntería"
+    ],
+    "works": [
+      "Avengers: Age of Ultron",
+      "Black Panther"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "ghost",
+    "name": "Ghost",
+    "alias": "Ava Starr",
+    "actor": "Hannah John-Kamen",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "Ant-Man and the Wasp",
+    "year": 2018,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Intangibilidad",
+      "Combate"
+    ],
+    "works": [
+      "Ant-Man and the Wasp",
+      "Thunderbolts*"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp"
+  },
+  {
+    "id": "yon-rogg",
+    "name": "Yon-Rogg",
+    "alias": "Comandante Yon-Rogg",
+    "actor": "Jude Law",
+    "species": "Kree",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Captain Marvel",
+    "year": 2019,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Combate"
+    ],
+    "works": [
+      "Captain Marvel"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Captain_Marvel_(film)"
+  },
+  {
+    "id": "mysterio",
+    "name": "Mysterio",
+    "alias": "Quentin Beck",
+    "actor": "Jake Gyllenhaal",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Spider-Man: Far From Home",
+    "year": 2019,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Ilusión",
+      "Ingeniería"
+    ],
+    "works": [
+      "Spider-Man: Far From Home",
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Far_From_Home"
+  },
+  {
+    "id": "yelena",
+    "name": "Yelena Belova",
+    "alias": "Yelena",
+    "actor": "Florence Pugh",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "Black Widow",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Combate",
+      "Espionaje"
+    ],
+    "works": [
+      "Black Widow",
+      "Thunderbolts*"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Black_Widow_(2021_film)"
+  },
+  {
+    "id": "red-guardian",
+    "name": "Red Guardian",
+    "alias": "Alexei Shostakov",
+    "actor": "David Harbour",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Black Widow",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Combate"
+    ],
+    "works": [
+      "Black Widow",
+      "Thunderbolts*"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Black_Widow_(2021_film)"
+  },
+  {
+    "id": "taskmaster",
+    "name": "Taskmaster",
+    "alias": "Antonia Dreykov",
+    "actor": "Olga Kurylenko",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "Black Widow",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Combate",
+      "Imitación"
+    ],
+    "works": [
+      "Black Widow",
+      "Thunderbolts*"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Black_Widow_(2021_film)"
+  },
+  {
+    "id": "shang-chi",
+    "name": "Shang-Chi",
+    "alias": "Shaun",
+    "actor": "Simu Liu",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Shang-Chi and the Legend of the Ten Rings",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Artes marciales",
+      "Combate"
+    ],
+    "works": [
+      "Shang-Chi and the Legend of the Ten Rings"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings"
+  },
+  {
+    "id": "katy",
+    "name": "Katy",
+    "alias": "Katy Chen",
+    "actor": "Awkwafina",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Shang-Chi and the Legend of the Ten Rings",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Pilotaje",
+      "Tiro con arco"
+    ],
+    "works": [
+      "Shang-Chi and the Legend of the Ten Rings"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings"
+  },
+  {
+    "id": "wenwu",
+    "name": "Wenwu",
+    "alias": "Xu Wenwu",
+    "actor": "Tony Leung",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Shang-Chi and the Legend of the Ten Rings",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Diez Anillos"
+    ],
+    "skills": [
+      "Artes marciales",
+      "Energía"
+    ],
+    "works": [
+      "Shang-Chi and the Legend of the Ten Rings"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings"
+  },
+  {
+    "id": "sersi",
+    "name": "Sersi",
+    "alias": "Sersi Eterna",
+    "actor": "Gemma Chan",
+    "species": "Eterno",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Eternos"
+    ],
+    "skills": [
+      "Transmutación"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "ikaris",
+    "name": "Ikaris",
+    "alias": "Ícaro",
+    "actor": "Richard Madden",
+    "species": "Eterno",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Eternos"
+    ],
+    "skills": [
+      "Vuelo",
+      "Energía"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "thena",
+    "name": "Thena",
+    "alias": "Thena Eterna",
+    "actor": "Angelina Jolie",
+    "species": "Eterno",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Eternos"
+    ],
+    "skills": [
+      "Combate",
+      "Energía"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "namor",
+    "name": "Namor",
+    "alias": "K'uk'ulkan",
+    "actor": "Tenoch Huerta",
+    "species": "Talocanil",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Black Panther: Wakanda Forever",
+    "year": 2022,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Vuelo",
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Black Panther: Wakanda Forever"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther%3A_Wakanda_Forever"
+  },
+  {
+    "id": "ironheart",
+    "name": "Ironheart",
+    "alias": "Riri Williams",
+    "actor": "Dominique Thorne",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Black Panther: Wakanda Forever",
+    "year": 2022,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Armadura",
+      "Ingeniería"
+    ],
+    "works": [
+      "Black Panther: Wakanda Forever"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther%3A_Wakanda_Forever"
+  },
+  {
+    "id": "america-chavez",
+    "name": "America Chavez",
+    "alias": "Miss America",
+    "actor": "Xochitl Gomez",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Doctor Strange in the Multiverse of Madness",
+    "year": 2022,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Portales",
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Doctor Strange in the Multiverse of Madness"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Doctor_Strange_in_the_Multiverse_of_Madness"
+  },
+  {
+    "id": "gorr",
+    "name": "Gorr",
+    "alias": "Gorr el Carnicero de Dioses",
+    "actor": "Christian Bale",
+    "species": "Extraterrestre",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Thor: Love and Thunder",
+    "year": 2022,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Combate",
+      "Sombras"
+    ],
+    "works": [
+      "Thor: Love and Thunder"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Love_and_Thunder"
+  },
+  {
+    "id": "adam-warlock",
+    "name": "Adam Warlock",
+    "alias": "Adam",
+    "actor": "Will Poulter",
+    "species": "Soberano",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Guardians of the Galaxy Vol. 3",
+    "year": 2023,
+    "phase": 5,
+    "teams": [
+      "Guardianes de la Galaxia"
+    ],
+    "skills": [
+      "Vuelo",
+      "Energía"
+    ],
+    "works": [
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3"
+  },
+  {
+    "id": "high-evolutionary",
+    "name": "High Evolutionary",
+    "alias": "Alto Evolucionador",
+    "actor": "Chukwudi Iwuji",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Guardians of the Galaxy Vol. 3",
+    "year": 2023,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Ingeniería"
+    ],
+    "works": [
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3"
   }
 ]

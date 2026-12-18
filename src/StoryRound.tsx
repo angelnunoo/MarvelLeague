@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { practiceRounds, size, type SharedGame } from './content/bank'
 import type { Difficulty } from './content/catalogue'
+import { Art } from './art'
 
 const historyKey = 'ml-practice-history-v1'
 function recent(key=historyKey): string[] {
@@ -63,7 +64,7 @@ export function StoryRound({ game,seed,difficulty,watched,reset }: {
       <button className="primary" onClick={reset}>Volver a jugar</button>
       <ol className="social-list review">{answers.map((value,i)=>{
         const q=rounds[i]
-        return <li key={q.id}><strong>{value===q.answer?'✓':'×'} {q.prompt}</strong>
+        return <li key={q.id}><Art title={q.answer} shape="cover" decorative /><strong>{value===q.answer?'✓':'×'} {q.prompt}</strong>
           <p>Tu elección: {value} · Solución: {q.solution}</p><small>{q.explanation}</small></li>
       })}</ol>
     </>}

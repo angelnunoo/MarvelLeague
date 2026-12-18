@@ -50,23 +50,19 @@ export function Account({ session, recovery, finishRecovery, player, profileLoad
         finishRecovery()
         setMessage('Contraseña actualizada.')
       } else if (session || mode === 'register') {
-        const invite = String(form.get('invite') ?? '').trim()
         const handle = String(form.get('handle') ?? '').trim()
         if (!session) {
-          const eligibility = await supabase.rpc('ml_check_registration_invite', { invite_code: invite })
-          if (eligibility.error) { setMessage('No se pudo comprobar la invitación. Inténtalo de nuevo.'); return }
-          if (!eligibility.data) { setMessage('La invitación es inválida o ha caducado.'); return }
-          const { data, error } = await supabase.auth.signUp({ email, password })
+          const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo } })
           if (error) throw error
-          if (!data.session) { setMessage('El registro directo aún no está habilitado en Supabase de desarrollo.'); return }
+          if (!data.session) { setMessage('Te hemos enviado un correo. Confirma la cuenta, inicia sesión y elige tu nombre de usuario.'); return }
         }
-        const membership = await supabase.rpc('ml_join', { invite, handle })
+        const membership = await supabase.rpc('ml_join_open', { handle })
         if (membership.error) {
           setMessage(membership.error.code === '23505' ? 'Ese nombre de usuario ya está en uso.' : membership.error.message)
           return
         }
         refreshPlayer(true)
-        setMessage(session ? 'Invitación aceptada. Completa tu perfil.' : 'Cuenta creada. Completa tu perfil.')
+        setMessage(session ? 'Ya estás en la liga. Completa tu perfil.' : 'Cuenta creada. Completa tu perfil.')
       } else if (mode === 'reset') {
         const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo })
         if (error) throw error
@@ -87,7 +83,7 @@ export function Account({ session, recovery, finishRecovery, player, profileLoad
           ? 'Se alcanzó el límite de recuperación. Espera antes de solicitar otro enlace.'
           : 'No se pudo procesar la recuperación por correo. Inténtalo más tarde o contacta con la administración del grupo.')
       } else if (isAuthError(error) && error.code === 'email_not_confirmed') {
-        setMessage('Esta cuenta se creó con el alta anterior. Pide a la administración que revise el acceso de esta cuenta.')
+        setMessage('Confirma tu correo con el enlace que te enviamos antes de iniciar sesión.')
       } else if (isAuthError(error) && error.code === 'invalid_credentials') {
         setMessage('El correo o la contraseña no son correctos.')
       } else {
@@ -113,9 +109,8 @@ export function Account({ session, recovery, finishRecovery, player, profileLoad
       {(recovery || (!session && (mode === 'login' || mode === 'register'))) && <label>{recovery ? 'Nueva contraseña' : 'Contraseña'}<input name="password" type="password" required minLength={mode === 'register' || recovery ? 8 : undefined} autoComplete={recovery || mode === 'register' ? 'new-password' : 'current-password'} /></label>}
       {!recovery && (session || mode === 'register') && <>
         <label>Nombre de usuario<input name="handle" required pattern="[A-Za-z0-9_]{3,24}" autoComplete="username" /></label>
-        <label>Código de invitación<input name="invite" type="password" required minLength={32} maxLength={100} /></label>
       </>}
-      <button className="primary" disabled={pending || (emailForm && sendAfter > 0)}>{recovery ? 'Actualizar' : session ? 'Activar invitación' : mode === 'reset' ? 'Enviar enlace' : mode === 'register' ? 'Registrar cuenta' : 'Continuar'}</button>
+      <button className="primary" disabled={pending || (emailForm && sendAfter > 0)}>{recovery ? 'Actualizar' : session ? 'Entrar en la liga' : mode === 'reset' ? 'Enviar enlace' : mode === 'register' ? 'Registrar cuenta' : 'Continuar'}</button>
       {emailForm && sendAfter > 0 && <p>Espera un minuto antes de solicitar otro correo.</p>}
     </form>}
     <div className="account-actions">

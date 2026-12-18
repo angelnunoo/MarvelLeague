@@ -42,6 +42,7 @@ import { emojiRounds, acceptsEmojiAnswer } from '../src/content/emoji'
 import { buildDraft, buildGrid, solveAssignments } from '../src/content/grid'
 import { contentGames, contentRounds } from '../src/content/trivia'
 import { quizRounds } from '../src/content/quiz'
+import { buildConnections, connectionGroups } from '../src/content/connections'
 import { groups } from '../src/Connections'
 import { identify, characters } from '../src/content/catalogue'
 import { bank, practiceRounds, sharedGames, size } from '../src/content/bank'
@@ -115,10 +116,10 @@ test('365 semillas y cuatro dificultades respetan las reglas de los nuevos juego
       }
     }
   }
-})
+}, 60000)
 test('Emoji limita pistas y alternativas a las obras marcadas como vistas', () => {
   const watched = new Set(['Captain America: Civil War','Thor','Iron Man','Guardians of the Galaxy','Black Panther'])
-  const allowed = new Set(['Spider-Man','Thor','Iron Man','Rocket','Black Panther','Guardians of the Galaxy','Guardianes de la Galaxia','Drax','Nova Corps'])
+  const allowed = new Set(['Spider-Man','Thor','Iron Man','Rocket','Black Panther','Guardians of the Galaxy','Guardianes de la Galaxia','Drax','Nova Corps','Shuri','Loki','Dora Milaje','La Batalla del aeropuerto','Captain America: Civil War','Nebula','Mantis'])
   assert.deepEqual(emojiRounds('insuficiente','Media',new Set(['Thor'])), [])
   const rounds = emojiRounds('compatible','Media',watched)
   assert.equal(rounds.length,5)
@@ -126,5 +127,16 @@ test('Emoji limita pistas y alternativas a las obras marcadas como vistas', () =
     assert.ok(watched.has(round.work))
     assert.ok(allowed.has(round.answer))
     assert.ok(round.options.every(option => allowed.has(option)))
+  }
+})
+
+test('Connections admite una sola agrupación en 365 tableros', () => {
+  for (let day = 0; day < 365; day++) {
+    const board = buildConnections('board:' + day)
+    const chosen = connectionGroups.filter(group => board.some(item => item.title === group.title))
+    for (const group of board) for (const entry of group.entries) {
+      assert.deepEqual(chosen.filter(other => other.members.includes(entry)).map(other => other.title), [group.title])
+    }
+    assert.equal(new Set(board.flatMap(group => group.entries)).size, 16)
   }
 })

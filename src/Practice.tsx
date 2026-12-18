@@ -1,10 +1,11 @@
 import { readPractice, savePractice } from './practiceSave'
+import { memoryDeck } from './content/memory'
+import { timelineRound } from './content/sequences'
 import { StoryRound } from './StoryRound'
 import { shared } from './content/bank'
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowDown, ArrowUp, RotateCcw } from 'lucide-react'
 import type { GameId } from './catalog'
-import { films } from './films'
 import { Connections } from './Connections'
 import { Guesser } from './Guesser'
 import { Emoji } from './Emoji'
@@ -14,7 +15,7 @@ import { SpoilerSettings, savedWatched } from './SpoilerSettings'
 import { ContentRound } from './ContentRound'
 import { contentGames } from './content/trivia'
 import { difficulties, type Difficulty } from './content/catalogue'
-import { gradeWord, normalizeWord, questions, randomFrom, shuffle, words } from './engine'
+import { gradeWord, normalizeWord, questions, randomFrom, words } from './engine'
 
 export function Practice({ game }: { game: GameId }) {
   const [saved] = useState(()=>readPractice(game))
@@ -46,12 +47,10 @@ export function Practice({ game }: { game: GameId }) {
 }
 
 function Round({ game, seed, reset }: { game: GameId; seed: string; reset: () => void }) {
-  const random = useMemo(() => randomFrom(seed), [seed])
   const [rounds] = useState(() => questions(game, randomFrom(seed)))
-  const [timeline, setTimeline] = useState(() => shuffle(films, random).slice(0, 8))
-  const [deck] = useState(() => shuffle(shuffle(films, random).slice(0, 8).flatMap(([title, date]) => [
-    { title, value: title }, { title, value: new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(date)) },
-  ]), random))
+  const [chronology] = useState(() => timelineRound(seed))
+  const [timeline, setTimeline] = useState(() => chronology.start)
+  const [{ cast, deck }] = useState(() => memoryDeck(seed))
   const [word] = useState(() => words[Math.floor(randomFrom(seed)() * words.length)])
   const [guesses, setGuesses] = useState<string[]>([])
   const [entry, setEntry] = useState('')
@@ -111,11 +110,11 @@ function Round({ game, seed, reset }: { game: GameId; seed: string; reset: () =>
 
   return <section className="panel game-panel">
     {game === 'timeline' ? <>
-      <h2>Orden de estreno</h2><p>Ordena del estreno más antiguo al más reciente. Fechas de EE. UU.</p>
-      <ol className="timeline">{timeline.map(([film], position) => <li key={film}><span>{film}</span><button aria-label={`Subir ${film}`} disabled={done || position === 0} onClick={() => move(position, -1)}><ArrowUp size={16} /></button><button aria-label={`Bajar ${film}`} disabled={done || position === 7} onClick={() => move(position, 1)}><ArrowDown size={16} /></button></li>)}</ol>
+      <h2>{chronology.release ? 'Orden de estreno' : chronology.work}</h2><p>{chronology.release ? 'Ordena del estreno más antiguo al más reciente. Fechas de EE. UU.' : 'Ordena los sucesos tal como se ven en la película.'}</p>
+      <ol className="timeline">{timeline.map((item, position) => <li key={item}><span>{item}</span><button aria-label={`Subir ${item}`} disabled={done || position === 0} onClick={() => move(position, -1)}><ArrowUp size={16} /></button><button aria-label={`Bajar ${item}`} disabled={done || position === timeline.length - 1} onClick={() => move(position, 1)}><ArrowDown size={16} /></button></li>)}</ol>
       {!done && <button className="primary" onClick={() => {
-        const correct = timeline.every((film, position) => position === 0 || film[1] > timeline[position - 1][1])
-        setFeedback(correct ? '¡Orden correcto!' : 'Todavía hay películas fuera de orden.')
+        const correct = timeline.every((item, position) => item === chronology.order[position])
+        setFeedback(correct ? '¡Orden correcto!' : 'Todavía hay elementos fuera de orden.')
         setDone(correct)
       }}>Comprobar orden</button>}
     </> : game === 'wordle' ? <>
@@ -126,7 +125,7 @@ function Round({ game, seed, reset }: { game: GameId; seed: string; reset: () =>
       })}</div>)}</div>
       {!done && <form onSubmit={submitWord}><label>Tu intento<input value={entry} onChange={event => setEntry(event.target.value)} autoComplete="off" /></label><button className="primary">Comprobar</button></form>}
     </> : game === 'memory' ? <>
-      <h2>Encuentra ocho parejas</h2><p>Relaciona cada película con su fecha de estreno en EE. UU.</p>
+      <h2>Encuentra ocho parejas</h2><p>{cast ? 'Relaciona cada personaje con quien lo interpreta.' : 'Relaciona cada película con su fecha de estreno en EE. UU.'}</p>
       <div className="memory-grid">{deck.map((card, position) => {
         const visible = selected.includes(position) || matched.includes(position)
         return <button key={position} className={matched.includes(position) ? 'matched' : ''} disabled={matched.includes(position)} onClick={() => flip(position)} aria-label={visible ? card.value : `Carta ${position + 1}`}>{visible ? card.value : '✦'}</button>

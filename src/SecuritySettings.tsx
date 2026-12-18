@@ -1,10 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { supabase } from './supabase'
 
-export function SecuritySettings({ showAdmin }: { showAdmin: boolean }) {
+export function SecuritySettings() {
   const [factor, setFactor] = useState<{ id: string; uri?: string; secret?: string }>()
   const [message, setMessage] = useState('')
-  const [invite, setInvite] = useState('')
   const [busy, setBusy] = useState(false)
 
   async function run(operation: () => Promise<void>) {
@@ -50,12 +49,6 @@ export function SecuritySettings({ showAdmin }: { showAdmin: boolean }) {
       {factor.secret && <p>Añade este código a tu aplicación de autenticación: <code>{factor.secret}</code>{factor.uri && <> · <a href={factor.uri}>Abrir autenticador</a></>}</p>}
       <form onSubmit={verify}><label>Código de seis dígitos<input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" required /></label><button disabled={busy} className="primary">Verificar código</button></form>
     </>}
-    {showAdmin && supabase && <div className="account-actions"><button disabled={busy} onClick={() => void run(async () => {
-      const { data, error } = await supabase!.rpc('ml_create_invite')
-      if (error) throw error
-      setInvite(data)
-    })}>Emitir invitación de administrador</button></div>}
-    {invite && <p>Código de un solo uso: <code className="break-all">{invite}</code></p>}
     <p role="status">{message}</p>
   </section>
 }

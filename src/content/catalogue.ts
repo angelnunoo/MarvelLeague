@@ -21,7 +21,8 @@ const spanishAliases: Record<string,string[]> = {
   'doctor-strange':['Doctor Extraño','Dr Strange'], 'black-panther':['Pantera Negra','Tchalla'],
   'spider-man':['Spiderman','Hombre Araña','El Hombre Araña'], 'captain-marvel':['Capitana Marvel'],
   'star-lord':['Starlord'], 'nick-fury':['Nick Furia'], hulk:['La Masa'],
-  'kate-bishop':['Kate Bishop'], 'ms-marvel':['Ms. Marvel','Kamala'], 'moon-knight':['Caballero Luna']
+  'kate-bishop':['Kate Bishop'], 'winter-soldier':['Soldado de Invierno'], 'red-skull':['Cráneo Rojo'], 'war-machine':['Máquina de Guerra'],
+  falcon:['Halcón'], 'ant-man':['Hombre Hormiga'], wasp:['Avispa'], vulture:['Buitre'], 'yelena':['Viuda Blanca'], 'shang-chi':['Shang Chi'], 'ms-marvel':['Ms. Marvel','Kamala'], 'moon-knight':['Caballero Luna']
 }
 
 export function namesOf(item: Pick<Character,'name'|'id'|'alias'>) {

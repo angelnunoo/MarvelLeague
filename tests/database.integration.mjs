@@ -78,6 +78,26 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     `)
     assert.equal(Number(stories.total),48)
     assert.equal(stories.clean,true)
+    // La ampliación de contenido debe poder repetirse.
+    for (let pass = 0; pass < 2; pass++) await db.exec(await readFile(new URL('../supabase/migrations/202612170032_content_expansion.sql', import.meta.url), 'utf8'))
+    const [{ total: characterTotal }] = await sql('select count(*)::int as total from marvelleague.characters')
+    const filmTitles = new Set((await sql('select title from marvelleague.films')).map(row => row.title))
+    const local = JSON.parse(await readFile(new URL('../src/content/characters.json', import.meta.url),'utf8'))
+    assert.equal(characterTotal, local.filter(item => filmTitles.has(item.debut)).length)
+    const expanded = await sql(`
+      select game, count(*)::int as days, count(distinct challenge::text)::int as distinct_days,
+        bool_and(marvelleague.valid_mode(challenge, rounds)) as valid
+      from (select game, rounds, marvelleague.generate_mode(game, date '2027-01-01' + day) as challenge
+        from marvelleague.daily_modes cross join generate_series(0, 364) day where game in ('survival','speedrun','emoji','cast')) simulated
+      group by game
+    `)
+    assert.equal(expanded.length, 4)
+    for (const mode of expanded) {
+      assert.equal(mode.days, 365, mode.game)
+      assert.equal(mode.valid, true, mode.game)
+      assert.ok(mode.distinct_days >= 360, mode.game)
+      console.log(`Reto ampliado ${mode.game}: ${mode.distinct_days} días distintos de 365.`)
+    }
     const practiceBank = JSON.parse(await readFile(new URL('../src/content/quiz.json', import.meta.url),'utf8'))
     const dailyBank = await sql('select item from marvelleague.narrative_quiz_bank order by id')
     assert.deepEqual(dailyBank.map(row => row.item),practiceBank.sort((a,b) => a.id.localeCompare(b.id)))
@@ -489,5 +509,78 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     await assert.rejects(sql("select public.ml_profile('NovaBeta')"), /Perfil no disponible/)
     await assume(ids[1])
     assert.equal((await own()).handle,'NovaBeta')
+
+    await db.exec('reset role')
+    await db.exec(await readFile(new URL('../supabase/migrations/202612170034_open_registration.sql', import.meta.url), 'utf8'))
+    await db.query('insert into auth.users values ($1, $3, now()), ($2, $4, null)', ['00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000f2', 'abierta@example.test', 'sin@example.test'])
+    for (const [id, confirmed] of [['f1', true], ['f2', false]]) {
+      await db.exec('set role authenticated')
+      await sql("select set_config('request.jwt.claim.sub', $1, false)", ['00000000-0000-0000-0000-0000000000' + id])
+      if (confirmed) { await sql("select public.ml_join_open('Abierta')"); await sql("select public.ml_join_open('Abierta')") }
+      else await assert.rejects(sql("select public.ml_join_open('SinConfirmar')"), /Confirma tu correo/)
+      await db.exec('reset role')
+    }
+    await db.exec('set role anon')
+    await assert.rejects(sql("select public.ml_join_open('Anonimo')"), /permission denied/)
+    await db.exec('reset role')
+    {
+    // Progresión: dos cuentas nuevas recorren los retos de hoy, sus premios, Amigos y un cambio de día.
+    await db.exec('reset role')
+    await db.exec(await readFile(new URL('../supabase/migrations/202612170033_progression.sql', import.meta.url), 'utf8'))
+    await sql('select marvelleague.prepare_quiz(marvelleague.madrid_day(now())), marvelleague.prepare_modes(marvelleague.madrid_day(now())), marvelleague.prepare_guesser(marvelleague.madrid_day(now()))')
+    const [dana, eli] = ['d', 'e'].map(letter => `00000000-0000-0000-0000-00000000000${letter}`)
+    await db.query('insert into auth.users values ($1, $3, now()), ($2, $4, now())', [dana, eli, 'dana@example.test', 'eli@example.test'])
+    await sql("insert into marvelleague.players(id, handle) values ($1, 'Dana'), ($2, 'Eli')", [dana, eli])
+    await sql("insert into marvelleague.profiles(player, share_with_friends) values ($1, true), ($2, true)", [dana, eli])
+    await sql('insert into marvelleague.friendships(first_player, second_player, requested_by, accepted_at) values ($1, $2, $1, now())', [dana, eli])
+    const [{ today }] = await sql('select marvelleague.madrid_day(now())::text as today')
+    const [{ snap }] = await sql("select snap from marvelleague.mode_challenges where game = 'emoji' and day = $1", [today])
+    const [{ personaje }] = await sql('select target as personaje from marvelleague.guesser_days where day = $1', [today])
+    const rpc = async (statement, args) => (await sql(`select ${statement} as value`, args))[0].value
+    await assume(dana)
+    const before = await rpc('public.ml_today()')
+    assert.equal(before.day, today)
+    assert.equal(before.games.find(item => item.game === 'emoji').state, 'pending')
+    assert.equal(before.games.length, 15)
+    assert.equal((await rpc('public.ml_rewards()')).fresh.length, 0)
+    await rpc("public.ml_daily_mode('emoji')")
+    let result
+    for (const [round, question] of snap.entries()) {
+      result = await rpc("public.ml_daily_mode_answer('emoji', $1, $2, $3)", [today, round, question.answer])
+    }
+    assert.equal(result.score, 1000)
+    const retried = await rpc("public.ml_daily_mode_answer('emoji', $1, $2, $3)", [today, 4, snap[4].answer])
+    assert.equal(retried.score, 1000)
+    await rpc("public.ml_guesser_daily()")
+    const solved = await rpc("public.ml_guesser_daily('guess', $1, 0, $2)", [today, personaje])
+    assert.equal(solved.points, 1000)
+    const granted = await rpc('public.ml_rewards()')
+    assert.ok(granted.fresh.includes('first-game'))
+    assert.ok(granted.fresh.includes('mission:d-two:' + today))
+    assert.deepEqual((await rpc('public.ml_rewards()')).fresh, [])
+    const profile = await rpc('public.ml_profile()')
+    assert.equal(profile.xp, 100 + 60)
+    assert.equal(profile.monthlyPoints, 2000)
+    await assert.rejects(rpc("public.ml_set_banner('century')"), /desbloqueada/)
+    await rpc("public.ml_set_banner('first-game')")
+    assert.equal((await rpc('public.ml_profile_extra()')).banner, 'first-game')
+    assert.equal((await rpc('public.ml_today()')).games.find(item => item.game === 'guesser').state, 'done')
+    await assume(eli)
+    const week = await rpc("public.ml_social_board('week')")
+    assert.equal(week.board.find(row => row.handle === 'Dana').points, 2000)
+    assert.equal((await rpc("public.ml_profile_extra('Dana')")).rivals.length, 0)
+    await assume(ids[2])
+    await assert.rejects(rpc("public.ml_profile_extra('Dana')"), /Perfil no disponible/)
+    await db.exec('set role anon')
+    await assert.rejects(sql('select public.ml_today()'), /permission denied/)
+    // Cambio de día: lo jugado ayer no ocupa el intento de hoy ni se puede contestar con la fecha anterior.
+    await db.exec('reset role')
+    await sql("insert into marvelleague.mode_challenges(game, day, snap) values ('emoji', $1::date - 1, $2) on conflict do nothing", [today, JSON.stringify(snap)])
+    await sql("update marvelleague.mode_attempts set day = $1::date - 1 where player = $2 and game = 'emoji'", [today, dana])
+    await assume(dana)
+    assert.equal((await rpc('public.ml_today()')).games.find(item => item.game === 'emoji').state, 'pending')
+    await assert.rejects(rpc("public.ml_daily_mode_answer('emoji', $1::date - 1, 0, $2)", [today, snap[0].answer]), /ha cambiado/)
+    assert.ok(!(await rpc('public.ml_rewards()')).fresh.includes('first-game'))
+    }
   } finally { await db.close() }
 })

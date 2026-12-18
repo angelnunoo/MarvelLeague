@@ -3,7 +3,9 @@ import { Moon, Shield, Sparkles, Zap } from 'lucide-react'
 import { characters, works } from './content/catalogue'
 import { films } from './films'
 import { catalog, playable } from './catalog'
-import { Rewards } from './Rewards'
+import { Collection, type RewardsState } from './Rewards'
+import { cosmetics, type Reward } from './rewardNames'
+import { Art } from './art'
 import { supabase } from './supabase'
 
 const avatars = { star: Sparkles, shield: Shield, moon: Moon, bolt: Zap }
@@ -11,13 +13,6 @@ const avatarLabels = { star: 'Estrella', shield: 'Escudo', moon: 'Luna', bolt: '
 const covers = { ember: 'Carmesí', cosmic: 'Cósmica', midnight: 'Medianoche' }
 const accents = { amber: '#ffd094', rose: '#ff9cba', violet: '#ccaaff', teal: '#91e3dc' }
 const accentLabels = { amber: 'Ámbar', rose: 'Rosa', violet: 'Violeta', teal: 'Turquesa' }
-const cosmetics = {
-  'first-game': { badge: 'Primera partida', title: 'Recluta de la liga', frame: 'Bronce' },
-  century: { badge: 'Cien aciertos', title: 'Centurión', frame: 'Plata' },
-  veteran: { badge: 'Veterano', title: 'Veterano de la liga', frame: 'Oro' },
-  'streak-seven': { badge: 'Racha de siete días', title: 'Guardián de la racha', frame: 'Cósmico' },
-}
-type Reward = keyof typeof cosmetics
 type Style = {
   handle: string; displayName: string; avatar: keyof typeof avatars; cover: keyof typeof covers; accent: keyof typeof accents
   bio: string; favoriteCharacter: string | null; favoriteFilm: string | null; favoriteSeries: string | null
@@ -40,7 +35,8 @@ const titleForGame = (id: string) => catalog.find(([game]) => game === id)?.[1] 
 const visibleDate = new Intl.DateTimeFormat('es-ES', { dateStyle: 'medium', timeZone: 'UTC' })
 const filmChoices = [...new Set([...films.map(item => item[0]), ...works.filter(item => item.kind === 'film').map(item => item.title)])]
 const cosmeticChoices = Object.keys(cosmetics) as Reward[]
-const sectionLabels = { summary: 'Resumen', stats: 'Estadísticas', awards: 'Logros' }
+const sectionLabels = { summary: 'Resumen', stats: 'Estadísticas', awards: 'Colección' }
+type Extra = { banner: Reward | null; rivals: { handle: string; games: number; wins: number; losses: number; draws: number }[] }
 type Section = keyof typeof sectionLabels
 
 function profileStyle(profile: ProfileData): Style {
@@ -83,7 +79,8 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
   const [profile, setProfile] = useState<ProfileData>()
   const [draft, setDraft] = useState<Style>()
   const [section, setSection] = useState<Section>('summary')
-  const [unlocked, setUnlocked] = useState<string[]>([])
+  const [rewards, setRewards] = useState<RewardsState>()
+  const [extra, setExtra] = useState<Extra>()
   const [message, setMessage] = useState('')
   const [saveError, setSaveError] = useState('')
   const [loadError, setLoadError] = useState('')
@@ -108,12 +105,25 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
         setDraft(profileStyle(loaded))
       }
       if (loaded.own) {
-        const { data: rewards } = await client.rpc('ml_rewards')
-        if (active && Array.isArray(rewards?.earned)) setUnlocked(rewards.earned)
+        const { data: granted } = await client.rpc('ml_rewards')
+        if (active && Array.isArray(granted?.earned)) setRewards(granted)
       }
+      const { data: more } = await client.rpc('ml_profile_extra', { target_handle: handle ?? null })
+      if (active && more && Array.isArray(more.rivals)) setExtra(more)
     })
     return () => { active = false }
   }, [handle, version])
+
+  async function chooseBanner(code: string | null) {
+    if (!supabase || saving.current) return
+    saving.current = true
+    setPending(true)
+    const { error } = await supabase.rpc('ml_set_banner', { code })
+    saving.current = false
+    setPending(false)
+    if (error) setSaveError(error.message)
+    else setExtra(previous => ({ rivals: previous?.rivals ?? [], banner: code as Reward | null }))
+  }
 
   function change<K extends keyof Style>(key: K, value: Style[K]) {
     setDraft(previous => previous && { ...previous, [key]: value })
@@ -171,10 +181,12 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
   const level = profile.level ?? Math.floor(Math.sqrt(profile.xp / 150)) + 1
   const floor = 150 * (level - 1) ** 2
   const next = 150 * level ** 2
-  const favorites = [characters.find(item => item.id === display.favoriteCharacter)?.name, display.favoriteFilm, display.favoriteSeries,
-    ...display.favoriteGames.map(titleForGame)].filter(Boolean)
+  const favorites = display.favoriteGames.map(titleForGame)
   const records = [...(profile.byGame ?? [])].sort((a,b) => b.best - a.best).slice(0,3)
-  const options = cosmeticChoices.filter(reward => unlocked.includes(reward))
+  const options = cosmeticChoices.filter(reward => rewards?.earned.includes(reward))
+  const nextMilestone = rewards?.milestones?.filter(item => item.progress < item.goal)
+    .sort((a, b) => b.progress / b.goal - a.progress / a.goal)[0]
+  const favouriteCharacter = characters.find(item => item.id === display.favoriteCharacter)
   const busy = pending || preparingImage
 
   function toggleGame(game: string) {
@@ -193,6 +205,7 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
   return <section className="profile-layout" aria-label="Perfil de jugador" style={{ '--profile-accent': accents[display.accent] } as CSSProperties}>
     {profileError}
     <article className={`panel profile-cover ${display.showCover ? display.cover : 'profile-cover-plain'}`}>
+      {display.showCover && !display.coverImage && extra?.banner && <Art title={cosmetics[extra.banner].badge} shape="cover" decorative />}
       {display.showCover && display.coverImage && <img className="profile-cover-image" src={display.coverImage} alt="" />}
       <div className="profile-person">
         {display.showAvatar && <span className="profile-avatar" data-frame={display.frameReward ?? undefined}>
@@ -216,6 +229,10 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
       {display.badges.length > 0 && <ul className="profile-tags profile-badges" aria-label="Insignias destacadas">
         {display.badges.map(badge => <li key={badge}>{cosmetics[badge]?.badge}</li>)}
       </ul>}
+      {(favouriteCharacter || display.favoriteFilm || display.favoriteSeries) && <div className="favourites">
+        {favouriteCharacter && <figure><Art id={favouriteCharacter.id} title={favouriteCharacter.name} shape="portrait" decorative /><figcaption>{favouriteCharacter.name}</figcaption></figure>}
+        {[display.favoriteFilm, display.favoriteSeries].map(title => title && <figure key={title}><Art title={title} decorative /></figure>)}
+      </div>}
       <label className="profile-progress">Experiencia <strong>{profile.xp} XP</strong>
         <progress value={profile.xp - floor} max={next - floor} /><small>{next - profile.xp} XP para el siguiente nivel</small>
       </label>
@@ -287,6 +304,9 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
     </nav>
     {section === 'summary' && <>
       {profile.canSeeActivity === false ? <section className="panel game-panel"><p>Actividad privada.</p></section> : <>
+        {profile.own && nextMilestone && <section className="panel"><h3>Próximo logro</h3>
+          <p>{nextMilestone.title} · {nextMilestone.progress}/{nextMilestone.goal}</p>
+          <progress value={nextMilestone.progress} max={nextMilestone.goal} aria-label={nextMilestone.title} /></section>}
         <section className="panel game-panel"><h3>Racha</h3><p>{profile.streak ?? 0} días · Mejor racha {profile.bestStreak ?? 0}</p></section>
         <section className="panel profile-history"><h3>Actividad reciente</h3>
           {profile.recent?.length ? <ul>{profile.recent.map(item => <li key={item.game + item.day}>
@@ -304,6 +324,9 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
           ? <ul>{profile.byGame.map(item => <li key={item.game}><span>{titleForGame(item.game)}<small> · {item.games} partidas · {item.hits}/{item.total} aciertos</small></span><strong>{item.best} pts</strong></li>)}</ul>
           : <p>Todavía no hay resultados por juego.</p>}
       </section>
+      {profile.own && extra && extra.rivals.length > 0 && <section className="panel profile-history"><h3>Cara a cara con amigos</h3>
+        <ul>{extra.rivals.map(item => <li key={item.handle}><a href={'#perfil/' + item.handle}>@{item.handle}</a><strong>{item.wins} V · {item.losses} D · {item.draws} E</strong></li>)}</ul>
+      </section>}
       <section className="panel game-panel"><h3>Balance de duelos</h3>
         {profile.duels ? <p>{profile.duels.wins} victorias · {profile.duels.losses} derrotas · {profile.duels.draws} empates</p> : <p>Historial de duelos privado.</p>}
       </section>
@@ -317,7 +340,7 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
           </button></li>
         })}</ul> : <p>Completa un diario para desbloquear tu primera insignia.</p> : <p>{display.badges.map(badge => cosmetics[badge]?.badge).join(' · ') || 'Aún no hay insignias destacadas.'}</p>}
       </section>
-      {profile.own && <Rewards />}
+      {profile.own && rewards && <Collection rewards={rewards} banner={extra?.banner ?? null} busy={busy} choose={code => void chooseBanner(code)} />}
     </>}
   </section>
 }

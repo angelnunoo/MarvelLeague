@@ -1,5 +1,6 @@
 import type { GameId } from './catalog'
 import { films } from './films.ts'
+import { sequences } from './content/sequences.ts'
 
 export const madridDay = (date: Date) => new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -38,17 +39,26 @@ export function shuffle<T>(values: readonly T[], random: () => number) {
 export type Question = { prompt: string; options: string[]; answer: string }
 
 export function questions(game: GameId, random: () => number): Question[] {
+  if (game === 'higher-lower') {
+    // Siete comparaciones de sucesos de una misma película y tres de estrenos.
+    const story = shuffle(sequences, random).slice(0, 7).map(({ events }) => {
+      const [first, second] = shuffle(events.map((_, index) => index), random)
+      return { prompt: `¿«${events[first]}» ocurre antes o después de «${events[second]}»?`, options: ['Antes', 'Después'], answer: first < second ? 'Antes' : 'Después' }
+    })
+    const picked = shuffle(films, random).slice(0, 6)
+    const releases = [0, 2, 4].map(index => {
+      const [[title, date], [other, otherDate]] = [picked[index], picked[index + 1]]
+      return { prompt: `¿Cuándo se estrenó ${title} respecto a ${other}?`, options: ['Antes', 'Después'], answer: date < otherDate ? 'Antes' : 'Después' }
+    })
+    return shuffle([...story, ...releases], random)
+  }
   const ordered = shuffle(films, random)
   const counts: Partial<Record<GameId, number>> = { impostor: 5, 'true-false': 15, survival: 23, speedrun: 23 }
-  return ordered.slice(0, counts[game] ?? 10).map(([title, date, phase], index) => {
+  return ordered.slice(0, counts[game] ?? 10).map(([title, , phase]) => {
     if (game === 'impostor') {
       const shared = phase % 3 + 1
       const group = shuffle(films.filter(film => film[2] === shared), random).slice(0, 3)
       return { prompt: '¿Qué película pertenece a una fase distinta de las otras tres?', options: shuffle([...group.map(film => film[0]), title], random), answer: title }
-    }
-    if (game === 'higher-lower') {
-      const [other, otherDate] = ordered[index + 1]
-      return { prompt: `¿Cuándo se estrenó ${title} respecto a ${other}?`, options: ['Antes', 'Después'], answer: date < otherDate ? 'Antes' : 'Después' }
     }
     if (game === 'true-false') {
       const claim = random() < 0.5 ? phase : phase % 3 + 1
@@ -77,5 +87,8 @@ export function gradeWord(attempt: string, answer: string) {
   return grades
 }
 
-export const words = ['THOR', 'LOKI', 'HULK', 'ODIN', 'WANDA', 'GROOT', 'STARK', 'ROCKET']
+export const words = ['THOR', 'LOKI', 'HULK', 'ODIN', 'WANDA', 'GROOT', 'STARK', 'ROCKET', 'VISION', 'FALCON', 'SHURI', 'OKOYE', 'NAKIA', 'NAMOR',
+  'WONG', 'MORDO', 'HELA', 'KORG', 'MANTIS', 'NEBULA', 'GAMORA', 'DRAX', 'YONDU', 'RONAN', 'ULTRON', 'THANOS', 'PEPPER', 'QUILL',
+  'ROGERS', 'BARTON', 'BANNER', 'PARKER', 'DANVERS', 'RHODEY', 'BUCKY', 'YELENA', 'WENWU', 'KATY', 'SERSI', 'IKARIS', 'THENA',
+  'KINGO', 'SYLVIE', 'MOBIUS', 'KAMALA', 'AGATHA', 'ZEMO', 'WASP', 'SHARON', 'PEGGY', 'FURY', 'HILL', 'LUIS', 'COULSON']
 

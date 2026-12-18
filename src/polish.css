@@ -1,0 +1,51 @@
+/* Acabado visual común: superficies, profundidad y respuesta al interactuar. Sin fuentes ni imágenes externas. */
+:root{--radius:16px;--edge:#ffffff14;--shadow:0 18px 44px -18px #000c;--accent-soft:#ed3f4a33}
+body{background:radial-gradient(60rem 36rem at 92% -8%,#5a1d3566,transparent 70%),radial-gradient(48rem 34rem at -10% 12%,#22306055,transparent 70%),#0e0c12;background-attachment:fixed;-webkit-font-smoothing:antialiased}
+::selection{background:var(--red);color:#fff}
+*{scrollbar-color:#4b3a4d transparent}
+h1,h2,h3{text-wrap:balance}
+
+.sidebar{background:linear-gradient(180deg,#19121d,#100d14 75%)}
+.sidebar nav a{border-radius:12px}
+.sidebar nav a[aria-current]{background:linear-gradient(90deg,#4a1d2e,#251824);box-shadow:inset 3px 0 0 var(--red)}
+.top{position:sticky;top:0;z-index:3;background:#100d14cc;backdrop-filter:blur(14px)}
+.identity{border-radius:999px;background:#ffffff08}
+
+.hero{border-radius:24px;box-shadow:var(--shadow),inset 0 1px 0 var(--edge)}
+.hero h1 em{background:linear-gradient(95deg,#ffe2a8,#ff8a70 60%,#ff5c8a);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.primary,.secondary,button{border-radius:12px;box-shadow:inset 0 1px 0 var(--edge)}
+.primary{background:linear-gradient(135deg,#ff6570,#e8324a);box-shadow:0 10px 22px -12px #ed3f4a,inset 0 1px 0 #ffffff55}
+.primary:hover{background:linear-gradient(135deg,#ff7a80,#f04358)}
+input,select,textarea,form input{border-radius:12px}
+form input:focus,.game-difficulty select:focus{border-color:var(--gold);box-shadow:0 0 0 4px #ffbf7826;outline:none}
+
+.card,.panel{border-radius:var(--radius);border-color:#ffffff12;box-shadow:var(--shadow),inset 0 1px 0 var(--edge)}
+.card{display:flex;flex-direction:column}
+.card p{flex:1}
+.card-icon{border-radius:13px;width:44px;height:44px}
+.card-footer{letter-spacing:.02em}
+.section-title h2{display:flex;align-items:center;gap:12px}
+.section-title h2::before{content:'';width:5px;height:1em;border-radius:99px;background:linear-gradient(var(--gold),var(--red))}
+
+.game-panel{position:relative;border-radius:22px}
+.game-panel::before{content:'';position:absolute;left:22px;right:22px;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),var(--gold),transparent)}
+.game-panel .choices button{border-radius:13px}
+
+.team-tiles button{min-height:92px;flex-direction:column;border-radius:14px;background:linear-gradient(160deg,#2b1f30,#1a141f);line-height:1.3}
+.team-tiles button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px #ffbf7840}
+.team-tiles strong{color:var(--gold)}
+.memory-grid button{border-radius:14px;background:linear-gradient(150deg,#3a2438,#1d1622);border-color:#62475f}
+.memory-grid .matched{background:linear-gradient(150deg,#1f5a46,#143a2e);opacity:1}
+.timeline li{border-radius:14px;background:linear-gradient(90deg,#291e2d,#1b151f)}
+.word-grid span{border-radius:11px;box-shadow:inset 0 -3px 0 #0005}
+.emoji-panel{box-shadow:inset 0 0 60px #ff6b6b1a,var(--shadow)}
+footer{border-top:1px solid var(--edge);margin-top:40px;padding-block:20px}
+
+@media(prefers-reduced-motion:no-preference){
+ a.card,button,.primary,.secondary,.sidebar nav a{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,background-color .18s ease,filter .18s ease}
+ a.card:hover{transform:translateY(-4px);box-shadow:0 24px 46px -20px #000e,0 0 0 1px var(--accent-soft)}
+ button:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.08)}
+ button:not(:disabled):active{transform:translateY(0) scale(.98)}
+}
+@media(max-width:640px){.sidebar{background:#130f17ee;backdrop-filter:blur(14px)}.hero{border-radius:18px}.game-panel{border-radius:18px}.team-tiles button{min-height:78px;font-size:.74rem}}

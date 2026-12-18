@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { ArrowDown, ArrowUp, Check, CircleHelp, Minus, X } from 'lucide-react'
 import { characters, characterPool, namesOf, normalizeAnswer, type Character, type Difficulty } from './content/catalogue'
 import { randomFrom } from './engine'
+import { Art } from './art'
 
 export function compareSet(guess: string[], answer: string[]) {
   if (!guess.length || !answer.length) return 'unknown'
@@ -83,6 +84,7 @@ export function Guesser({ seed, difficulty, reset, watched }: { seed: string; di
     </div>}
     {hints > 0 && <ul className="game-hints">{availableHints.slice(0, hints).map(hint => <li key={hint}>{hint}</li>)}</ul>}
     <p role="status">{message}</p>
+    {(won || ended) && <figure className="reveal"><Art id={target.id} title={target.name} shape="portrait" decorative /><figcaption>{target.name}</figcaption></figure>}
     {won && <p><PersonalBest game="guesser" difficulty={difficulty} score={guesserScore(guesses.length - 1, hints)} /></p>}
     {(won || ended) && <button onClick={reset}>Jugar de nuevo</button>}
     <Comparison rows={[...guesses].reverse().map(guess => ({ id: guess.id, name: guess.name, cells: guesserCells(guess, target) }))} />
@@ -103,7 +105,7 @@ export function Comparison({ rows }: { rows: ComparisonRow[] }) {
       <li><span className="swatch down" /> Valor menor</li>
     </ul>
     <table className="comparison"><thead><tr><th scope="col">Personaje</th>{labels.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
-    <tbody>{rows.map(guess => <tr key={guess.id}><th scope="row">{guess.name}</th>{guess.cells.map(([value, status], index) => {
+    <tbody>{rows.map(guess => <tr key={guess.id}><th scope="row"><Art id={guess.id} title={guess.name} shape="portrait" decorative />{guess.name}</th>{guess.cells.map(([value, status], index) => {
       const Icon = { exact: Check, partial: Minus, miss: X, unknown: CircleHelp, up: ArrowUp, down: ArrowDown }[status]
       return <td key={labels[index]}><span className={`comparison-cell ${status}`}><Icon size={16} aria-hidden="true" /><span className="sr-only">{statusText[status]}. </span>{value}</span></td>
     })}</tr>)}</tbody></table>

@@ -4,17 +4,18 @@ import { supabase } from './supabase'
 import { DailyGuesser } from './DailyGuesser'
 import { ChallengeReport } from './ChallengeReport'
 import { catalog } from './catalog'
+import { Won } from './Rewards'
 import { madridDay, type Question } from './engine'
 
 type Snapshot = { day: string; total: number; index: number; prompt?: string; options?: string[]; score?: number; hits?: number; previousCorrect?: boolean; expires?: string | null }
 type Available = { game: string; completed: boolean }
 
-export function Daily() {
+export function Daily({ initial }: { initial?: string }) {
   const [revision,setRevision] = useState(0)
   const [available, setAvailable] = useState<Available[]>([])
-  const [game, setGame] = useState('quiz')
+  const [game, setGame] = useState(initial ?? 'quiz')
   const [archive, setArchive] = useState(false)
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(!!initial)
   const [message, setMessage] = useState('')
   useEffect(() => {
     let active = true
@@ -79,6 +80,7 @@ function DailyAttempt({ game }: { game: string }) {
   return <section className="panel game-panel">
     {state?.score !== undefined ? <><h2>Diario completado · {state.score} puntos</h2>
       {state.hits !== undefined && <p>{state.hits} aciertos de {state.total}</p>}
+      <Won points={state.score} hits={state.hits ?? 0} />
       <div className="account-actions"><a className="primary" href="#clasificacion">Comparar con amigos</a><a className="secondary" href="#amigos">Desafiar</a></div></> : state ? <>
       <div className="game-top"><p className="eyebrow">PREGUNTA {state.index + 1} / {state.total}</p>{end && <strong className="game-score">{Math.max(0, Math.ceil((end - now) / 1000))} s</strong>}</div>
       <progress className="round-progress" aria-label="Progreso del diario" value={state.index} max={state.total} />

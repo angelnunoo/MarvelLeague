@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Activity, ArrowLeft, ArrowRight, BookOpen, CalendarDays, ChevronRight, Clock3, Crosshair, Gamepad2, Grid2X2, House, Layers, Shield, Sparkles, Trophy, UserRound, UsersRound, Zap } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CalendarDays, ChevronRight, Clock3, Film, Gamepad2, House, Shield, Trophy, UserRound, UsersRound, Zap } from 'lucide-react'
 import type { Session } from '@supabase/supabase-js'
 import { catalog, playable, type GameId } from './catalog'
 import { nextMadridDay } from './engine'
@@ -17,6 +17,11 @@ import { finishAuthCallback, hasAuthFragment, isAuthCallback, supabase } from '.
 import './styles.css'
 import './game-profile.css'
 import './arena.css'
+import './polish.css'
+import './redesign.css'
+import { Today, gameName } from './Today'
+import { Universe } from './Universe'
+import { Art, gameLook } from './art'
 import { Profile } from './Profile'
 import { Rooms } from './Rooms'
 import { Chat, useInbox } from './Chat'
@@ -25,10 +30,9 @@ import { Alliances } from './Alliances'
 import { Tournaments } from './Tournaments'
 
 const destinations = [
-  ['inicio', 'Inicio', House], ['juegos', 'Minijuegos', Gamepad2], ['diario', 'Diario', CalendarDays],
+  ['inicio', 'Inicio', House], ['juegos', 'Minijuegos', Gamepad2], ['diario', 'Hoy', CalendarDays],
   ['clasificacion', 'Clasificación', Trophy], ['amigos', 'Amigos', UsersRound], ['cuenta', 'Cuenta', UserRound],
 ] as const
-const icons = [Crosshair, Grid2X2, Layers, Clock3, BookOpen, Shield, Sparkles, Zap, Activity]
 const getRoute = () => isAuthCallback && (!location.hash || location.hash.includes('=')) ? 'cuenta' : location.hash.slice(1) || 'inicio'
 const recoveryKey = 'marvelleague:password-recovery'
 const clearRecovery = () => sessionStorage.removeItem(recoveryKey)
@@ -147,7 +151,10 @@ function App() {
   const linkedRoom = /^salas\/([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})$/.exec(route)?.[1]
   const challengeHandle = /^retar\/([A-Za-z0-9_]{3,24})$/.exec(route)?.[1]
   const comparisonHandle = /^comparar\/([A-Za-z0-9_]{3,24})$/.exec(route)?.[1]
-  const section = game ? 'juegos' : friendHandle || chatHandle || friendsTab || linkedRoom || challengeHandle || comparisonHandle || (route === 'salas' || route === 'alianzas' || route === 'torneos') ? 'amigos' : route
+  const dailyGame = /^diario\/([a-z-]+)$/.exec(route)?.[1]
+  // El destacado rota cada día entre Guesser, Emoji y Quiz.
+  const spotlight = ['guesser', 'emoji', 'quiz'][Math.floor(nextMadridDay(new Date()) / 86400000) % 3]
+  const section = game ? 'juegos' : dailyGame ? 'diario' : friendHandle || chatHandle || friendsTab || linkedRoom || challengeHandle || comparisonHandle || (route === 'salas' || route === 'alianzas' || route === 'torneos') ? 'amigos' : route
   const [online, setOnline] = useState(() => navigator.onLine)
   useEffect(() => {
     const update = () => setOnline(navigator.onLine)
@@ -173,6 +180,7 @@ function App() {
     <aside className="sidebar">
       <a className="brand" href="#inicio"><img src="/mark.svg" width="38" height="38" alt="" /><span>MARVEL<strong>LEAGUE</strong></span></a>
       <nav aria-label="Principal">{destinations.map(([id, title, Icon]) => <a href={`#${id}`} key={id} aria-current={section === id ? 'page' : undefined}><Icon size={19} /><span>{title}</span></a>)}</nav>
+      <a className="universe-link" href="#universo"><Film size={19} /> Universo</a>
       <div className="sidebar-footer"><Shield size={17} /> Proyecto de fans independiente</div>
     </aside>
     <div className="page">
@@ -181,15 +189,17 @@ function App() {
         {!online && <p className="network" role="alert">Sin conexión. Puedes seguir practicando. Las partidas de liga necesitan conexión.</p>}
         {home && <>
           <section className="hero">
-            <div className="orbit" aria-hidden="true"><div className="orbit-inner"><span>✦</span></div></div>
+            <Art title={gameName(spotlight)} shape="cover" hue={gameLook(spotlight)[1]} decorative />
             <div className="hero-content">
               <p className="eyebrow"><span className="dot" /> LA LIGA DEL UCM</p>
               <h1>El reto<br /><em>de hoy</em></h1>
-              <p>{session ? 'Una partida puntuable por juego. La liga se renueva a medianoche.' : 'Entra con invitación para competir o practica gratis sin cuenta.'}</p>
-              <div className="hero-actions"><a className="primary" href="#diario"><Zap size={17} /> Jugar al reto de hoy <ArrowRight size={17} /></a><a className="secondary" href="#juegos">Explorar minijuegos</a></div>
+              <p>{session ? 'Una partida puntuable por juego. La liga se renueva a medianoche.' : 'Crea tu cuenta para competir o practica gratis sin ella.'}</p>
+              <div className="hero-actions"><a className="primary" href={'#diario/' + spotlight}><Zap size={17} /> Jugar al reto de hoy <ArrowRight size={17} /></a><a className="secondary" href="#juegos">Explorar minijuegos</a></div>
             </div>
           </section>
           {session && player && <PlayerStatus key={session.user.id} player={player} />}
+          {session && <><Today key={'today:' + session.user.id} compact /><ChallengeInbox key={'inbox:' + session.user.id} onlyPending />
+            <p className="friends-actions"><a className="secondary" href="#diario">Todos los retos de hoy</a><a className="secondary" href="#amigos/esta-semana">Amigos · Esta semana</a></p></>}
           <div className="daily-strip"><div className="small-icon"><CalendarDays size={21} /></div><div><strong>Próximo reinicio diario</strong><small>Medianoche de España peninsular</small></div><Countdown /></div>
         </>}
         {showCatalog && <section className="library" aria-labelledby="library-title">
@@ -198,19 +208,23 @@ function App() {
           {last && <a className="secondary resume" href={'#juego/' + last[0]}>Volver a {last[1]} <ArrowRight size={16}/></a>}
           <div className="cards">{list.map(([id, title, description, genre]) => {
             const ready = playable.has(id)
-            const Icon = icons[catalog.findIndex(item => item[0] === id) % icons.length]
+            const [Icon, hue] = gameLook(id)
             const body = <><div className="card-top"><span className="card-icon"><Icon size={25} /></span><span>{genre}</span></div><h3>{title}</h3><p>{description}</p><div className="card-footer">{ready ? id === 'boss-battle' || id === 'last-standing' ? 'Sala privada' : 'Jugar · Práctica' : 'Faltan imágenes autorizadas'}{ready && <ArrowRight size={17} />}</div></>
-            return ready ? <a key={id} className="card" data-genre={genre} href={`#juego/${id}`}>{body}</a> : <article key={id} className="card pending">{body}</article>
+            return ready ? <a key={id} className="card" data-genre={genre} style={{ '--tone': hue } as CSSProperties} href={`#juego/${id}`}>{body}</a> : <article key={id} className="card pending">{body}</article>
           })}</div>
         </section>}
-        {game && playable.has(game[0]) && <><a href="#juegos" className="back"><ArrowLeft size={17} /> Minijuegos</a><h1>{game[1]}</h1><p className="intro">{game[2]} · {roomMode ? 'Sala privada' : 'Práctica'}</p>{roomMode ? session ? <Rooms key={session.user.id + roomMode} playerId={session.user.id} initialMode={roomMode} /> : <section className="panel game-panel"><p>Inicia sesión con tu invitación para jugar en una sala privada.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section> : <Practice key={game[0]} game={game[0] as GameId} />}</>}
-        {route === 'diario' && <><div className="section-title"><h1>Desafíos diarios</h1><Countdown /></div>{session ? <Daily key={session.user.id} /> : <section className="panel game-panel"><h2>Acceso con invitación</h2><p>Inicia sesión con una cuenta invitada para puntuar en el desafío diario.</p><a className="primary" href="#cuenta">Ir a mi cuenta <ArrowRight size={17} /></a></section>}</>}
-        {route === 'clasificacion' && <><h1>Clasificación</h1>{session ? <Ranking key={session.user.id} /> : <section className="panel"><p>Inicia sesión con tu invitación para ver la clasificación.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section>}</>}
-        {(route === 'salas' || linkedRoom) && <><a href="#amigos/retos" className="back"><ArrowLeft size={17} /> Retos</a><h1>Salas privadas</h1>{session ? <Rooms key={session.user.id + (linkedRoom ?? '')} playerId={session.user.id} initialRoomId={linkedRoom} /> : <section className="panel game-panel"><p>Inicia sesión con una cuenta invitada.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section>}</>}
+        {game && playable.has(game[0]) && <><a href="#juegos" className="back"><ArrowLeft size={17} /> Minijuegos</a><h1>{game[1]}</h1><p className="intro">{game[2]} · {roomMode ? 'Sala privada' : 'Práctica'}</p>{roomMode ? session ? <Rooms key={session.user.id + roomMode} playerId={session.user.id} initialMode={roomMode} /> : <section className="panel game-panel"><p>Inicia sesión para jugar en una sala privada.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section> : <Practice key={game[0]} game={game[0] as GameId} />}</>}
+        {route === 'universo' && <><h1>Universo</h1><Universe /></>}
+        {(route === 'diario' || dailyGame) && <><div className="section-title"><h1>Hoy</h1><Countdown /></div>{session ? <>
+          {dailyGame ? <><a href="#diario" className="back"><ArrowLeft size={17} /> Retos de hoy</a><Daily key={session.user.id + dailyGame} initial={dailyGame} /></>
+            : <><Today key={session.user.id} /><Daily key={'daily:' + session.user.id} /></>}
+        </> : <section className="panel game-panel"><h2>Necesitas una cuenta</h2><p>Inicia sesión con tu cuenta para puntuar en el desafío diario.</p><a className="primary" href="#cuenta">Ir a mi cuenta <ArrowRight size={17} /></a></section>}</>}
+        {route === 'clasificacion' && <><h1>Clasificación</h1>{session ? <Ranking key={session.user.id} /> : <section className="panel"><p>Inicia sesión para ver la clasificación.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section>}</>}
+        {(route === 'salas' || linkedRoom) && <><a href="#amigos/retos" className="back"><ArrowLeft size={17} /> Retos</a><h1>Salas privadas</h1>{session ? <Rooms key={session.user.id + (linkedRoom ?? '')} playerId={session.user.id} initialRoomId={linkedRoom} /> : <section className="panel game-panel"><p>Inicia sesión con tu cuenta.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section>}</>}
         {challengeHandle && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Desafiar a un amigo</h1>{session ? <InviteFriend key={session.user.id + challengeHandle} handle={challengeHandle} /> : <a className="primary" href="#cuenta">Ir a mi cuenta</a>}</>}
         {comparisonHandle && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Comparar</h1>{session ? <FriendComparison key={session.user.id + comparisonHandle} handle={comparisonHandle} /> : <a className="primary" href="#cuenta">Ir a mi cuenta</a>}</>}
-        {route === 'torneos' && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Torneos</h1>{session ? <Tournaments key={session.user.id} playerId={session.user.id} /> : <p>Inicia sesión con una cuenta invitada.</p>}</>}
-        {route === 'alianzas' && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Alianzas</h1>{session ? <Alliances key={session.user.id} /> : <p>Inicia sesión con una cuenta invitada.</p>}</>}
+        {route === 'torneos' && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Torneos</h1>{session ? <Tournaments key={session.user.id} playerId={session.user.id} /> : <p>Inicia sesión con tu cuenta.</p>}</>}
+        {route === 'alianzas' && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Alianzas</h1>{session ? <Alliances key={session.user.id} /> : <p>Inicia sesión con tu cuenta.</p>}</>}
         {friendsTab && <>
           <h1>Amigos</h1>
           <nav className="friends-actions group-tabs" aria-label="Apartado de amigos">
@@ -227,7 +241,7 @@ function App() {
             </>}
             {friendsTab === 'amigos/ranking' && <SocialBoard key={session.user.id + 'month'} period="month" />}
             {friendsTab === 'amigos/esta-semana' && <SocialBoard key={session.user.id + 'week'} period="week" />}
-          </> : <section className="panel game-panel"><p>Inicia sesión con tu invitación para abrir el grupo.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section>}
+          </> : <section className="panel game-panel"><p>Inicia sesión para abrir el grupo.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section>}
         </>}
         {chatHandle && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Mensajes</h1>{session ? <Chat key={session.user.id + chatHandle} handle={chatHandle} playerId={session.user.id} /> : <p>Inicia sesión para acceder a la conversación.</p>}</>}
         {friendHandle && <><a href="#amigos" className="back"><ArrowLeft size={17} /> Amigos</a><h1>Perfil</h1>{session ? <Profile key={session.user.id + friendHandle} handle={friendHandle} /> : <p>Inicia sesión para ver este perfil.</p>}</>}
@@ -240,10 +254,10 @@ function App() {
             setSummary(previous => previous?.player ? { ...previous, player: { ...previous.player, handle } } : previous)
           }} />}
           <Account session={session} recovery={recovery} finishRecovery={finishRecovery} player={player} profileLoading={!currentSummary} profileError={currentSummary?.error} refreshPlayer={refreshPlayer} />
-          {session && !recovery && <SecuritySettings key={'security:' + session.user.id} showAdmin={session.user.email?.toLowerCase() === 'angelnuunoo@gmail.com'} />}
+          {session && !recovery && <SecuritySettings key={'security:' + session.user.id} />}
         </>}</>}
-        {!chatHandle && !friendHandle && !friendsTab && !linkedRoom && !challengeHandle && !comparisonHandle && !showCatalog && !(game && playable.has(game[0])) && !['diario', 'clasificacion', 'cuenta', 'salas', 'admin', 'alianzas', 'torneos'].includes(route) && <section className="panel"><h1>Página no disponible</h1><a className="primary" href="#inicio">Volver a inicio</a></section>}
-        <footer><p>MarvelLeague · Proyecto de fans independiente</p><Install /></footer>
+        {!dailyGame && !chatHandle && !friendHandle && !friendsTab && !linkedRoom && !challengeHandle && !comparisonHandle && !showCatalog && !(game && playable.has(game[0])) && !['universo', 'diario', 'clasificacion', 'cuenta', 'salas', 'admin', 'alianzas', 'torneos'].includes(route) && <section className="panel"><h1>Página no disponible</h1><a className="primary" href="#inicio">Volver a inicio</a></section>}
+        <footer><p><a href="#universo">Personajes, películas y series</a></p><p>MarvelLeague · Proyecto de fans independiente</p><Install /></footer>
       </main>
     </div>
   </div>

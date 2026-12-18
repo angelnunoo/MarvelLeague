@@ -4,6 +4,8 @@ import { supabase } from './supabase'
 import { namesOf, normalizeAnswer } from './content/catalogue'
 import { Comparison, type ComparisonRow } from './Guesser'
 import { ChallengeReport } from './ChallengeReport'
+import { Won } from './Rewards'
+import { Art } from './art'
 
 type State = { day: string; hints: number; finished: boolean; surrendered?: boolean; points: number; rows: ComparisonRow[]
   clues: string[]; options: { id: string; name: string; alias: string }[] | null }
@@ -68,6 +70,8 @@ export function DailyGuesser({archiveDay}:{archiveDay?:string}) {
     <p role="status">{message || (!state && 'Abriendo el desafío…')}</p>
     {!state && message && <button onClick={()=>{setMessage('');setRevision(n=>n+1)}}>Reintentar</button>}
     {state?.finished && archiveDay && <button onClick={()=>setRevision(n=>n+1)}>Repetir práctica</button>}
+    {state?.finished && !state.surrendered && state.rows[0] && <figure className="reveal"><Art id={state.rows[0].id} title={state.rows[0].name} shape="portrait" decorative /><figcaption>{state.rows[0].name}</figcaption></figure>}
+    {state?.finished && !state.surrendered && !archiveDay && <Won points={state.points} hits={1} />}
     {state?.finished && !archiveDay && <div className="account-actions"><a className="primary" href="#clasificacion">Comparar con amigos</a><a className="secondary" href="#amigos">Desafiar</a></div>}
     {state && <Comparison rows={state.rows} />}
     {state && <ChallengeReport key={state.day} game="guesser" day={state.day} round={0} />}

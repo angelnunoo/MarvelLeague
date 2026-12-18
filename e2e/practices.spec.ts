@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
-import { films } from '../src/films'
-import { randomFrom, shuffle, words } from '../src/engine'
+import { randomFrom, words } from '../src/engine'
+import { memoryDeck } from '../src/content/memory'
+import { timelineRound } from '../src/content/sequences'
 
 const seed = '11111111-1111-4111-8111-111111111111'
 test.beforeEach(async ({ page }) => {
@@ -24,12 +25,11 @@ test('Wordle por nombre', async ({page}) => {
   await expect(page.getByRole('status')).toContainText('Acertaste')
 })
 
-test('Timeline por fecha', async ({page}) => {
+test('Timeline ordena la secuencia', async ({page}) => {
   await page.goto('/#juego/timeline')
   const rows = page.locator('.timeline li span')
-  await expect(rows).toHaveCount(8)
-  const date = (title: string) => films.find(f => f[0]===title)![1]
-  const order = (await rows.allTextContents()).sort((a,b) => date(a).localeCompare(date(b)))
+  await expect(rows).toHaveCount(timelineRound(seed).order.length)
+  const { order } = timelineRound(seed)
   for (const [i,title] of order.entries()) {
     const pos = (await rows.allTextContents()).indexOf(title)
     for (let j=pos; j>i; j--) await page.getByRole('button',{name:'Subir '+title,exact:true}).click()
@@ -39,9 +39,7 @@ test('Timeline por fecha', async ({page}) => {
 })
 
 test('Memory completa ocho parejas', async ({page}) => {
-  const rand = randomFrom(seed)
-  shuffle(films,rand)
-  const deck = shuffle(shuffle(films,rand).slice(0,8).flatMap(([title]) => [title,title]),rand)
+  const deck = memoryDeck(seed).deck.map(card => card.title)
   await page.goto('/#juego/memory')
   for (const title of new Set(deck)) {
     for (const [i,name] of deck.entries()) if (title===name) await page.locator('.memory-grid button').nth(i).click()

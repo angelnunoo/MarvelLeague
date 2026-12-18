@@ -17,3 +17,14 @@ Revisión de la ampliación del catálogo el 11 de diciembre de 2026. Las migrac
 - Las demás entradas toman como fuente primaria la película indicada en el campo `works`. Cuando interviene una obra adicional, como Infinity War para la pregunta sobre Endgame, el filtro de práctica exige ambas. [Guía del UCM en Disney+](https://www.disneyplus.com/explore/articles/marvel-movies-in-order).
 - Las nuevas rondas de Emoji sobre Vengadores, Nova Corps y Kate Bishop se vinculan respectivamente a The Avengers, Guardians of the Galaxy y Hawkeye. Las dos películas y la serie sirven de fuente para las pistas y las explicaciones. [Guardians of the Galaxy](https://movies.disney.com/marvels-guardians-of-the-galaxy), [Hawkeye, episodio 1](https://press.disneyplus.com/disney-plus/hawkeye/ep-1).
 
+
+## Ampliación del 17 de diciembre de 2026
+
+- Personajes nuevos: cada ficha enlaza en `characters.json` el artículo de Wikipedia en inglés de su obra de debut. `scripts/add-characters.mjs` comprobó que el artículo menciona al intérprete y al personaje. Especie, habilidades, equipos, papel, nivel, alias en español y lista de apariciones son anotación editorial sin verificación automática.
+- Preguntas nuevas de `quiz.json`: enunciados propios; `source` apunta al artículo de la obra. `scripts/add-questions.mjs` solo comprobó que el artículo existe, no cada hecho: queda pendiente una revisión editorial.
+- Secuencias de sucesos, lugares, diálogos, escenas poscréditos, alineaciones, grupos de Connections y acertijos de Emoji: redacción propia a partir de las obras indicadas, sin verificación automática.
+- No se han añadido imágenes ni fuentes externas.
+
+## Arte de la interfaz · 17 de diciembre de 2026
+
+Los pósters, portadas y retratos son composiciones originales generadas por `src/art.tsx` (formas SVG, color e iniciales o título). No usan material de terceros salvo los iconos de Lucide ya incluidos en el proyecto. Para añadir una imagen, registra en `src/content/art.json` su clave (identificador de personaje o título) con `src`, `author`, `license` y `source`, documéntala aquí y usa nombres de archivo que no revelen soluciones.

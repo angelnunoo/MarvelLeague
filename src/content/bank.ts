@@ -2,6 +2,7 @@ import { films } from '../films.ts'
 import { randomFrom, shuffle } from '../engine.ts'
 import { characters, works, tierFor, type Difficulty } from './catalogue.ts'
 import stories from './stories.json' with { type: 'json' }
+import narrative from './quiz.json' with { type: 'json' }
 
 export const sharedGames = ['quiz','survival','speedrun','true-false'] as const
 export type SharedGame = typeof sharedGames[number]
@@ -43,7 +44,11 @@ const pairs = theatres.flatMap((first,i)=>{
     explanation:first.title+' se estrenó el '+first.released.split('-').reverse().join('/')+' y '+second.title+' el '+second.released.split('-').reverse().join('/')+'.'
   }]
 })
-export const bank = [...stories,...release,...cast,...pairs]
+const told = narrative.flatMap(item => 'source' in item && typeof item.source === 'string' ? [{
+  id:'story-q-'+item.id, topic:'historia', work:item.works[0], tier:item.tier ?? 1, source:item.source, aliases:[] as string[],
+  prompt:item.prompt, answer:item.answer, distractors:item.options.filter(option => option !== item.answer), explanation:item.explanation
+}] : [])
+export const bank = [...stories,...told,...release,...cast,...pairs]
 export const size = { quiz:10, survival:23, speedrun:23, 'true-false':15 }
 
 export function practiceRounds(game: SharedGame, seed: string, difficulty: Difficulty, recent: string[], watched?: ReadonlySet<string>, previous: string[] = []) {
@@ -53,9 +58,12 @@ export function practiceRounds(game: SharedGame, seed: string, difficulty: Diffi
   const prior = new Set(previous)
   const weight = (q: typeof bank[number]) => {
     const age = recent.lastIndexOf(q.id)
-    return (prior.has(q.id) ? 100 : 0) + (age<0 ? 0 : 20+age) + Math.abs(tier-q.tier) + (q.id.startsWith('story-') ? 0 : 2)
+    return (prior.has(q.id) ? 100 : 0) + (age<0 ? 0 : 20+age) + Math.max(0, Math.abs(tier-q.tier) - 1) + (q.id.startsWith('story-') ? 0 : 2)
   }
   const pool = shuffle(available,random).sort((a,b)=>weight(a)-weight(b))
+  // Cada ronda reserva un hueco para el reparto, para que no salgan siempre los mismos hechos.
+  const actor = pool.findIndex(q => q.topic === 'reparto' && !recent.includes(q.id) && !prior.has(q.id))
+  if (actor > 0) pool.unshift(...pool.splice(actor, 1))
   const selected: typeof pool = []
   const used = new Set<string>()
   const topics = new Map<string,number>()

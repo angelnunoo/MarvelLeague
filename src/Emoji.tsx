@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { CircleHelp, RotateCcw } from 'lucide-react'
 import { acceptsEmojiAnswer, emojiRounds } from './content/emoji'
 import type { Difficulty } from './content/catalogue'
+import { Art } from './art'
 
 export function Emoji({ seed, difficulty, reset, watched }: { seed: string; difficulty: Difficulty; reset: () => void; watched?: ReadonlySet<string> }) {
   const [rounds] = useState(() => emojiRounds(seed, difficulty, watched))
@@ -51,7 +52,7 @@ export function Emoji({ seed, difficulty, reset, watched }: { seed: string; diff
     </> : <>
       <h2>Partida terminada · {hits} aciertos</h2><p>{points} pts de práctica</p>
       <p><PersonalBest game="emoji" difficulty={difficulty} score={points} /></p>
-      <ol className="social-list">{rounds.map(item => <li key={item.answer}><div>
+      <ol className="social-list">{rounds.map(item => <li key={item.answer}><Art title={item.answer} shape="portrait" decorative /><div>
         <strong>{item.symbols.join(' ')} · {item.answer}</strong><small>{item.hint} Obra asociada: {item.work}.</small>
       </div></li>)}</ol>
       <button onClick={reset}><RotateCcw size={16} /> Volver a jugar</button>
