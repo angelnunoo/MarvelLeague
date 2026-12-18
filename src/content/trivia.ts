@@ -1,12 +1,12 @@
 import type { GameId } from '../catalog'
-import { films } from '../films'
-import { getScope, inScope, need, scopedCharacters, scopedFilms } from './scope'
+import { allFilms, getScope, inScope, need, scopedCharacters, scopedFilms } from './scope'
 import { questions, randomFrom, shuffle, type Question } from '../engine'
 import { characters, characterPool, givesAwayActor, tierFor, type Difficulty } from './catalogue'
 import { emojiRounds } from './emoji'
 import { quizRounds } from './quiz'
 import { connectionGroups } from './connections'
 import { appearsIn } from './appearances'
+import { roster } from './roster'
 
 export const locations = [
   ['Asgard', 'Thor', 'Reino de Odín al que se llega por el Bifröst.', 0],
@@ -79,16 +79,15 @@ const lineups = [
   { title: 'Vengadores en la Batalla de Nueva York', names: ['Iron Man', 'Hulk', 'Black Widow', 'Captain America', 'Thor', 'Hawkeye'] },
   { title: 'Guardianes en la primera película del equipo', names: ['Star-Lord', 'Gamora', 'Rocket', 'Groot', 'Drax'] },
   { title: 'Protagonistas de Black Widow', names: ['Black Widow', 'Yelena Belova', 'Red Guardian', 'Taskmaster'] },
-  { title: 'Defensores de Wakanda en Infinity War', names: ['Black Panther', 'Okoye', 'M’Baku', 'Captain America', 'Falcon'], also: ['Black Widow', 'War Machine', 'Hulk', 'Winter Soldier', 'Vision', 'Shuri', 'Thor', 'Rocket', 'Groot'] },
+  { title: 'Defensores de Wakanda en Infinity War', names: ['Black Panther', 'Okoye', 'M’Baku', 'Captain America', 'Falcon'], also: ['Black Widow', 'War Machine', 'Hulk', 'Winter Soldier', 'Vision', 'Shuri', 'Thor', 'Rocket', 'Groot', 'Scarlet Witch'] },
   { title: 'Héroes en Titán contra Thanos', names: ['Iron Man', 'Spider-Man', 'Doctor Strange', 'Star-Lord', 'Drax', 'Mantis', 'Nebula'] },
   { title: 'Quienes preparan el golpe en Ant-Man', names: ['Ant-Man', 'Hank Pym', 'Wasp'] },
   { title: 'Bando de Tony en el aeropuerto de Civil War', names: ['Iron Man', 'War Machine', 'Black Widow', 'Black Panther', 'Vision', 'Spider-Man'] },
-  { title: 'Bando de Steve en el aeropuerto de Civil War', names: ['Captain America', 'Winter Soldier', 'Falcon', 'Hawkeye', 'Ant-Man'] },
-  { title: 'Amigos de Peter en Far From Home y No Way Home', names: ['Spider-Man', 'MJ', 'Ned Leeds'] },
-  { title: 'Protagonistas de Eternals', names: ['Sersi', 'Ikaris', 'Thena'] },
+  { title: 'Bando de Steve en el aeropuerto de Civil War', names: ['Captain America', 'Winter Soldier', 'Falcon', 'Hawkeye', 'Ant-Man'], also: ['Scarlet Witch'] },
+  { title: 'Amigos de Peter en Far From Home y No Way Home', names: ['Spider-Man', 'MJ', 'Ned Leeds'], also: ['Happy Hogan', 'Tía May'] },
+  { title: 'Protagonistas de Eternals', names: ['Sersi', 'Ikaris', 'Thena'], also: ['Ajak', 'Druig', 'Gilgamesh', 'Kingo', 'Makkari', 'Phastos', 'Sprite'] },
 ]
 
-const allFilms = films
 export const contentGames = new Set<GameId>(['impostor', 'cast', 'missing-hero', 'movie-link', 'quotes', 'locations', 'post-credits', 'endgame'])
 
 export function contentRounds(game: GameId, seed: string, difficulty: Difficulty): Question[] {
@@ -99,11 +98,14 @@ export function contentRounds(game: GameId, seed: string, difficulty: Difficulty
   // Las opciones falsas salen de lo visto; si no bastan, de todo el catálogo.
   const charNames = (seen.length >= 6 ? seen : characters).map(item => item.name)
   const filmNames = (scopedFilms().length >= 6 ? scopedFilms() : [...scopedFilms(), ...allFilms]).map(([name]) => name)
-  const build = (prompt: string, answer: string, choices: readonly string[], forbidden: readonly string[] = []) => {
-    const distractors = [...new Set(choices)].filter(choice => choice !== answer && !forbidden.includes(choice))
+  // `near` son las opciones falsas creíbles, por orden de preferencia; `choices` solo completa lo que falte.
+  const build = (prompt: string, answer: string, choices: readonly string[], forbidden: readonly string[] = [], near: readonly (readonly string[])[] = []) => {
+    const distractors = [...new Set([...near, choices].flatMap(list => shuffle(list, random)))]
+      .filter(choice => choice !== answer && !forbidden.includes(choice))
     const count = tier === 0 ? 2 : tier === 3 ? 5 : 3
-    return { prompt, answer, options: shuffle([answer, ...shuffle(distractors, random).slice(0, count)], random) }
+    return { prompt, answer, options: shuffle([answer, ...distractors.slice(0, count)], random) }
   }
+  const castOf = (title: string) => roster.filter(item => item.works.includes(title)).map(item => item.name)
   const prioritize = <T>(items: readonly T[], rank: (item: T) => number) => need(shuffle(items, random)
     .sort((left, right) => Math.abs(rank(left) - tier) - Math.abs(rank(right) - tier)).slice(0, 5), 3)
 
@@ -118,13 +120,24 @@ export function contentRounds(game: GameId, seed: string, difficulty: Difficulty
         return { prompt: `¿Cuál de estos no pertenece al grupo «${group.title}»?`, answer, options: shuffle([answer, ...inside], random) }
       })
     case 'cast':
-      return need(shuffle((pool.length >= 5 ? pool : seen).filter(item => !givesAwayActor(item.name)), random).slice(0, 5), 3).map(character =>
-        build(`¿A qué personaje dio vida ${character.actor} en «${character.debut}»?`, character.name, charNames,
-          characters.filter(other => other.actor === character.actor).map(other => other.name)))
+      return need(shuffle((pool.length >= 5 ? pool : seen).filter(item => !givesAwayActor(item.name)), random).slice(0, 5), 3).map(character => {
+        // Todas las opciones salen en esa película (primero las del mismo género); si no llegan, de otras obras del personaje.
+        const film = castOf(character.debut)
+        const sameGender = film.filter(name => characters.some(other => other.name === name && other.gender === character.gender))
+        return build(`¿A qué personaje dio vida ${character.actor} en «${character.debut}»?`, character.name, charNames,
+          characters.filter(other => other.actor === character.actor).map(other => other.name),
+          [sameGender, film, character.works.flatMap(castOf)])
+      })
     case 'missing-hero':
       return need(shuffle(lineups.filter(lineup => !getScope() || lineup.names.every(name => seen.some(item => item.name === name)))
-        .flatMap(lineup => lineup.names.map(answer => ({ ...lineup, answer }))), random).slice(0, 5), 3).map(item =>
-        build(`${item.title}. Ya están ${item.names.filter(name => name !== item.answer).join(', ')}. ¿Quién falta?`, item.answer, charNames, [...item.names, ...('also' in item && item.also ? item.also : [])]))
+        .flatMap(lineup => lineup.names.map(answer => ({ ...lineup, answer }))), random).slice(0, 5), 3).map(item => {
+        // Las opciones falsas salen de la película en la que coinciden más miembros de la alineación.
+        const found = roster.filter(other => item.names.includes(other.name)).flatMap(other => other.works)
+        const times = (title: string) => found.filter(value => value === title).length
+        const most = Math.max(0, ...found.map(times))
+        return build(`${item.title}. Ya están ${item.names.filter(name => name !== item.answer).join(', ')}. ¿Quién falta?`, item.answer, charNames,
+          [...item.names, ...('also' in item && item.also ? item.also : [])], [[...new Set(found.filter(title => times(title) === most))].flatMap(castOf)])
+      })
     case 'movie-link': {
       const source = pool.length >= 5 ? pool : seen
       const pairs = source.flatMap(one => seen.flatMap(two => {
@@ -136,7 +149,7 @@ export function contentRounds(game: GameId, seed: string, difficulty: Difficulty
         build(`¿En cuál de estos títulos salen tanto ${one.name} como ${two.name}?`, shared[0], filmNames.filter(title => !(one.works.includes(title) || appearsIn(title, one.id)) || !(two.works.includes(title) || appearsIn(title, two.id))), shared))
     }
     case 'quotes':
-      return prioritize(dialogues.filter(item => inScope(item[0])), item => item[3]).map(([, prompt, answer]) => build(prompt, answer, charNames))
+      return prioritize(dialogues.filter(item => inScope(item[0])), item => item[3]).map(([film, prompt, answer]) => build(prompt, answer, charNames, [], [castOf(film)]))
     case 'locations':
       return prioritize(locations.filter(item => inScope(item[1])), item => item[3]).map(([answer, , description]) =>
         build(`¿Qué lugar es? ${description}`, answer, locations.map(item => item[0])))

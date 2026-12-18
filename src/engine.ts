@@ -1,7 +1,6 @@
 import type { GameId } from './catalog'
-import { films } from './films.ts'
 import { sequences } from './content/sequences.ts'
-import { need, scopedFilms, inScope } from './content/scope.ts'
+import { need, allFilms, scopedFilms, inScope } from './content/scope.ts'
 import { spanishTitle } from './content/titles.ts'
 
 export const madridDay = (date: Date) => new Intl.DateTimeFormat('sv-SE', {
@@ -57,17 +56,23 @@ export function questions(game: GameId, random: () => number): Question[] {
   }
   const ordered = shuffle(need([...scopedFilms()], 3), random)
   const counts: Partial<Record<GameId, number>> = { impostor: 5, 'true-false': 15, survival: 23, speedrun: 23 }
+  const phases = [...new Set(allFilms.map(film => film[2]))]
+  // Otra fase al azar, con al menos tantas películas como se pidan.
+  const otherPhase = (phase: number, minimum = 1) => {
+    const others = phases.filter(value => value !== phase && allFilms.filter(film => film[2] === value).length >= minimum)
+    return others[Math.floor(random() * others.length)]
+  }
   return ordered.slice(0, counts[game] ?? 10).map(([title, , phase]) => {
     if (game === 'impostor') {
-      const shared = phase % 3 + 1
-      const group = shuffle(films.filter(film => film[2] === shared), random).slice(0, 3)
+      const shared = otherPhase(phase, 3)
+      const group = shuffle(allFilms.filter(film => film[2] === shared), random).slice(0, 3)
       return { prompt: '¿Qué película pertenece a una fase distinta de las otras tres?', options: shuffle([...group.map(film => film[0]), title], random), answer: title }
     }
     if (game === 'true-false') {
-      const claim = random() < 0.5 ? phase : phase % 3 + 1
+      const claim = random() < 0.5 ? phase : otherPhase(phase)
       return { prompt: `${title} pertenece a la fase ${claim}.`, options: ['Verdadero', 'Falso'], answer: claim === phase ? 'Verdadero' : 'Falso' }
     }
-    return { prompt: `¿A qué fase pertenece ${title}?`, options: ['Fase 1', 'Fase 2', 'Fase 3'], answer: `Fase ${phase}` }
+    return { prompt: `¿A qué fase pertenece ${title}?`, options: phases.map(value => `Fase ${value}`), answer: `Fase ${phase}` }
   })
 }
 

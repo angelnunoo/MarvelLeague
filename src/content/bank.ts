@@ -1,6 +1,7 @@
 import { films } from '../films.ts'
 import { randomFrom, shuffle } from '../engine.ts'
 import { characters, givesAwayActor, works, tierFor, type Difficulty } from './catalogue.ts'
+import { roster } from './roster.ts'
 import stories from './stories.json' with { type: 'json' }
 import narrative from './quiz.json' with { type: 'json' }
 
@@ -25,10 +26,23 @@ const release = chronology.flatMap(({title:work,released:date,phase,source,kind}
       answer:String(year), distractors:[year-1,year+1,year+2].map(String) }
   ]
 })
+// Intérpretes falsos: de la misma película (primero del mismo género); si faltan, del mismo género en general.
+const rivals = (c: typeof characters[number]) => {
+  const film = new Set(roster.filter(item => item.works.includes(c.debut)).map(item => item.id))
+  const others = characters.filter(other => other.actor !== c.actor)
+  const ranked = [others.filter(other => film.has(other.id) && other.gender === c.gender), others.filter(other => film.has(other.id)),
+    others.filter(other => other.gender === c.gender)]
+  const names: string[] = []
+  for (const group of ranked) {
+    if (names.length >= 3) break
+    for (const other of group) if (!names.includes(other.actor)) names.push(other.actor)
+  }
+  return names
+}
 const cast = characters.filter(c => !givesAwayActor(c.name)).map(c => ({
   id:'cast-'+c.id, topic:'reparto', work:c.debut, tier:c.tier, source:c.source, aliases:[] as string[],
   prompt:'¿Quién interpreta a '+c.name+' en '+c.debut+'?', answer:c.actor,
-  distractors:characters.filter(other => other.actor!==c.actor && other.gender===c.gender).map(other=>other.actor),
+  distractors:rivals(c),
   explanation:c.actor+' interpreta a '+c.name+' en su debut en '+c.debut+'.'
 }))
 // Adjacent releases in the same year require month or day precision.

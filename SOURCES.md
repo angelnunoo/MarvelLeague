@@ -50,3 +50,5 @@ Revisión de la ampliación del catálogo el 11 de diciembre de 2026. Las migrac
 - Fotos nuevas: carpeta local aportada por la persona propietaria, recortadas a 400×400.
 - Intérpretes, biografías y apariciones de `src/content/roster.ts`: redactadas para el proyecto a partir de conocimiento general, sin verificación automática contra una fuente.
 - Datos de juego de `src/content/extra-characters.json` y preguntas de `scripts/hard-questions-new.mjs`: redactados para el proyecto de memoria; en las preguntas solo se comprueba que un término clave aparezca en Wikipedia.
+
+- 18/12/2026: `title_cast` (migración 202612180038) se genera desde el propio reparto de `src/content/roster.ts` con `scripts/build-title-cast.mjs`; no añade fuentes externas.

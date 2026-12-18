@@ -103,6 +103,19 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     assert.equal((await sql('select count(*)::int as total from marvelleague.profile_characters'))[0].total, 156)
     assert.match((await sql("select prosrc from pg_proc where proname = 'ml_player_summary'"))[0].prosrc, /favoriteCharacter/)
     for (let pass = 0; pass < 2; pass++) await db.exec(await readFile(new URL('../supabase/migrations/202612180037_new_character_questions.sql', import.meta.url), 'utf8'))
+    for (let pass = 0; pass < 2; pass++) await db.exec(await readFile(new URL('../supabase/migrations/202612180038_same_film_options.sql', import.meta.url), 'utf8'))
+    // Cada opción del reparto diario sale en la película de la pregunta siempre que haya personajes suficientes.
+    const outside = await sql(`with asked as (
+        select c.slug, c.name, c.debut_title, option.value as choice from marvelleague.characters c
+        join lateral marvelleague.mode_pool('cast', 'comprobacion') pool on pool.question->>'answer' = c.name
+          and pool.question->>'prompt' like '%en ' || c.debut_title || '?'
+        cross join lateral jsonb_array_elements_text(pool.question->'options') option)
+      select * from asked where (select count(*) from marvelleague.title_cast t where t.title = asked.debut_title) >= 8
+        and not exists (select 1 from marvelleague.title_cast t where t.title = asked.debut_title and t.name = asked.choice)`)
+    assert.deepEqual(outside, [])
+    const castPool = await sql("select question from marvelleague.mode_pool('cast', 'comprobacion')")
+    assert.equal(castPool.length, (await sql("select count(*)::int as total from marvelleague.characters"))[0].total, `reparto: ${castPool.length}`)
+    for (const { question } of castPool) assert.equal(new Set(question.options).size, 4, question.prompt)
     const practiceBank = JSON.parse(await readFile(new URL('../src/content/quiz.json', import.meta.url),'utf8'))
     const dailyBank = await sql('select item from marvelleague.narrative_quiz_bank order by id')
     assert.deepEqual(dailyBank.map(row => row.item),practiceBank.sort((a,b) => a.id.localeCompare(b.id)))

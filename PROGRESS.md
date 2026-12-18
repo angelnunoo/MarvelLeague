@@ -289,3 +289,11 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 ## Personajes nuevos en juegos y preguntas · 18 de diciembre
 - Los 75 personajes nuevos entran en las prácticas (`src/content/extra-characters.json`); los retos diarios Guesser y reparto siguen con la tabla anterior.
 - 89 preguntas sobre ellos (422 en total): migración 202612180037 aplicada y web publicada (8c044e7).
+
+## 18/12/2026 — Fases 4 a 6, opciones de la misma película y enlaces sin sesión de Vercel
+
+- Universo y los juegos de práctica usan las seis fases.
+- Las opciones falsas de reparto, citas y alineaciones salen de la película de la pregunta. Migración 038 (reparto diario) probada en local y **pendiente de aplicar en remoto**. Código sin publicar.
+- Ejecutado: ESLint, build, Vitest, test:db y Playwright 76/76.
+- Vercel: protección de despliegues desactivada en marvelleague-app; las cuatro direcciones responden 200 sin sesión.
+- Queda `scripts/_cov.mjs`, archivo temporal sin usar y fuera de Git, para borrar a mano.

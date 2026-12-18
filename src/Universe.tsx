@@ -2,14 +2,15 @@ import { useState } from 'react'
 import { Art } from './art'
 import { normalizeAnswer } from './content/catalogue'
 import { roster, slug, titles, type Profiled } from './content/roster'
-import { films } from './films'
+import { works } from './content/catalogue'
+import { allFilms } from './content/scope'
 import { SpoilerSettings, savedWatched } from './SpoilerSettings'
 
-const phaseOf = new Map(films.map(([title, , phase]) => [String(title), Number(phase)]))
+const phaseOf = new Map<string, number>([...allFilms.map(([title, , phase]) => [title, phase] as const),
+  ...works.flatMap(item => item.phase ? [[item.title, item.phase] as const] : [])])
 const phases = [...new Set(phaseOf.values())].sort((a, b) => a - b)
 type Title = (typeof titles)[number]
 const titlesByName = new Map(titles.map(item => [item.title, item]))
-const phaseOfCharacter = (item: Profiled) => phaseOf.get(item.works.find(title => phaseOf.has(title)) ?? '') ?? 0
 
 function Faces({ list }: { list: Profiled[] }) {
   return <ul className="portraits">{list.map(item => <li key={item.id}>
@@ -67,7 +68,7 @@ export function Universe({ path }: { path: string }) {
   }
 
   const shownWorks = titles.filter(item => seen([item.title]) && (!phase || phaseOf.get(item.title) === phase) && normalizeAnswer(item.title).includes(needle))
-  const shownCharacters = roster.filter(item => seen(item.works) && (!phase || phaseOfCharacter(item) === phase)
+  const shownCharacters = roster.filter(item => seen(item.works) && (!phase || item.works.some(title => phaseOf.get(title) === phase))
     && [item.name, item.alias, item.actor].some(value => normalizeAnswer(value).includes(needle)))
 
   return <>
