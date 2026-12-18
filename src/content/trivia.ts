@@ -2,7 +2,7 @@ import type { GameId } from '../catalog'
 import { films } from '../films'
 import { getScope, inScope, need, scopedCharacters, scopedFilms } from './scope'
 import { questions, randomFrom, shuffle, type Question } from '../engine'
-import { characters, characterPool, tierFor, type Difficulty } from './catalogue'
+import { characters, characterPool, givesAwayActor, tierFor, type Difficulty } from './catalogue'
 import { emojiRounds } from './emoji'
 import { quizRounds } from './quiz'
 import { connectionGroups } from './connections'
@@ -118,8 +118,9 @@ export function contentRounds(game: GameId, seed: string, difficulty: Difficulty
         return { prompt: `¿Cuál de estos no pertenece al grupo «${group.title}»?`, answer, options: shuffle([answer, ...inside], random) }
       })
     case 'cast':
-      return need(shuffle(pool.length >= 5 ? pool : seen, random).slice(0, 5), 3).map(character =>
-        build(`¿A qué personaje dio vida ${character.actor} en «${character.debut}»?`, character.name, charNames))
+      return need(shuffle((pool.length >= 5 ? pool : seen).filter(item => !givesAwayActor(item.name)), random).slice(0, 5), 3).map(character =>
+        build(`¿A qué personaje dio vida ${character.actor} en «${character.debut}»?`, character.name, charNames,
+          characters.filter(other => other.actor === character.actor).map(other => other.name)))
     case 'missing-hero':
       return need(shuffle(lineups.filter(lineup => !getScope() || lineup.names.every(name => seen.some(item => item.name === name)))
         .flatMap(lineup => lineup.names.map(answer => ({ ...lineup, answer }))), random).slice(0, 5), 3).map(item =>

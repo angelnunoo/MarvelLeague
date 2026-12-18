@@ -1,6 +1,6 @@
 import { films } from '../films.ts'
 import { randomFrom, shuffle } from '../engine.ts'
-import { characters, works, tierFor, type Difficulty } from './catalogue.ts'
+import { characters, givesAwayActor, works, tierFor, type Difficulty } from './catalogue.ts'
 import stories from './stories.json' with { type: 'json' }
 import narrative from './quiz.json' with { type: 'json' }
 
@@ -25,7 +25,7 @@ const release = chronology.flatMap(({title:work,released:date,phase,source,kind}
       answer:String(year), distractors:[year-1,year+1,year+2].map(String) }
   ]
 })
-const cast = characters.map(c => ({
+const cast = characters.filter(c => !givesAwayActor(c.name)).map(c => ({
   id:'cast-'+c.id, topic:'reparto', work:c.debut, tier:c.tier, source:c.source, aliases:[] as string[],
   prompt:'¿Quién interpreta a '+c.name+' en '+c.debut+'?', answer:c.actor,
   distractors:characters.filter(other => other.actor!==c.actor && other.gender===c.gender).map(other=>other.actor),

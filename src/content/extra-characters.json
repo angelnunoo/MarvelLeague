@@ -1,0 +1,1756 @@
+[
+  {
+    "id": "abomination",
+    "name": "Abomination",
+    "alias": "Emil Blonsky",
+    "actor": "Tim Roth",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "The Incredible Hulk",
+    "year": 2008,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Transformación"
+    ],
+    "works": [
+      "The Incredible Hulk",
+      "Shang-Chi and the Legend of the Ten Rings",
+      "She-Hulk: Attorney at Law"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Incredible_Hulk"
+  },
+  {
+    "id": "agatha-harkness",
+    "name": "Agatha Harkness",
+    "alias": "Agatha",
+    "actor": "Kathryn Hahn",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "WandaVision",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Magia"
+    ],
+    "works": [
+      "WandaVision",
+      "Agatha All Along"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/WandaVision"
+  },
+  {
+    "id": "ajak",
+    "name": "Ajak",
+    "alias": "La guía de los Eternos",
+    "actor": "Salma Hayek",
+    "species": "Eterno",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Eternos"
+    ],
+    "skills": [
+      "Regeneración"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals"
+  },
+  {
+    "id": "arishem",
+    "name": "Arishem",
+    "alias": "El Celestial",
+    "actor": "David Kaye (voz)",
+    "species": "Celestial",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Energía"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals"
+  },
+  {
+    "id": "arthur-harrow",
+    "name": "Arthur Harrow",
+    "alias": "Harrow",
+    "actor": "Ethan Hawke",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Moon Knight",
+    "year": 2022,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Magia"
+    ],
+    "works": [
+      "Moon Knight"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Moon_Knight"
+  },
+  {
+    "id": "ben-grimm",
+    "name": "Ben Grimm",
+    "alias": "La Cosa",
+    "actor": "Ebon Moss-Bachrach",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "The Fantastic Four: First Steps",
+    "year": 2025,
+    "phase": 5,
+    "teams": [
+      "Cuatro Fantásticos"
+    ],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Pilotaje"
+    ],
+    "works": [
+      "The Fantastic Four: First Steps"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps"
+  },
+  {
+    "id": "captain-carter",
+    "name": "Captain Carter",
+    "alias": "Peggy Carter de otro universo",
+    "actor": "Hayley Atwell",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "What If...?",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Combate"
+    ],
+    "works": [
+      "What If...?",
+      "Doctor Strange in the Multiverse of Madness"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/What_If...%3F"
+  },
+  {
+    "id": "cassie-lang",
+    "name": "Cassie Lang",
+    "alias": "Stature",
+    "actor": "Kathryn Newton",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Ant-Man and the Wasp: Quantumania",
+    "year": 2023,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Cambio de tamaño"
+    ],
+    "works": [
+      "Ant-Man",
+      "Ant-Man and the Wasp",
+      "Avengers: Endgame",
+      "Ant-Man and the Wasp: Quantumania"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp%3A_Quantumania"
+  },
+  {
+    "id": "cosmo",
+    "name": "Cosmo",
+    "alias": "La perra cosmonauta",
+    "actor": "Maria Bakalova (voz)",
+    "species": "Perro",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Guardians of the Galaxy Vol. 3",
+    "year": 2023,
+    "phase": 5,
+    "teams": [
+      "Guardianes de la Galaxia"
+    ],
+    "skills": [
+      "Energía"
+    ],
+    "works": [
+      "Guardians of the Galaxy",
+      "Avengers: Endgame",
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3"
+  },
+  {
+    "id": "dar-benn",
+    "name": "Dar-Benn",
+    "alias": "La Acusadora Kree",
+    "actor": "Zawe Ashton",
+    "species": "Kree",
+    "gender": "Femenino",
+    "role": "Villano",
+    "debut": "The Marvels",
+    "year": 2023,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Energía",
+      "Portales"
+    ],
+    "works": [
+      "The Marvels"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Marvels"
+  },
+  {
+    "id": "daredevil",
+    "name": "Daredevil",
+    "alias": "Matt Murdock",
+    "actor": "Charlie Cox",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Daredevil",
+    "year": 2015,
+    "phase": 2,
+    "teams": [
+      "Defensores"
+    ],
+    "skills": [
+      "Combate"
+    ],
+    "works": [
+      "Daredevil",
+      "The Defenders",
+      "Spider-Man: No Way Home",
+      "She-Hulk: Attorney at Law",
+      "Echo",
+      "Your Friendly Neighborhood Spider-Man",
+      "Daredevil: Born Again"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Daredevil"
+  },
+  {
+    "id": "deadpool",
+    "name": "Deadpool",
+    "alias": "Wade Wilson",
+    "actor": "Ryan Reynolds",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Deadpool & Wolverine",
+    "year": 2024,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Regeneración",
+      "Combate"
+    ],
+    "works": [
+      "Deadpool & Wolverine"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine"
+  },
+  {
+    "id": "death",
+    "name": "Death",
+    "alias": "Rio Vidal",
+    "actor": "Aubrey Plaza",
+    "species": "Entidad cósmica",
+    "gender": "Femenino",
+    "role": "Villano",
+    "debut": "Agatha All Along",
+    "year": 2024,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Magia"
+    ],
+    "works": [
+      "Agatha All Along"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Agatha_All_Along"
+  },
+  {
+    "id": "doc-ock",
+    "name": "Doc Ock",
+    "alias": "Otto Octavius",
+    "actor": "Alfred Molina",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Spider-Man: No Way Home",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Ingeniería"
+    ],
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "druig",
+    "name": "Druig",
+    "alias": "Eterno de la mente",
+    "actor": "Barry Keoghan",
+    "species": "Eterno",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Eternos"
+    ],
+    "skills": [
+      "Ilusión"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals"
+  },
+  {
+    "id": "echo",
+    "name": "Echo",
+    "alias": "Maya Lopez",
+    "actor": "Alaqua Cox",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "Hawkeye",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Combate"
+    ],
+    "works": [
+      "Hawkeye",
+      "Echo"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Hawkeye"
+  },
+  {
+    "id": "electro",
+    "name": "Electro",
+    "alias": "Max Dillon",
+    "actor": "Jamie Foxx",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Spider-Man: No Way Home",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Relámpagos"
+    ],
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "frigga",
+    "name": "Frigga",
+    "alias": "Reina de Asgard",
+    "actor": "Rene Russo",
+    "species": "Asgardiano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Thor",
+    "year": 2011,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Magia",
+      "Combate"
+    ],
+    "works": [
+      "Thor",
+      "Thor: The Dark World",
+      "Avengers: Endgame"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor"
+  },
+  {
+    "id": "giah",
+    "name": "G'iah",
+    "alias": "Hija de Talos",
+    "actor": "Emilia Clarke",
+    "species": "Skrull",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "Secret Invasion",
+    "year": 2023,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Cambio de forma",
+      "Combate"
+    ],
+    "works": [
+      "Secret Invasion"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Secret_Invasion"
+  },
+  {
+    "id": "galactus",
+    "name": "Galactus",
+    "alias": "El devorador de mundos",
+    "actor": "Ralph Ineson",
+    "species": "Entidad cósmica",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "The Fantastic Four: First Steps",
+    "year": 2025,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Energía"
+    ],
+    "works": [
+      "The Fantastic Four: First Steps"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps"
+  },
+  {
+    "id": "gilgamesh",
+    "name": "Gilgamesh",
+    "alias": "El más fuerte de los Eternos",
+    "actor": "Ma Dong-seok",
+    "species": "Eterno",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Eternos"
+    ],
+    "skills": [
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals"
+  },
+  {
+    "id": "gravik",
+    "name": "Gravik",
+    "alias": "Líder rebelde Skrull",
+    "actor": "Kingsley Ben-Adir",
+    "species": "Skrull",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Secret Invasion",
+    "year": 2023,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Cambio de forma"
+    ],
+    "works": [
+      "Secret Invasion"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Secret_Invasion"
+  },
+  {
+    "id": "green-goblin",
+    "name": "Green Goblin",
+    "alias": "Norman Osborn",
+    "actor": "Willem Dafoe",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Spider-Man: No Way Home",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Vuelo",
+      "Fuerza sobrehumana",
+      "Ingeniería"
+    ],
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "happy-hogan",
+    "name": "Happy Hogan",
+    "alias": "Harold Hogan",
+    "actor": "Jon Favreau",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Iron Man",
+    "year": 2008,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Pilotaje",
+      "Combate"
+    ],
+    "works": [
+      "Iron Man",
+      "Iron Man 2",
+      "Iron Man 3",
+      "Spider-Man: Homecoming",
+      "Avengers: Endgame",
+      "Spider-Man: Far From Home",
+      "Spider-Man: No Way Home",
+      "Deadpool & Wolverine"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man"
+  },
+  {
+    "id": "he-who-remains",
+    "name": "He Who Remains",
+    "alias": "El que Permanece",
+    "actor": "Jonathan Majors",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Loki",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Estrategia"
+    ],
+    "works": [
+      "Loki"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Loki"
+  },
+  {
+    "id": "iron-fist",
+    "name": "Iron Fist",
+    "alias": "Danny Rand",
+    "actor": "Finn Jones",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Iron Fist",
+    "year": 2017,
+    "phase": 3,
+    "teams": [
+      "Defensores"
+    ],
+    "skills": [
+      "Artes marciales",
+      "Combate"
+    ],
+    "works": [
+      "Iron Fist",
+      "The Defenders"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Iron_Fist"
+  },
+  {
+    "id": "jane-foster",
+    "name": "Jane Foster",
+    "alias": "Mighty Thor",
+    "actor": "Natalie Portman",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Thor",
+    "year": 2011,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Relámpagos",
+      "Vuelo",
+      "Ingeniería"
+    ],
+    "works": [
+      "Thor",
+      "Thor: The Dark World",
+      "Avengers: Endgame",
+      "Thor: Love and Thunder"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor"
+  },
+  {
+    "id": "janet-van-dyne",
+    "name": "Janet van Dyne",
+    "alias": "La primera Avispa",
+    "actor": "Michelle Pfeiffer",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Ant-Man and the Wasp",
+    "year": 2018,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Cambio de tamaño",
+      "Vuelo"
+    ],
+    "works": [
+      "Ant-Man",
+      "Ant-Man and the Wasp",
+      "Avengers: Endgame",
+      "Ant-Man and the Wasp: Quantumania"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp"
+  },
+  {
+    "id": "jessica-jones",
+    "name": "Jessica Jones",
+    "alias": "Jewel",
+    "actor": "Krysten Ritter",
+    "species": "Humano modificado",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Jessica Jones",
+    "year": 2015,
+    "phase": 2,
+    "teams": [
+      "Defensores"
+    ],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Deducción"
+    ],
+    "works": [
+      "Jessica Jones",
+      "The Defenders"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Jessica_Jones"
+  },
+  {
+    "id": "johnny-storm",
+    "name": "Johnny Storm",
+    "alias": "La Antorcha Humana",
+    "actor": "Joseph Quinn",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "The Fantastic Four: First Steps",
+    "year": 2025,
+    "phase": 5,
+    "teams": [
+      "Cuatro Fantásticos"
+    ],
+    "skills": [
+      "Vuelo",
+      "Energía"
+    ],
+    "works": [
+      "The Fantastic Four: First Steps"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps"
+  },
+  {
+    "id": "kang",
+    "name": "Kang el Conquistador",
+    "alias": "Kang",
+    "actor": "Jonathan Majors",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Ant-Man and the Wasp: Quantumania",
+    "year": 2023,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Estrategia",
+      "Energía"
+    ],
+    "works": [
+      "Ant-Man and the Wasp: Quantumania"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp%3A_Quantumania"
+  },
+  {
+    "id": "khonshu",
+    "name": "Khonshu",
+    "alias": "Dios de la luna",
+    "actor": "F. Murray Abraham (voz)",
+    "species": "Dios",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Moon Knight",
+    "year": 2022,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Magia"
+    ],
+    "works": [
+      "Moon Knight"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Moon_Knight"
+  },
+  {
+    "id": "kilgrave",
+    "name": "Kilgrave",
+    "alias": "Kevin Thompson",
+    "actor": "David Tennant",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Jessica Jones",
+    "year": 2015,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Ilusión"
+    ],
+    "works": [
+      "Jessica Jones"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Jessica_Jones"
+  },
+  {
+    "id": "kingo",
+    "name": "Kingo",
+    "alias": "Estrella de Bollywood",
+    "actor": "Kumail Nanjiani",
+    "species": "Eterno",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Eternos"
+    ],
+    "skills": [
+      "Energía"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals"
+  },
+  {
+    "id": "kingpin",
+    "name": "Kingpin",
+    "alias": "Wilson Fisk",
+    "actor": "Vincent D'Onofrio",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Daredevil",
+    "year": 2015,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Estrategia"
+    ],
+    "works": [
+      "Daredevil",
+      "Hawkeye",
+      "Echo",
+      "Daredevil: Born Again"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Daredevil"
+  },
+  {
+    "id": "kraglin",
+    "name": "Kraglin",
+    "alias": "Kraglin Obfonteri",
+    "actor": "Sean Gunn",
+    "species": "Xandariano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Guardians of the Galaxy",
+    "year": 2014,
+    "phase": 2,
+    "teams": [
+      "Guardianes de la Galaxia"
+    ],
+    "skills": [
+      "Flecha controlada",
+      "Pilotaje"
+    ],
+    "works": [
+      "Guardians of the Galaxy",
+      "Guardians of the Galaxy Vol. 2",
+      "Avengers: Endgame",
+      "Thor: Love and Thunder",
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy"
+  },
+  {
+    "id": "lizard",
+    "name": "Lizard",
+    "alias": "Curt Connors",
+    "actor": "Rhys Ifans",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Spider-Man: No Way Home",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Transformación"
+    ],
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "luke-cage",
+    "name": "Luke Cage",
+    "alias": "Power Man",
+    "actor": "Mike Colter",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Jessica Jones",
+    "year": 2015,
+    "phase": 2,
+    "teams": [
+      "Defensores"
+    ],
+    "skills": [
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Jessica Jones",
+      "Luke Cage",
+      "The Defenders"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Jessica_Jones"
+  },
+  {
+    "id": "makkari",
+    "name": "Makkari",
+    "alias": "La velocista eterna",
+    "actor": "Lauren Ridloff",
+    "species": "Eterno",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Eternos"
+    ],
+    "skills": [
+      "Combate"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals"
+  },
+  {
+    "id": "maria-hill",
+    "name": "Maria Hill",
+    "alias": "Agente Hill",
+    "actor": "Cobie Smulders",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "The Avengers",
+    "year": 2012,
+    "phase": 1,
+    "teams": [
+      "S.H.I.E.L.D."
+    ],
+    "skills": [
+      "Espionaje",
+      "Combate"
+    ],
+    "works": [
+      "The Avengers",
+      "Agents of S.H.I.E.L.D.",
+      "Captain America: The Winter Soldier",
+      "Avengers: Age of Ultron",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Spider-Man: Far From Home",
+      "Secret Invasion"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Avengers"
+  },
+  {
+    "id": "mobius",
+    "name": "Mobius",
+    "alias": "Mobius M. Mobius",
+    "actor": "Owen Wilson",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Loki",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Deducción"
+    ],
+    "works": [
+      "Loki"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Loki"
+  },
+  {
+    "id": "monica-rambeau",
+    "name": "Monica Rambeau",
+    "alias": "Photon",
+    "actor": "Teyonah Parris",
+    "species": "Humano modificado",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "WandaVision",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Energía",
+      "Vuelo"
+    ],
+    "works": [
+      "Captain Marvel",
+      "WandaVision",
+      "Doctor Strange in the Multiverse of Madness",
+      "The Marvels"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/WandaVision"
+  },
+  {
+    "id": "mr-fantastic",
+    "name": "Mr. Fantastic",
+    "alias": "Reed Richards",
+    "actor": "Pedro Pascal",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "The Fantastic Four: First Steps",
+    "year": 2025,
+    "phase": 5,
+    "teams": [
+      "Cuatro Fantásticos"
+    ],
+    "skills": [
+      "Ingeniería",
+      "Transformación"
+    ],
+    "works": [
+      "Doctor Strange in the Multiverse of Madness",
+      "The Fantastic Four: First Steps"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps"
+  },
+  {
+    "id": "ouroboros",
+    "name": "Ouroboros",
+    "alias": "O.B.",
+    "actor": "Ke Huy Quan",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Loki",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Ingeniería"
+    ],
+    "works": [
+      "Loki"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Loki"
+  },
+  {
+    "id": "phastos",
+    "name": "Phastos",
+    "alias": "El inventor eterno",
+    "actor": "Brian Tyree Henry",
+    "species": "Eterno",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Eternos"
+    ],
+    "skills": [
+      "Ingeniería"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals"
+  },
+  {
+    "id": "quicksilver",
+    "name": "Quicksilver",
+    "alias": "Pietro Maximoff",
+    "actor": "Aaron Taylor-Johnson",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Avengers: Age of Ultron",
+    "year": 2015,
+    "phase": 2,
+    "teams": [
+      "Vengadores"
+    ],
+    "skills": [
+      "Combate"
+    ],
+    "works": [
+      "Captain America: The Winter Soldier",
+      "Avengers: Age of Ultron"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "ravonna-renslayer",
+    "name": "Ravonna Renslayer",
+    "alias": "La jueza de la AVT",
+    "actor": "Gugu Mbatha-Raw",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Villano",
+    "debut": "Loki",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Combate",
+      "Estrategia"
+    ],
+    "works": [
+      "Loki"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Loki"
+  },
+  {
+    "id": "red-hulk",
+    "name": "Red Hulk",
+    "alias": "Thaddeus Ross",
+    "actor": "Harrison Ford",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Captain America: Brave New World",
+    "year": 2025,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Transformación"
+    ],
+    "works": [
+      "The Incredible Hulk",
+      "Captain America: Civil War",
+      "Avengers: Endgame",
+      "Black Widow",
+      "Captain America: Brave New World"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Brave_New_World"
+  },
+  {
+    "id": "sandman",
+    "name": "Sandman",
+    "alias": "Flint Marko",
+    "actor": "Thomas Haden Church",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Spider-Man: No Way Home",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Transformación"
+    ],
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "scarlet-scarab",
+    "name": "Scarlet Scarab",
+    "alias": "Layla El-Faouly",
+    "actor": "May Calamawy",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Moon Knight",
+    "year": 2022,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Combate",
+      "Vuelo"
+    ],
+    "works": [
+      "Moon Knight"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Moon_Knight"
+  },
+  {
+    "id": "scarlet-witch",
+    "name": "Scarlet Witch",
+    "alias": "Wanda Maximoff",
+    "actor": "Elizabeth Olsen",
+    "species": "Humano modificado",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "Avengers: Age of Ultron",
+    "year": 2015,
+    "phase": 2,
+    "teams": [
+      "Vengadores"
+    ],
+    "skills": [
+      "Magia",
+      "Energía"
+    ],
+    "works": [
+      "Captain America: The Winter Soldier",
+      "Avengers: Age of Ultron",
+      "Captain America: Civil War",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "WandaVision",
+      "Doctor Strange in the Multiverse of Madness",
+      "Marvel Zombies"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "sentry",
+    "name": "Sentry",
+    "alias": "Bob Reynolds",
+    "actor": "Lewis Pullman",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Thunderbolts*",
+    "year": 2025,
+    "phase": 5,
+    "teams": [
+      "Thunderbolts"
+    ],
+    "skills": [
+      "Vuelo",
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Thunderbolts*"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thunderbolts*"
+  },
+  {
+    "id": "she-hulk",
+    "name": "She-Hulk",
+    "alias": "Jennifer Walters",
+    "actor": "Tatiana Maslany",
+    "species": "Humano modificado",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "She-Hulk: Attorney at Law",
+    "year": 2022,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Transformación"
+    ],
+    "works": [
+      "She-Hulk: Attorney at Law"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/She-Hulk%3A_Attorney_at_Law"
+  },
+  {
+    "id": "sif",
+    "name": "Sif",
+    "alias": "Lady Sif",
+    "actor": "Jaimie Alexander",
+    "species": "Asgardiano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Thor",
+    "year": 2011,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Combate"
+    ],
+    "works": [
+      "Thor",
+      "Agents of S.H.I.E.L.D.",
+      "Thor: The Dark World",
+      "Thor: Love and Thunder"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor"
+  },
+  {
+    "id": "silver-surfer",
+    "name": "Silver Surfer",
+    "alias": "Shalla-Bal",
+    "actor": "Julia Garner",
+    "species": "Extraterrestre",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "The Fantastic Four: First Steps",
+    "year": 2025,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Vuelo",
+      "Energía"
+    ],
+    "works": [
+      "The Fantastic Four: First Steps"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps"
+  },
+  {
+    "id": "spider-man-andrew",
+    "name": "Spider-Man (Andrew Garfield)",
+    "alias": "El Peter de Andrew Garfield",
+    "actor": "Andrew Garfield",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Spider-Man: No Way Home",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Sentido arácnido",
+      "Fuerza sobrehumana",
+      "Ingeniería"
+    ],
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "spider-man-tobey",
+    "name": "Spider-Man (Tobey Maguire)",
+    "alias": "El Peter de Tobey Maguire",
+    "actor": "Tobey Maguire",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Spider-Man: No Way Home",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Sentido arácnido",
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "sprite",
+    "name": "Sprite",
+    "alias": "La ilusionista eterna",
+    "actor": "Lia McHugh",
+    "species": "Eterno",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Eternals",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Eternos"
+    ],
+    "skills": [
+      "Ilusión"
+    ],
+    "works": [
+      "Eternals"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals"
+  },
+  {
+    "id": "sue-storm",
+    "name": "Sue Storm",
+    "alias": "La Mujer Invisible",
+    "actor": "Vanessa Kirby",
+    "species": "Humano modificado",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "The Fantastic Four: First Steps",
+    "year": 2025,
+    "phase": 5,
+    "teams": [
+      "Cuatro Fantásticos"
+    ],
+    "skills": [
+      "Intangibilidad",
+      "Energía"
+    ],
+    "works": [
+      "The Fantastic Four: First Steps"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps"
+  },
+  {
+    "id": "sylvie",
+    "name": "Sylvie",
+    "alias": "Variante de Loki",
+    "actor": "Sophia Di Martino",
+    "species": "Asgardiano",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "Loki",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Magia",
+      "Combate"
+    ],
+    "works": [
+      "Loki"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Loki"
+  },
+  {
+    "id": "talos",
+    "name": "Talos",
+    "alias": "General Skrull",
+    "actor": "Ben Mendelsohn",
+    "species": "Skrull",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Captain Marvel",
+    "year": 2019,
+    "phase": 3,
+    "teams": [],
+    "skills": [
+      "Cambio de forma"
+    ],
+    "works": [
+      "Captain Marvel",
+      "Spider-Man: Far From Home",
+      "Secret Invasion"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Captain_Marvel"
+  },
+  {
+    "id": "thanos",
+    "name": "Thanos",
+    "alias": "El Titán Loco",
+    "actor": "Josh Brolin",
+    "species": "Titán",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Guardians of the Galaxy",
+    "year": 2014,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Combate",
+      "Estrategia"
+    ],
+    "works": [
+      "The Avengers",
+      "Guardians of the Galaxy",
+      "Avengers: Age of Ultron",
+      "Avengers: Infinity War",
+      "Avengers: Endgame",
+      "Eternals"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy"
+  },
+  {
+    "id": "the-collector",
+    "name": "The Collector",
+    "alias": "Taneleer Tivan",
+    "actor": "Benicio del Toro",
+    "species": "Extraterrestre",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Thor: The Dark World",
+    "year": 2013,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Estrategia"
+    ],
+    "works": [
+      "Thor: The Dark World",
+      "Guardians of the Galaxy",
+      "Avengers: Infinity War"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_The_Dark_World"
+  },
+  {
+    "id": "the-hood",
+    "name": "The Hood",
+    "alias": "Parker Robbins",
+    "actor": "Anthony Ramos",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "Ironheart",
+    "year": 2025,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Magia"
+    ],
+    "works": [
+      "Ironheart"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Ironheart"
+  },
+  {
+    "id": "the-leader",
+    "name": "The Leader",
+    "alias": "Samuel Sterns",
+    "actor": "Tim Blake Nelson",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Villano",
+    "debut": "The Incredible Hulk",
+    "year": 2008,
+    "phase": 1,
+    "teams": [],
+    "skills": [
+      "Estrategia"
+    ],
+    "works": [
+      "The Incredible Hulk",
+      "Captain America: Brave New World"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Incredible_Hulk"
+  },
+  {
+    "id": "the-punisher",
+    "name": "The Punisher",
+    "alias": "Frank Castle",
+    "actor": "Jon Bernthal",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Daredevil",
+    "year": 2015,
+    "phase": 2,
+    "teams": [],
+    "skills": [
+      "Combate",
+      "Puntería"
+    ],
+    "works": [
+      "Daredevil",
+      "The Punisher",
+      "Daredevil: Born Again",
+      "Spider-Man: Brand New Day"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Daredevil"
+  },
+  {
+    "id": "the-watcher",
+    "name": "The Watcher",
+    "alias": "Uatu",
+    "actor": "Jeffrey Wright (voz)",
+    "species": "Entidad cósmica",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "What If...?",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Visión cósmica"
+    ],
+    "works": [
+      "What If...?"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/What_If...%3F"
+  },
+  {
+    "id": "may-parker",
+    "name": "Tía May",
+    "alias": "May Parker",
+    "actor": "Marisa Tomei",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Héroe",
+    "debut": "Captain America: Civil War",
+    "year": 2016,
+    "phase": 3,
+    "teams": [],
+    "skills": [],
+    "works": [
+      "Captain America: Civil War",
+      "Spider-Man: Homecoming",
+      "Avengers: Endgame",
+      "Spider-Man: Far From Home",
+      "Spider-Man: No Way Home"
+    ],
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Civil_War"
+  },
+  {
+    "id": "us-agent",
+    "name": "U.S. Agent",
+    "alias": "John Walker",
+    "actor": "Wyatt Russell",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "The Falcon and the Winter Soldier",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Thunderbolts"
+    ],
+    "skills": [
+      "Fuerza sobrehumana",
+      "Combate"
+    ],
+    "works": [
+      "The Falcon and the Winter Soldier",
+      "Thunderbolts*"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Falcon_and_the_Winter_Soldier"
+  },
+  {
+    "id": "valentina",
+    "name": "Valentina Allegra de Fontaine",
+    "alias": "Val",
+    "actor": "Julia Louis-Dreyfus",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Villano",
+    "debut": "The Falcon and the Winter Soldier",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Estrategia",
+      "Espionaje"
+    ],
+    "works": [
+      "The Falcon and the Winter Soldier",
+      "Black Widow",
+      "Black Panther: Wakanda Forever",
+      "Secret Invasion",
+      "Thunderbolts*"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Falcon_and_the_Winter_Soldier"
+  },
+  {
+    "id": "white-vision",
+    "name": "White Vision",
+    "alias": "Visión Blanco",
+    "actor": "Paul Bettany",
+    "species": "Sintezoide",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "WandaVision",
+    "year": 2021,
+    "phase": 4,
+    "teams": [],
+    "skills": [
+      "Vuelo",
+      "Densidad variable"
+    ],
+    "works": [
+      "WandaVision",
+      "VisionQuest"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/WandaVision"
+  },
+  {
+    "id": "wiccan",
+    "name": "Wiccan",
+    "alias": "Billy Kaplan",
+    "actor": "Joe Locke",
+    "species": "Humano",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Agatha All Along",
+    "year": 2024,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Magia"
+    ],
+    "works": [
+      "WandaVision",
+      "Agatha All Along"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Agatha_All_Along"
+  },
+  {
+    "id": "wolverine",
+    "name": "Wolverine",
+    "alias": "Logan",
+    "actor": "Hugh Jackman",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Antihéroe",
+    "debut": "Deadpool & Wolverine",
+    "year": 2024,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Regeneración",
+      "Combate"
+    ],
+    "works": [
+      "Deadpool & Wolverine"
+    ],
+    "tier": 1,
+    "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine"
+  },
+  {
+    "id": "wonder-man",
+    "name": "Wonder Man",
+    "alias": "Simon Williams",
+    "actor": "Yahya Abdul-Mateen II",
+    "species": "Humano modificado",
+    "gender": "Masculino",
+    "role": "Héroe",
+    "debut": "Wonder Man",
+    "year": 2026,
+    "phase": 5,
+    "teams": [],
+    "skills": [
+      "Fuerza sobrehumana"
+    ],
+    "works": [
+      "Wonder Man"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Wonder_Man"
+  },
+  {
+    "id": "xialing",
+    "name": "Xialing",
+    "alias": "Xu Xialing",
+    "actor": "Meng'er Zhang",
+    "species": "Humano",
+    "gender": "Femenino",
+    "role": "Antihéroe",
+    "debut": "Shang-Chi and the Legend of the Ten Rings",
+    "year": 2021,
+    "phase": 4,
+    "teams": [
+      "Diez Anillos"
+    ],
+    "skills": [
+      "Combate",
+      "Artes marciales"
+    ],
+    "works": [
+      "Shang-Chi and the Legend of the Ten Rings"
+    ],
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings"
+  }
+]

@@ -4,83 +4,6 @@ import { films } from '../films.ts'
 // Fichas para Universo y el perfil. Los minijuegos siguen usando characters.json.
 // Biografías originales, sin destripar giros. Nada de Avengers: Doomsday.
 
-/** id | nombre (igual que el archivo de la foto) | alias | intérprete | papel */
-const extra = `abomination|Abomination|Emil Blonsky|Tim Roth|Villano
-agatha-harkness|Agatha Harkness|Agatha|Kathryn Hahn|Antihéroe
-ajak|Ajak|La guía de los Eternos|Salma Hayek|Héroe
-arishem|Arishem|El Celestial|David Kaye (voz)|Villano
-arthur-harrow|Arthur Harrow|Harrow|Ethan Hawke|Villano
-ben-grimm|Ben Grimm|La Cosa|Ebon Moss-Bachrach|Héroe
-captain-carter|Captain Carter|Peggy Carter de otro universo|Hayley Atwell|Héroe
-cassie-lang|Cassie Lang|Stature|Kathryn Newton|Héroe
-cosmo|Cosmo|La perra cosmonauta|Maria Bakalova (voz)|Héroe
-dar-benn|Dar-Benn|La Acusadora Kree|Zawe Ashton|Villano
-daredevil|Daredevil|Matt Murdock|Charlie Cox|Héroe
-deadpool|Deadpool|Wade Wilson|Ryan Reynolds|Antihéroe
-death|Death|Rio Vidal|Aubrey Plaza|Villano
-doc-ock|Doc Ock|Otto Octavius|Alfred Molina|Villano
-druig|Druig|Eterno de la mente|Barry Keoghan|Héroe
-echo|Echo|Maya Lopez|Alaqua Cox|Antihéroe
-electro|Electro|Max Dillon|Jamie Foxx|Villano
-frigga|Frigga|Reina de Asgard|Rene Russo|Secundario
-giah|G'iah|Hija de Talos|Emilia Clarke|Antihéroe
-galactus|Galactus|El devorador de mundos|Ralph Ineson|Villano
-gilgamesh|Gilgamesh|El más fuerte de los Eternos|Ma Dong-seok|Héroe
-gravik|Gravik|Líder rebelde Skrull|Kingsley Ben-Adir|Villano
-green-goblin|Green Goblin|Norman Osborn|Willem Dafoe|Villano
-happy-hogan|Happy Hogan|Harold Hogan|Jon Favreau|Secundario
-he-who-remains|He Who Remains|El que Permanece|Jonathan Majors|Villano
-iron-fist|Iron Fist|Danny Rand|Finn Jones|Héroe
-jane-foster|Jane Foster|Mighty Thor|Natalie Portman|Héroe
-janet-van-dyne|Janet van Dyne|La primera Avispa|Michelle Pfeiffer|Héroe
-jessica-jones|Jessica Jones|Jewel|Krysten Ritter|Héroe
-johnny-storm|Johnny Storm|La Antorcha Humana|Joseph Quinn|Héroe
-kang|Kang el Conquistador|Kang|Jonathan Majors|Villano
-khonshu|Khonshu|Dios de la luna|F. Murray Abraham (voz)|Antihéroe
-kilgrave|Kilgrave|Kevin Thompson|David Tennant|Villano
-kingo|Kingo|Estrella de Bollywood|Kumail Nanjiani|Héroe
-kingpin|Kingpin|Wilson Fisk|Vincent D'Onofrio|Villano
-kraglin|Kraglin|Kraglin Obfonteri|Sean Gunn|Secundario
-lizard|Lizard|Curt Connors|Rhys Ifans|Villano
-luke-cage|Luke Cage|Power Man|Mike Colter|Héroe
-makkari|Makkari|La velocista eterna|Lauren Ridloff|Héroe
-maria-hill|Maria Hill|Agente Hill|Cobie Smulders|Secundario
-mobius|Mobius|Mobius M. Mobius|Owen Wilson|Secundario
-monica-rambeau|Monica Rambeau|Photon|Teyonah Parris|Héroe
-mr-fantastic|Mr. Fantastic|Reed Richards|Pedro Pascal|Héroe
-ouroboros|Ouroboros|O.B.|Ke Huy Quan|Secundario
-phastos|Phastos|El inventor eterno|Brian Tyree Henry|Héroe
-quicksilver|Quicksilver|Pietro Maximoff|Aaron Taylor-Johnson|Héroe
-ravonna-renslayer|Ravonna Renslayer|La jueza de la AVT|Gugu Mbatha-Raw|Villano
-red-hulk|Red Hulk|Thaddeus Ross|Harrison Ford|Antihéroe
-sandman|Sandman|Flint Marko|Thomas Haden Church|Villano
-scarlet-scarab|Scarlet Scarab|Layla El-Faouly|May Calamawy|Héroe
-scarlet-witch|Scarlet Witch|Wanda Maximoff|Elizabeth Olsen|Antihéroe
-sentry|Sentry|Bob Reynolds|Lewis Pullman|Antihéroe
-she-hulk|She-Hulk|Jennifer Walters|Tatiana Maslany|Héroe
-sif|Sif|Lady Sif|Jaimie Alexander|Héroe
-silver-surfer|Silver Surfer|Shalla-Bal|Julia Garner|Antihéroe
-spider-man-andrew|Spider-Man (Andrew Garfield)|El Peter de Andrew Garfield|Andrew Garfield|Héroe
-spider-man-tobey|Spider-Man (Tobey Maguire)|El Peter de Tobey Maguire|Tobey Maguire|Héroe
-sprite|Sprite|La ilusionista eterna|Lia McHugh|Héroe
-sue-storm|Sue Storm|La Mujer Invisible|Vanessa Kirby|Héroe
-sylvie|Sylvie|Variante de Loki|Sophia Di Martino|Antihéroe
-talos|Talos|General Skrull|Ben Mendelsohn|Secundario
-thanos|Thanos|El Titán Loco|Josh Brolin|Villano
-the-collector|The Collector|Taneleer Tivan|Benicio del Toro|Secundario
-the-hood|The Hood|Parker Robbins|Anthony Ramos|Villano
-the-leader|The Leader|Samuel Sterns|Tim Blake Nelson|Villano
-the-punisher|The Punisher|Frank Castle|Jon Bernthal|Antihéroe
-the-watcher|The Watcher|Uatu|Jeffrey Wright (voz)|Secundario
-may-parker|Tía May|May Parker|Marisa Tomei|Secundario
-us-agent|U.S. Agent|John Walker|Wyatt Russell|Antihéroe
-valentina|Valentina Allegra de Fontaine|Val|Julia Louis-Dreyfus|Villano
-white-vision|White Vision|Visión Blanco|Paul Bettany|Antihéroe
-wiccan|Wiccan|Billy Kaplan|Joe Locke|Héroe
-wolverine|Wolverine|Logan|Hugh Jackman|Antihéroe
-wonder-man|Wonder Man|Simon Williams|Yahya Abdul-Mateen II|Héroe
-xialing|Xialing|Xu Xialing|Meng'er Zhang|Antihéroe`
-
 const bios: Record<string, string> = {
   'iron-man': 'Genio, millonario y fabricante de armas que cambia de rumbo tras un secuestro y se construye una armadura. Es el primer pilar de los Vengadores y el mentor de Peter Parker.',
   hulk: 'El doctor Bruce Banner, físico brillante, se transforma en un gigante verde a raíz de un experimento con radiación gamma. Buena parte de su historia es aprender a convivir con él.',
@@ -325,11 +248,5 @@ const worksOf = (id: string, known: readonly string[] = []) => titles.filter(ite
 
 export type Profiled = { id: string; name: string; alias: string; actor: string; role: string; bio: string; works: string[] }
 
-export const roster: Profiled[] = [
-  ...characters.map(item => ({ id: item.id as string, name: item.name, alias: item.alias, actor: item.actor, role: item.role,
-    bio: bios[item.id] ?? '', works: worksOf(item.id, item.works) })),
-  ...extra.split('\n').map(line => {
-    const [id, name, alias, actor, role] = line.split('|')
-    return { id, name, alias, actor, role, bio: bios[id] ?? '', works: worksOf(id) }
-  }),
-]
+export const roster: Profiled[] = characters.map(item => ({ id: item.id, name: item.name, alias: item.alias, actor: item.actor, role: item.role,
+  bio: bios[item.id] ?? '', works: worksOf(item.id, item.works) }))

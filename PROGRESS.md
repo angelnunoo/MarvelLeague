@@ -285,3 +285,7 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - Logo y favicon nuevos, vista previa del favorito y cabecera con nombre y personaje.
 - Migración 202612180036 pendiente de aplicar en Supabase.
 - Ejecutado: ESLint, build, Vitest, test:db 1/1 y Playwright 76/76.
+
+## Personajes nuevos en juegos y preguntas · 18 de diciembre
+- Los 75 personajes nuevos entran en las prácticas (`src/content/extra-characters.json`); los retos diarios Guesser y reparto siguen con la tabla anterior.
+- Preguntas narrativas nuevas sobre ellos: migración 202612180037.

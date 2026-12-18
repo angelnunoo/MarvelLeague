@@ -1,7 +1,11 @@
 import charactersJson from './characters.json' with { type: 'json' }
+import extraJson from './extra-characters.json' with { type: 'json' }
 import worksJson from './works.json' with { type: 'json' }
 
-export const characters = charactersJson
+// Los retos diarios usan la tabla de PostgreSQL (characters.json); la práctica suma también las fichas nuevas.
+export const characters = [...charactersJson, ...extraJson]
+// El nombre de estas variantes delata a su intérprete.
+export const givesAwayActor = (name: string) => name.includes('(')
 export type Character = (typeof characters)[number]
 export const works = worksJson
 export const difficulties = ['Fácil', 'Media', 'Difícil', 'Experto'] as const

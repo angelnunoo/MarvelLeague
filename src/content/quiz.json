@@ -5961,5 +5961,1607 @@
     "reasoning": true,
     "tier": 3,
     "source": "https://en.wikipedia.org/wiki/The_Falcon_and_the_Winter_Soldier"
+  },
+  {
+    "id": "h-the-incredible-hulk-al-britanico",
+    "works": [
+      "The Incredible Hulk"
+    ],
+    "prompt": "En «El increíble Hulk», ¿a qué ejército pertenece Emil Blonsky cuando Ross lo reclama?",
+    "options": [
+      "Al británico",
+      "Al canadiense",
+      "Al australiano",
+      "Al francés"
+    ],
+    "answer": "Al británico",
+    "explanation": "Blonsky es un marine británico nacido en Rusia.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Incredible_Hulk_(film)"
+  },
+  {
+    "id": "h-the-incredible-hulk-samuel-sterns-contaminado-por-ella",
+    "works": [
+      "The Incredible Hulk"
+    ],
+    "prompt": "En «El increíble Hulk», ¿qué científico mezcla la sangre de Banner y la de Blonsky, acabando contaminado por ella?",
+    "options": [
+      "Samuel Sterns",
+      "Leonard Samson",
+      "Arnim Zola",
+      "Curt Connors"
+    ],
+    "answer": "Samuel Sterns",
+    "explanation": "La sangre gamma entra en una herida de Sterns.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Incredible_Hulk_(film)"
+  },
+  {
+    "id": "h-thor-darcy-lewis-y-erik-selvi",
+    "works": [
+      "Thor"
+    ],
+    "prompt": "En «Thor», ¿qué pareja de la ciencia acompaña a Jane Foster cuando atropellan a Thor?",
+    "options": [
+      "Darcy Lewis y Erik Selvig",
+      "Ned Leeds y Betty Brant",
+      "Hank Pym y Bill Foster",
+      "Ian Boothby y Jimmy Woo"
+    ],
+    "answer": "Darcy Lewis y Erik Selvig",
+    "explanation": "Jane, Selvig y la becaria Darcy lo encuentran en el desierto.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Thor_(film)"
+  },
+  {
+    "id": "h-thor-heimdall-thor-desde-la-tierra",
+    "works": [
+      "Thor"
+    ],
+    "prompt": "En «Thor», ¿cuál de estos guerreros NO acompaña a Sif para traer a Thor desde la Tierra?",
+    "options": [
+      "Heimdall",
+      "Fandral",
+      "Volstagg",
+      "Hogun"
+    ],
+    "answer": "Heimdall",
+    "explanation": "Sif viaja con los Tres Guerreros; Heimdall se queda en el Bifröst.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor_(film)"
+  },
+  {
+    "id": "h-thor-the-dark-world-al-coleccionista-r-para-que-lo-guarde",
+    "works": [
+      "Thor: The Dark World"
+    ],
+    "prompt": "En «Thor: El mundo oscuro», ¿a quién entregan Sif y Volstagg el Éter para que lo guarde?",
+    "options": [
+      "Al Coleccionista",
+      "A Nick Fury",
+      "Al Gran Maestro",
+      "A Wong"
+    ],
+    "answer": "Al Coleccionista",
+    "explanation": "Se lo dan a Taneleer Tivan para no tener dos Gemas juntas en Asgard.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_The_Dark_World"
+  },
+  {
+    "id": "h-guardians-of-the-galaxy-la-del-poder",
+    "works": [
+      "Guardians of the Galaxy"
+    ],
+    "prompt": "En «Guardianes de la Galaxia», ¿con qué Gema experimenta la sirvienta del Coleccionista, provocando la explosión del museo?",
+    "options": [
+      "La del Poder",
+      "La del Espacio",
+      "La de la Realidad",
+      "La del Alma"
+    ],
+    "answer": "La del Poder",
+    "explanation": "Carina toca el Orbe, que contiene la Gema del Poder.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "h-guardians-of-the-galaxy-ronan-le-da-el-orbe-y-th",
+    "works": [
+      "Guardians of the Galaxy"
+    ],
+    "prompt": "En «Guardianes de la Galaxia», ¿en qué consiste el trato entre Ronan y Thanos?",
+    "options": [
+      "Ronan le da el Orbe y Thanos destruye Xandar",
+      "Ronan le da a Gamora y Thanos le da un ejército",
+      "Thanos le da la Gema y Ronan conquista la Tierra",
+      "Ronan entrega a Nebula y Thanos libera a los Kree"
+    ],
+    "answer": "Ronan le da el Orbe y Thanos destruye Xandar",
+    "explanation": "Thanos promete arrasar Xandar a cambio del Orbe.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "h-guardians-of-the-galaxy-kraglin",
+    "works": [
+      "Guardians of the Galaxy"
+    ],
+    "prompt": "En «Guardianes de la Galaxia», ¿quién es el segundo de Yondu que no se fía de Peter entre los Saqueadores?",
+    "options": [
+      "Kraglin",
+      "Taserface",
+      "Stakar",
+      "Korath"
+    ],
+    "answer": "Kraglin",
+    "explanation": "Kraglin Obfonteri es la mano derecha de Yondu.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+    "id": "h-guardians-of-the-galaxy-vol-3-kraglin",
+    "works": [
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "prompt": "En «Guardianes de la Galaxia Vol. 3», ¿con quién discute Cosmo durante la película porque la ha llamado «perra mala»?",
+    "options": [
+      "Kraglin",
+      "Drax",
+      "Rocket",
+      "Nebula"
+    ],
+    "answer": "Kraglin",
+    "explanation": "Kraglin se lo llama y Cosmo no para hasta que lo retira.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3"
+  },
+  {
+    "id": "h-guardians-of-the-galaxy-vol-3-la-flecha-de-yondu",
+    "works": [
+      "Guardians of the Galaxy Vol. 3"
+    ],
+    "prompt": "En «Guardianes de la Galaxia Vol. 3», ¿qué aprende por fin a controlar Kraglin, justo cuando más falta hace?",
+    "options": [
+      "La flecha de Yondu",
+      "El martillo de un Soberano",
+      "La nave de Ego",
+      "El casco de Peter"
+    ],
+    "answer": "La flecha de Yondu",
+    "explanation": "Logra dirigir la flecha que fue de Yondu.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3"
+  },
+  {
+    "id": "h-the-avengers-a-nick-fury",
+    "works": [
+      "The Avengers"
+    ],
+    "prompt": "En «Los Vengadores», ¿de quién es mano derecha Maria Hill a bordo del Helitransporte?",
+    "options": [
+      "A Nick Fury",
+      "Al Consejo Mundial",
+      "Al agente Coulson",
+      "A Alexander Pierce"
+    ],
+    "answer": "A Nick Fury",
+    "explanation": "Hill es la segunda de Fury a bordo del Helitransporte.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+  },
+  {
+    "id": "h-the-avengers-cortejar-a-la-muerte",
+    "works": [
+      "The Avengers"
+    ],
+    "prompt": "En «Los Vengadores», ¿qué le dice El Otro a Thanos que supone enfrentarse a los humanos?",
+    "options": [
+      "Cortejar a la muerte",
+      "Declarar la guerra a Asgard",
+      "Despertar a un Celestial",
+      "Perder las Gemas"
+    ],
+    "answer": "Cortejar a la muerte",
+    "explanation": "La escena termina con Thanos sonriendo ante esa frase.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+  },
+  {
+    "id": "h-avengers-age-of-ultron-pietro",
+    "works": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "En «Vengadores: La era de Ultrón», ¿qué gemelo muere protegiendo a Ojo de Halcón y a un niño?",
+    "options": [
+      "Pietro",
+      "Wanda",
+      "Billy",
+      "Tommy"
+    ],
+    "answer": "Pietro",
+    "explanation": "Quicksilver recibe los disparos del quinjet de Ultrón.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "h-avengers-age-of-ultron-el-baron-strucker",
+    "works": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "En «Vengadores: La era de Ultrón», ¿quién había sometido a los gemelos Maximoff a experimentos con el cetro?",
+    "options": [
+      "El barón Strucker",
+      "Arnim Zola",
+      "Aldrich Killian",
+      "Alexander Pierce"
+    ],
+    "answer": "El barón Strucker",
+    "explanation": "Strucker trabaja para HYDRA en Sokovia.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "h-avengers-age-of-ultron-stark",
+    "works": [
+      "Avengers: Age of Ultron"
+    ],
+    "prompt": "En «Vengadores: La era de Ultrón», ¿la marca de quién vieron los gemelos en el proyectil que mató a sus padres?",
+    "options": [
+      "Stark",
+      "Hammer",
+      "Pym",
+      "Oscorp"
+    ],
+    "answer": "Stark",
+    "explanation": "Pasaron dos días junto a un misil de Industrias Stark sin estallar.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Age_of_Ultron"
+  },
+  {
+    "id": "h-avengers-infinity-war-a-gamora-ner-la-gema-del-alma",
+    "works": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "En «Vengadores: Infinity War», ¿a quién tiene que sacrificar Thanos para obtener la Gema del Alma?",
+    "options": [
+      "A Gamora",
+      "A Nebula",
+      "A Ebony Maw",
+      "A Corvus Glaive"
+    ],
+    "answer": "A Gamora",
+    "explanation": "La arroja desde el acantilado de Vormir.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Infinity_War"
+  },
+  {
+    "id": "h-avengers-infinity-war-la-gema-de-la-realidad",
+    "works": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "En «Vengadores: Infinity War», ¿qué le quita Thanos al Coleccionista?",
+    "options": [
+      "La Gema de la Realidad",
+      "La Gema del Tiempo",
+      "La Gema del Alma",
+      "La Gema de la Mente"
+    ],
+    "answer": "La Gema de la Realidad",
+    "explanation": "El Coleccionista guardaba el Éter en Knowhere.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Infinity_War"
+  },
+  {
+    "id": "h-avengers-infinity-war-no-haber-apuntado-a-la-c",
+    "works": [
+      "Avengers: Infinity War"
+    ],
+    "prompt": "En «Vengadores: Infinity War», ¿qué le dice Thanos a Thor, herido por su hacha, antes de chasquear los dedos?",
+    "options": [
+      "Que debería haber apuntado a la cabeza",
+      "Que debería haber usado el Bifröst",
+      "Que debería haber venido con Loki",
+      "Que debería haber entregado el Teseracto"
+    ],
+    "answer": "Que debería haber apuntado a la cabeza",
+    "explanation": "«Deberías haber apuntado a la cabeza».",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Avengers%3A_Infinity_War"
+  },
+  {
+    "id": "h-ant-man-and-the-wasp-quantumania-kang",
+    "works": [
+      "Ant-Man and the Wasp: Quantumania"
+    ],
+    "prompt": "En «Ant-Man and the Wasp: Quantumania», ¿con quién tuvo que aliarse Janet en el Reino Cuántico, sin saber quién era en realidad?",
+    "options": [
+      "Kang",
+      "M.O.D.O.K.",
+      "Krylar",
+      "Darren Cross"
+    ],
+    "answer": "Kang",
+    "explanation": "Lo ayuda a reparar su núcleo hasta que descubre sus intenciones.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp%3A_Quantumania"
+  },
+  {
+    "id": "h-ant-man-and-the-wasp-quantumania-por-protestar-y-encoger-",
+    "works": [
+      "Ant-Man and the Wasp: Quantumania"
+    ],
+    "prompt": "En «Ant-Man and the Wasp: Quantumania», ¿por qué detienen a Cassie al principio de la película?",
+    "options": [
+      "Por protestar y encoger un coche de policía",
+      "Por robar un traje Pym",
+      "Por colarse en un laboratorio de Stark",
+      "Por conducir sin permiso un Quinjet"
+    ],
+    "answer": "Por protestar y encoger un coche de policía",
+    "explanation": "Cassie encoge un coche patrulla en una protesta.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp%3A_Quantumania"
+  },
+  {
+    "id": "h-ant-man-and-the-wasp-quantumania-darren-cross",
+    "works": [
+      "Ant-Man and the Wasp: Quantumania"
+    ],
+    "prompt": "En «Ant-Man and the Wasp: Quantumania», ¿qué viejo enemigo reaparece convertido en M.O.D.O.K.?",
+    "options": [
+      "Darren Cross",
+      "Ulysses Klaue",
+      "Justin Hammer",
+      "Sonny Burch"
+    ],
+    "answer": "Darren Cross",
+    "explanation": "Cross cayó al Reino Cuántico en la primera Ant-Man.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Ant-Man_and_the_Wasp%3A_Quantumania"
+  },
+  {
+    "id": "h-captain-marvel-talos-ilia-y-no-un-invasor",
+    "works": [
+      "Captain Marvel"
+    ],
+    "prompt": "En «Capitana Marvel», ¿quién resulta ser un refugiado que busca a su familia y no un invasor?",
+    "options": [
+      "Talos",
+      "Yon-Rogg",
+      "Korath",
+      "Ronan"
+    ],
+    "answer": "Talos",
+    "explanation": "Los Skrulls huyen de los Kree.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_Marvel_(film)"
+  },
+  {
+    "id": "h-captain-marvel-en-el-director-keller",
+    "works": [
+      "Captain Marvel"
+    ],
+    "prompt": "En «Capitana Marvel», ¿en qué se había convertido Talos para infiltrarse en S.H.I.E.L.D.?",
+    "options": [
+      "En el director Keller",
+      "En Nick Fury",
+      "En el agente Coulson",
+      "En Alexander Pierce"
+    ],
+    "answer": "En el director Keller",
+    "explanation": "Talos suplanta al jefe de Fury.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Captain_Marvel_(film)"
+  },
+  {
+    "id": "h-wandavision-agnes",
+    "works": [
+      "WandaVision"
+    ],
+    "prompt": "En «WandaVision», ¿con qué nombre falso se presenta Agatha como vecina cotilla?",
+    "options": [
+      "Agnes",
+      "Dottie",
+      "Geraldine",
+      "Beverly"
+    ],
+    "answer": "Agnes",
+    "explanation": "Agnes resulta ser Agatha Harkness.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/WandaVision"
+  },
+  {
+    "id": "h-wandavision-geraldine",
+    "works": [
+      "WandaVision"
+    ],
+    "prompt": "En «WandaVision», ¿bajo qué nombre entra Monica Rambeau en Westview?",
+    "options": [
+      "Geraldine",
+      "Agnes",
+      "Dottie",
+      "Norma"
+    ],
+    "answer": "Geraldine",
+    "explanation": "Wanda le asigna el papel de Geraldine.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/WandaVision"
+  },
+  {
+    "id": "h-wandavision-s-w-o-r-d--como-un-arma-blanca",
+    "works": [
+      "WandaVision"
+    ],
+    "prompt": "En «WandaVision», ¿qué organización ha reconstruido a Visión como un arma blanca?",
+    "options": [
+      "S.W.O.R.D.",
+      "HYDRA",
+      "A.I.M.",
+      "La AVT"
+    ],
+    "answer": "S.W.O.R.D.",
+    "explanation": "El director Hayward activa a White Vision.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/WandaVision"
+  },
+  {
+    "id": "h-the-falcon-and-the-winter-soldier-matar-a-un-hombre-en-pub",
+    "works": [
+      "The Falcon and the Winter Soldier"
+    ],
+    "prompt": "En «The Falcon and the Winter Soldier», ¿qué hace John Walker con el escudo que escandaliza a todo el mundo?",
+    "options": [
+      "Matar a un hombre en público",
+      "Venderlo en Madripoor",
+      "Partirlo en dos",
+      "Lanzarlo contra Bucky en la ONU"
+    ],
+    "answer": "Matar a un hombre en público",
+    "explanation": "Ejecuta a un Flag Smasher ante las cámaras.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Falcon_and_the_Winter_Soldier"
+  },
+  {
+    "id": "h-the-falcon-and-the-winter-soldier-valentina-allegra-de-fon-ndo-cae-en-desgracia",
+    "works": [
+      "The Falcon and the Winter Soldier"
+    ],
+    "prompt": "En «The Falcon and the Winter Soldier», ¿quién se acerca a Walker y le ofrece trabajo cuando cae en desgracia?",
+    "options": [
+      "Valentina Allegra de Fontaine",
+      "Sharon Carter",
+      "Nick Fury",
+      "Thaddeus Ross"
+    ],
+    "answer": "Valentina Allegra de Fontaine",
+    "explanation": "Ella lo recluta como U.S. Agent.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Falcon_and_the_Winter_Soldier"
+  },
+  {
+    "id": "h-loki-ayudar-a-cazar-a-otra-va",
+    "works": [
+      "Loki"
+    ],
+    "prompt": "En «Loki», ¿qué trabajo le ofrece Mobius a Loki en la AVT?",
+    "options": [
+      "Ayudar a cazar a otra variante de sí mismo",
+      "Vigilar el archivo de Miss Minutes",
+      "Reparar el telar temporal",
+      "Juzgar a los Vengadores"
+    ],
+    "answer": "Ayudar a cazar a otra variante de sí mismo",
+    "explanation": "Buscan a Sylvie.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Loki_(TV_series)"
+  },
+  {
+    "id": "h-loki-que-todos-son-variantes",
+    "works": [
+      "Loki"
+    ],
+    "prompt": "En «Loki», ¿qué descubre Ravonna Renslayer que no quiere que se sepa sobre los empleados de la AVT?",
+    "options": [
+      "Que todos son variantes",
+      "Que son androides",
+      "Que son Eternos",
+      "Que envejecen al revés"
+    ],
+    "answer": "Que todos son variantes",
+    "explanation": "Fueron arrancados de sus vidas y se les borró la memoria.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Loki_(TV_series)"
+  },
+  {
+    "id": "h-loki-ouroboros",
+    "works": [
+      "Loki"
+    ],
+    "prompt": "En «Loki», ¿quién repara durante siglos el Telar Temporal y ayuda a Loki en la segunda temporada?",
+    "options": [
+      "Ouroboros",
+      "Casey",
+      "Miss Minutes",
+      "Victor Timely"
+    ],
+    "answer": "Ouroboros",
+    "explanation": "O.B. escribió el manual de la AVT.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Loki_(TV_series)"
+  },
+  {
+    "id": "h-loki-he-who-remains",
+    "works": [
+      "Loki"
+    ],
+    "prompt": "En «Loki», ¿quién espera a Loki y a Sylvie en la Ciudadela del Final del Tiempo?",
+    "options": [
+      "He Who Remains",
+      "Victor Timely",
+      "Alioth",
+      "Mobius"
+    ],
+    "answer": "He Who Remains",
+    "explanation": "Les explica que él contiene a sus propias variantes.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Loki_(TV_series)"
+  },
+  {
+    "id": "h-what-if-observar-sin-interferir",
+    "works": [
+      "What If...?"
+    ],
+    "prompt": "En «What If...?», ¿qué juramento define al Vigilante?",
+    "options": [
+      "Observar sin interferir",
+      "Juzgar y castigar",
+      "Borrar líneas temporales",
+      "Proteger las Gemas"
+    ],
+    "answer": "Observar sin interferir",
+    "explanation": "Uatu se compromete a mirar sin actuar.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/What_If...%3F_(TV_series)"
+  },
+  {
+    "id": "h-what-if-entra-ella-en-la-camara-",
+    "works": [
+      "What If...?"
+    ],
+    "prompt": "En «What If...?», ¿qué le pasa a Peggy que la convierte en Captain Carter en ese universo?",
+    "options": [
+      "Entra ella en la cámara del suero",
+      "Encuentra un traje de Stark",
+      "Toca el Teseracto",
+      "Recibe sangre de Steve"
+    ],
+    "answer": "Entra ella en la cámara del suero",
+    "explanation": "Peggy se somete al experimento en lugar de Steve.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/What_If...%3F_(TV_series)"
+  },
+  {
+    "id": "h-hawkeye-la-mafia-del-chandal",
+    "works": [
+      "Hawkeye"
+    ],
+    "prompt": "En «Hawkeye», ¿qué grupo criminal dirige Maya Lopez?",
+    "options": [
+      "La Mafia del Chándal",
+      "La Mano",
+      "Los Diez Anillos",
+      "Los Flag Smashers"
+    ],
+    "answer": "La Mafia del Chándal",
+    "explanation": "Echo manda sobre los Tracksuit.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Hawkeye_(miniseries)"
+  },
+  {
+    "id": "h-hawkeye-a-kingpin",
+    "works": [
+      "Hawkeye"
+    ],
+    "prompt": "En «Hawkeye», ¿a quién dispara Echo al final de la serie?",
+    "options": [
+      "A Kingpin",
+      "A Yelena",
+      "A Clint",
+      "A Jacques Duquesne"
+    ],
+    "answer": "A Kingpin",
+    "explanation": "Se enfrenta a su «tío» Wilson Fisk.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Hawkeye_(miniseries)"
+  },
+  {
+    "id": "h-echo-choctaw",
+    "works": [
+      "Echo"
+    ],
+    "prompt": "En «Echo», ¿a qué pueblo indígena pertenece la familia de Maya Lopez?",
+    "options": [
+      "Choctaw",
+      "Navajo",
+      "Cheroqui",
+      "Lakota"
+    ],
+    "answer": "Choctaw",
+    "explanation": "La serie transcurre en Tamaha, Oklahoma.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Echo_(miniseries)"
+  },
+  {
+    "id": "h-echo-tamaha",
+    "works": [
+      "Echo"
+    ],
+    "prompt": "En «Echo», ¿en qué pequeña localidad de Oklahoma se refugia Maya?",
+    "options": [
+      "Tamaha",
+      "Westview",
+      "Puente Antiguo",
+      "New Asgard"
+    ],
+    "answer": "Tamaha",
+    "explanation": "Vuelve a Tamaha, donde está su familia.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Echo_(miniseries)"
+  },
+  {
+    "id": "h-moon-knight-ammit",
+    "works": [
+      "Moon Knight"
+    ],
+    "prompt": "En «Moon Knight», ¿a qué diosa egipcia sirve Arthur Harrow?",
+    "options": [
+      "Ammit",
+      "Taweret",
+      "Hathor",
+      "Isis"
+    ],
+    "answer": "Ammit",
+    "explanation": "Quiere liberarla para juzgar a la gente antes de que peque.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Moon_Knight_(miniseries)"
+  },
+  {
+    "id": "h-moon-knight-taweret-te-en-scarlet-scarab",
+    "works": [
+      "Moon Knight"
+    ],
+    "prompt": "En «Moon Knight», ¿qué diosa toma a Layla como avatar y la convierte en Scarlet Scarab?",
+    "options": [
+      "Taweret",
+      "Hathor",
+      "Ammit",
+      "Bastet"
+    ],
+    "answer": "Taweret",
+    "explanation": "Layla acepta ser su avatar temporal.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Moon_Knight_(miniseries)"
+  },
+  {
+    "id": "h-she-hulk-attorney-at-law-su-sangre-se-mezcla-en-u",
+    "works": [
+      "She-Hulk: Attorney at Law"
+    ],
+    "prompt": "En «She-Hulk: Attorney at Law», ¿cómo se contagia Jennifer de los poderes de su primo?",
+    "options": [
+      "Su sangre se mezcla en un accidente de coche",
+      "Un suero del bufete",
+      "Una bomba gamma",
+      "Un hechizo de Wong"
+    ],
+    "answer": "Su sangre se mezcla en un accidente de coche",
+    "explanation": "La sangre de Bruce cae en una herida suya.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/She-Hulk%3A_Attorney_at_Law"
+  },
+  {
+    "id": "h-she-hulk-attorney-at-law-abomination",
+    "works": [
+      "She-Hulk: Attorney at Law"
+    ],
+    "prompt": "En «She-Hulk: Attorney at Law», ¿a qué antiguo enemigo de Hulk defiende Jennifer para su libertad condicional?",
+    "options": [
+      "Abomination",
+      "El Líder",
+      "Titania",
+      "El Demoledor"
+    ],
+    "answer": "Abomination",
+    "explanation": "Emil Blonsky pide la condicional.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/She-Hulk%3A_Attorney_at_Law"
+  },
+  {
+    "id": "h-secret-invasion-gravik",
+    "works": [
+      "Secret Invasion"
+    ],
+    "prompt": "En «Secret Invasion», ¿quién lidera la rebelión Skrull contra la humanidad?",
+    "options": [
+      "Gravik",
+      "Talos",
+      "Pagon",
+      "Beto"
+    ],
+    "answer": "Gravik",
+    "explanation": "Gravik quiere quedarse con la Tierra.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Secret_Invasion_(miniseries)"
+  },
+  {
+    "id": "h-secret-invasion-es-su-hija",
+    "works": [
+      "Secret Invasion"
+    ],
+    "prompt": "En «Secret Invasion», ¿qué relación tiene G'iah con Talos?",
+    "options": [
+      "Es su hija",
+      "Es su hermana",
+      "Es su esposa",
+      "Es su sobrina"
+    ],
+    "answer": "Es su hija",
+    "explanation": "G'iah se une primero a Gravik y luego lo abandona.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Secret_Invasion_(miniseries)"
+  },
+  {
+    "id": "h-agatha-all-along-el-camino-de-las-brujas",
+    "works": [
+      "Agatha All Along"
+    ],
+    "prompt": "En «Agatha All Along», ¿qué recorren Agatha y su nuevo aquelarre para recuperar su poder?",
+    "options": [
+      "El Camino de las Brujas",
+      "La Dimensión Oscura",
+      "El Monte Wundagore",
+      "El Reino Cuántico"
+    ],
+    "answer": "El Camino de las Brujas",
+    "explanation": "Necesitan superar las pruebas del Camino.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Agatha_All_Along"
+  },
+  {
+    "id": "h-agatha-all-along-la-muerte",
+    "works": [
+      "Agatha All Along"
+    ],
+    "prompt": "En «Agatha All Along», ¿quién es en realidad Rio Vidal?",
+    "options": [
+      "La Muerte",
+      "Mephisto",
+      "La hija de Agatha",
+      "Una agente de S.W.O.R.D."
+    ],
+    "answer": "La Muerte",
+    "explanation": "Rio es la encarnación de la Muerte.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Agatha_All_Along"
+  },
+  {
+    "id": "h-agatha-all-along-de-wanda",
+    "works": [
+      "Agatha All Along"
+    ],
+    "prompt": "En «Agatha All Along», ¿de quién resulta ser hijo el «Teen» que acompaña a Agatha?",
+    "options": [
+      "De Wanda",
+      "De Agatha",
+      "De Lilia",
+      "De Alice"
+    ],
+    "answer": "De Wanda",
+    "explanation": "Es Billy Maximoff en el cuerpo de William Kaplan.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Agatha_All_Along"
+  },
+  {
+    "id": "h-wonder-man-a-actuar",
+    "works": [
+      "Wonder Man"
+    ],
+    "prompt": "En «Wonder Man», ¿a qué quiere dedicarse Simon Williams?",
+    "options": [
+      "A actuar",
+      "A la abogacía",
+      "Al boxeo",
+      "A la ciencia"
+    ],
+    "answer": "A actuar",
+    "explanation": "Simon persigue un papel como actor en Hollywood.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Wonder_Man_(TV_series)"
+  },
+  {
+    "id": "h-eternals-makkari",
+    "works": [
+      "Eternals"
+    ],
+    "prompt": "En «Eternals», ¿qué Eterna es sorda y se mueve a supervelocidad?",
+    "options": [
+      "Makkari",
+      "Sprite",
+      "Ajak",
+      "Thena"
+    ],
+    "answer": "Makkari",
+    "explanation": "La interpreta Lauren Ridloff.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "h-eternals-en-estrella-de-bollywood",
+    "works": [
+      "Eternals"
+    ],
+    "prompt": "En «Eternals», ¿en qué se ha convertido Kingo en la actualidad?",
+    "options": [
+      "En estrella de Bollywood",
+      "En profesor de Londres",
+      "En granjero en Australia",
+      "En líder de una secta en el Amazonas"
+    ],
+    "answer": "En estrella de Bollywood",
+    "explanation": "Kingo finge ser una dinastía de actores.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "h-eternals-druig-s-controlando-mentes",
+    "works": [
+      "Eternals"
+    ],
+    "prompt": "En «Eternals», ¿qué Eterno vive en una comunidad del Amazonas controlando mentes?",
+    "options": [
+      "Druig",
+      "Phastos",
+      "Gilgamesh",
+      "Ikaris"
+    ],
+    "answer": "Druig",
+    "explanation": "Druig se quedó en la selva con sus seguidores.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "h-eternals-la-bomba-atomica",
+    "works": [
+      "Eternals"
+    ],
+    "prompt": "En «Eternals», ¿qué avance bélico hace que Phastos se culpe y abandone la misión?",
+    "options": [
+      "La bomba atómica",
+      "La pólvora",
+      "El motor de vapor",
+      "El avión"
+    ],
+    "answer": "La bomba atómica",
+    "explanation": "Lo vemos llorando en Hiroshima.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "h-eternals-gilgamesh",
+    "works": [
+      "Eternals"
+    ],
+    "prompt": "En «Eternals», ¿quién se queda cuidando de Thena cuando enferma su memoria?",
+    "options": [
+      "Gilgamesh",
+      "Ikaris",
+      "Kingo",
+      "Druig"
+    ],
+    "answer": "Gilgamesh",
+    "explanation": "Viven juntos en Australia.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "h-eternals-sprite--crecer-y-ser-humana",
+    "works": [
+      "Eternals"
+    ],
+    "prompt": "En «Eternals», ¿qué Eterna quiere poder crecer y ser humana?",
+    "options": [
+      "Sprite",
+      "Makkari",
+      "Sersi",
+      "Ajak"
+    ],
+    "answer": "Sprite",
+    "explanation": "Sersi usa la Unimente para concedérselo.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "h-eternals-un-celestial",
+    "works": [
+      "Eternals"
+    ],
+    "prompt": "En «Eternals», ¿qué estaban incubando los Eternos sin saberlo dentro de la Tierra?",
+    "options": [
+      "Un Celestial",
+      "Un Deviant gigante",
+      "Una Gema",
+      "Otro planeta vivo"
+    ],
+    "answer": "Un Celestial",
+    "explanation": "Tiamut iba a nacer destruyendo el planeta.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Eternals_(film)"
+  },
+  {
+    "id": "h-shang-chi-and-the-legend-of-the-ten-rings-un-club-de-peleas-clande",
+    "works": [
+      "Shang-Chi and the Legend of the Ten Rings"
+    ],
+    "prompt": "En «Shang-Chi y la leyenda de los Diez Anillos», ¿qué dirige Xialing en Macao cuando la reencuentra su hermano?",
+    "options": [
+      "Un club de peleas clandestino",
+      "Una escuela de artes marciales",
+      "Un casino flotante",
+      "Una casa de subastas"
+    ],
+    "answer": "Un club de peleas clandestino",
+    "explanation": "El Golden Daggers Club.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings"
+  },
+  {
+    "id": "h-shang-chi-and-the-legend-of-the-ten-rings-wong",
+    "works": [
+      "Shang-Chi and the Legend of the Ten Rings"
+    ],
+    "prompt": "En «Shang-Chi y la leyenda de los Diez Anillos», ¿contra quién pelea Abomination en la jaula?",
+    "options": [
+      "Wong",
+      "Shang-Chi",
+      "Razor Fist",
+      "Death Dealer"
+    ],
+    "answer": "Wong",
+    "explanation": "El combate de Wong aparece en el club.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings"
+  },
+  {
+    "id": "h-spider-man-no-way-home-doctor-octopus",
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "En «Spider-Man: No Way Home», ¿qué villano llega sujetando a Peter en un puente con sus tentáculos?",
+    "options": [
+      "Doctor Octopus",
+      "Electro",
+      "Lagarto",
+      "Sandman"
+    ],
+    "answer": "Doctor Octopus",
+    "explanation": "Otto Octavius aparece en el puente.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "h-spider-man-no-way-home-el-peter-de-andrew-garfi-na-herida-del-pasado",
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "En «Spider-Man: No Way Home», ¿quién salva a MJ en su caída, reparando una herida del pasado?",
+    "options": [
+      "El Peter de Andrew Garfield",
+      "El Peter de Tobey Maguire",
+      "El Peter de Tom Holland",
+      "Doctor Strange"
+    ],
+    "answer": "El Peter de Andrew Garfield",
+    "explanation": "No pudo salvar a Gwen, pero sí a MJ.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "h-spider-man-no-way-home-el-de-tobey-maguire",
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "En «Spider-Man: No Way Home», ¿qué Peter sufre dolores de espalda al reunirse con los otros?",
+    "options": [
+      "El de Tobey Maguire",
+      "El de Andrew Garfield",
+      "El de Tom Holland",
+      "Ninguno"
+    ],
+    "answer": "El de Tobey Maguire",
+    "explanation": "Ned le oye quejarse de la espalda.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "h-spider-man-no-way-home-la-tia-may",
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "En «Spider-Man: No Way Home», ¿quién dice a Peter que un gran poder conlleva una gran responsabilidad en esta película?",
+    "options": [
+      "La tía May",
+      "Happy Hogan",
+      "Doctor Strange",
+      "Norman Osborn"
+    ],
+    "answer": "La tía May",
+    "explanation": "May lo dice antes de morir.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "h-spider-man-no-way-home-el-duende-verde",
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "En «Spider-Man: No Way Home», ¿quién da la herida mortal a la tía May?",
+    "options": [
+      "El Duende Verde",
+      "Electro",
+      "Doctor Octopus",
+      "Sandman"
+    ],
+    "answer": "El Duende Verde",
+    "explanation": "El planeador de Osborn la atraviesa.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "h-spider-man-no-way-home-el-lagarto",
+    "works": [
+      "Spider-Man: No Way Home"
+    ],
+    "prompt": "En «Spider-Man: No Way Home», ¿qué villano es el doctor Curt Connors?",
+    "options": [
+      "El Lagarto",
+      "Sandman",
+      "Electro",
+      "Rhino"
+    ],
+    "answer": "El Lagarto",
+    "explanation": "Connors llega del universo de The Amazing Spider-Man.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_No_Way_Home"
+  },
+  {
+    "id": "h-iron-man-2-happy-hogan",
+    "works": [
+      "Iron Man 2"
+    ],
+    "prompt": "En «Iron Man 2», ¿quién hace de chófer y sparring de Tony cuando aparece «Natalie Rushman»?",
+    "options": [
+      "Happy Hogan",
+      "James Rhodes",
+      "Phil Coulson",
+      "Justin Hammer"
+    ],
+    "answer": "Happy Hogan",
+    "explanation": "Romanoff derriba a Happy en el ring.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Iron_Man_2"
+  },
+  {
+    "id": "h-spider-man-far-from-home-de-la-tia-may",
+    "works": [
+      "Spider-Man: Far From Home"
+    ],
+    "prompt": "En «Spider-Man: Lejos de casa», ¿con quién inicia Happy un romance que incomoda a Peter?",
+    "options": [
+      "De la tía May",
+      "De Pepper",
+      "De Maria Hill",
+      "De Betty"
+    ],
+    "answer": "De la tía May",
+    "explanation": "Happy y May tienen un romance.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Far_From_Home"
+  },
+  {
+    "id": "h-spider-man-far-from-home-talos-y-soren-disfrazado",
+    "works": [
+      "Spider-Man: Far From Home"
+    ],
+    "prompt": "En «Spider-Man: Lejos de casa», ¿quiénes resultan ser en realidad el Nick Fury y la Maria Hill que acompañan a Peter?",
+    "options": [
+      "Talos y Soren disfrazados",
+      "Dos drones de Mysterio",
+      "Dos agentes de HYDRA",
+      "Dos hologramas de Stark"
+    ],
+    "answer": "Talos y Soren disfrazados",
+    "explanation": "El verdadero Fury está en el espacio.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Far_From_Home"
+  },
+  {
+    "id": "h-thor-love-and-thunder-cancer",
+    "works": [
+      "Thor: Love and Thunder"
+    ],
+    "prompt": "En «Thor: Love and Thunder», ¿qué enfermedad padece Jane Foster?",
+    "options": [
+      "Cáncer",
+      "Una maldición de Hela",
+      "Envenenamiento por el Éter",
+      "Una infección cuántica"
+    ],
+    "answer": "Cáncer",
+    "explanation": "Mjolnir la transforma, pero agrava su estado.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Love_and_Thunder"
+  },
+  {
+    "id": "h-thor-love-and-thunder-mjolnir",
+    "works": [
+      "Thor: Love and Thunder"
+    ],
+    "prompt": "En «Thor: Love and Thunder», ¿qué arma convierte a Jane en Mighty Thor a costa de su salud?",
+    "options": [
+      "Mjolnir",
+      "Stormbreaker",
+      "Gungnir",
+      "La Necroespada"
+    ],
+    "answer": "Mjolnir",
+    "explanation": "Cada transformación deshace el efecto del tratamiento.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Thor%3A_Love_and_Thunder"
+  },
+  {
+    "id": "h-black-panther-wakanda-forever-directora-de-la-cia",
+    "works": [
+      "Black Panther: Wakanda Forever"
+    ],
+    "prompt": "En «Black Panther: Wakanda Forever», ¿qué cargo ocupa Valentina en esta película?",
+    "options": [
+      "Directora de la CIA",
+      "Secretaria de Estado",
+      "Directora de S.W.O.R.D.",
+      "Presidenta"
+    ],
+    "answer": "Directora de la CIA",
+    "explanation": "Es la exmujer del agente Ross y dirige la CIA.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Black_Panther%3A_Wakanda_Forever"
+  },
+  {
+    "id": "h-thunderbolts-el-vacio",
+    "works": [
+      "Thunderbolts*"
+    ],
+    "prompt": "En «Thunderbolts*», ¿cómo se llama la amenaza oscura que surge de dentro de Sentry?",
+    "options": [
+      "El Vacío",
+      "La Sombra",
+      "El Olvido",
+      "El Abismo"
+    ],
+    "answer": "El Vacío",
+    "explanation": "El Vacío es la otra cara de Bob Reynolds.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Thunderbolts*"
+  },
+  {
+    "id": "h-thunderbolts-los-nuevos-vengadores",
+    "works": [
+      "Thunderbolts*"
+    ],
+    "prompt": "En «Thunderbolts*», ¿con qué nombre presenta Valentina al grupo al final?",
+    "options": [
+      "Los Nuevos Vengadores",
+      "Los Thunderbolts Oscuros",
+      "La Iniciativa 2.0",
+      "Los Vigilantes de Manhattan"
+    ],
+    "answer": "Los Nuevos Vengadores",
+    "explanation": "Convierte el fracaso en campaña de imagen.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Thunderbolts*"
+  },
+  {
+    "id": "h-captain-america-brave-new-world-presidente-de-estados-un",
+    "works": [
+      "Captain America: Brave New World"
+    ],
+    "prompt": "En «Captain America: Brave New World», ¿qué cargo tiene Thaddeus Ross cuando se convierte en Hulk Rojo?",
+    "options": [
+      "Presidente de Estados Unidos",
+      "Secretario de Estado",
+      "General del ejército",
+      "Director de la CIA"
+    ],
+    "answer": "Presidente de Estados Unidos",
+    "explanation": "Se transforma en la Casa Blanca.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Brave_New_World"
+  },
+  {
+    "id": "h-captain-america-brave-new-world-samuel-sterns",
+    "works": [
+      "Captain America: Brave New World"
+    ],
+    "prompt": "En «Captain America: Brave New World», ¿quién manipula desde la sombra a Ross con sus pastillas?",
+    "options": [
+      "Samuel Sterns",
+      "Sidewinder",
+      "Arnim Zola",
+      "Baron Zemo"
+    ],
+    "answer": "Samuel Sterns",
+    "explanation": "El Líder se venga de años de encierro.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Captain_America%3A_Brave_New_World"
+  },
+  {
+    "id": "h-deadpool-wolverine-de-otra-linea-temporal",
+    "works": [
+      "Deadpool & Wolverine"
+    ],
+    "prompt": "En «Deadpool & Wolverine», ¿de dónde saca Wade a un Lobezno para salvar su universo?",
+    "options": [
+      "De otra línea temporal",
+      "De la Zona Negativa",
+      "Del Reino Cuántico",
+      "De una cárcel de Madripoor"
+    ],
+    "answer": "De otra línea temporal",
+    "explanation": "Su universo ha perdido a su ser ancla.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine"
+  },
+  {
+    "id": "h-deadpool-wolverine-cassandra-nova",
+    "works": [
+      "Deadpool & Wolverine"
+    ],
+    "prompt": "En «Deadpool & Wolverine», ¿quién es la villana que gobierna el Vacío?",
+    "options": [
+      "Cassandra Nova",
+      "Lady Deathstrike",
+      "Hela",
+      "Ravonna"
+    ],
+    "answer": "Cassandra Nova",
+    "explanation": "Es la gemela de Charles Xavier.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine"
+  },
+  {
+    "id": "h-deadpool-wolverine-amarillo-y-azul",
+    "works": [
+      "Deadpool & Wolverine"
+    ],
+    "prompt": "En «Deadpool & Wolverine», ¿qué color de traje lleva por fin este Lobezno?",
+    "options": [
+      "Amarillo y azul",
+      "Negro y rojo",
+      "Gris",
+      "Verde y blanco"
+    ],
+    "answer": "Amarillo y azul",
+    "explanation": "Usa el clásico traje amarillo.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine"
+  },
+  {
+    "id": "h-the-fantastic-four-first-steps-su-hijo-franklin",
+    "works": [
+      "The Fantastic Four: First Steps"
+    ],
+    "prompt": "En «The Fantastic Four: First Steps», ¿qué le pide Galactus a la familia a cambio de perdonar la Tierra?",
+    "options": [
+      "Su hijo Franklin",
+      "La tecnología de Reed",
+      "El poder de Sue",
+      "La vida de Ben"
+    ],
+    "answer": "Su hijo Franklin",
+    "explanation": "Ve en el niño un sustituto para su hambre.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps"
+  },
+  {
+    "id": "h-the-fantastic-four-first-steps-silver-surfer",
+    "works": [
+      "The Fantastic Four: First Steps"
+    ],
+    "prompt": "En «The Fantastic Four: First Steps», ¿quién llega como heraldo anunciando el fin del planeta?",
+    "options": [
+      "Silver Surfer",
+      "Mole Man",
+      "Annihilus",
+      "Doctor Doom"
+    ],
+    "answer": "Silver Surfer",
+    "explanation": "Shalla-Bal avisa a la Tierra.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps"
+  },
+  {
+    "id": "h-the-fantastic-four-first-steps-descifrar-su-idioma",
+    "works": [
+      "The Fantastic Four: First Steps"
+    ],
+    "prompt": "En «The Fantastic Four: First Steps», ¿qué idea de Johnny ayuda a cambiar el bando de la heraldo?",
+    "options": [
+      "Descifrar su idioma",
+      "Enseñarle una película",
+      "Regalarle un traje",
+      "Encerrarla en el Edificio Baxter"
+    ],
+    "answer": "Descifrar su idioma",
+    "explanation": "Johnny reconstruye su lengua con las grabaciones.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps"
+  },
+  {
+    "id": "h-the-fantastic-four-first-steps-usar-sus-campos-de-fuerz",
+    "works": [
+      "The Fantastic Four: First Steps"
+    ],
+    "prompt": "En «The Fantastic Four: First Steps», ¿qué hace Sue para empujar a Galactus por el portal?",
+    "options": [
+      "Usar sus campos de fuerza hasta el límite",
+      "Volverse invisible dentro de él",
+      "Absorber su energía",
+      "Encogerlo"
+    ],
+    "answer": "Usar sus campos de fuerza hasta el límite",
+    "explanation": "El esfuerzo casi le cuesta la vida.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/The_Fantastic_Four%3A_First_Steps"
+  },
+  {
+    "id": "h-spider-man-homecoming-may",
+    "works": [
+      "Spider-Man: Homecoming"
+    ],
+    "prompt": "En «Spider-Man: Homecoming», ¿quién descubre a Peter con el traje de Spider-Man al final?",
+    "options": [
+      "May",
+      "Pepper",
+      "Liz",
+      "MJ"
+    ],
+    "answer": "May",
+    "explanation": "La película termina con la sorpresa de May.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Spider-Man%3A_Homecoming"
+  },
+  {
+    "id": "h-daredevil-nelson-y-murdock",
+    "works": [
+      "Daredevil"
+    ],
+    "prompt": "En «Daredevil», ¿cómo se llama el bufete que abren Matt Murdock y su amigo?",
+    "options": [
+      "Nelson y Murdock",
+      "Murdock y Page",
+      "Hogarth y asociados",
+      "Fisk y Nelson"
+    ],
+    "answer": "Nelson y Murdock",
+    "explanation": "Foggy Nelson es su socio.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Daredevil_(TV_series)"
+  },
+  {
+    "id": "h-daredevil-hell-s-kitchen",
+    "works": [
+      "Daredevil"
+    ],
+    "prompt": "En «Daredevil», ¿en qué barrio de Nueva York actúa Daredevil?",
+    "options": [
+      "Hell's Kitchen",
+      "Harlem",
+      "Queens",
+      "Brooklyn"
+    ],
+    "answer": "Hell's Kitchen",
+    "explanation": "Es su barrio de toda la vida.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Daredevil_(TV_series)"
+  },
+  {
+    "id": "h-daredevil-karen-page",
+    "works": [
+      "Daredevil"
+    ],
+    "prompt": "En «Daredevil», ¿qué periodista empieza como clienta del bufete?",
+    "options": [
+      "Karen Page",
+      "Trish Walker",
+      "Claire Temple",
+      "Betty Brant"
+    ],
+    "answer": "Karen Page",
+    "explanation": "Matt y Foggy la defienden en el primer episodio.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Daredevil_(TV_series)"
+  },
+  {
+    "id": "h-jessica-jones-obligar-a-obedecer-sus-o",
+    "works": [
+      "Jessica Jones"
+    ],
+    "prompt": "En «Jessica Jones», ¿qué poder hace tan peligroso a Kilgrave?",
+    "options": [
+      "Obligar a obedecer sus órdenes",
+      "Leer el pensamiento",
+      "Cambiar de rostro",
+      "Borrar recuerdos con la mirada"
+    ],
+    "answer": "Obligar a obedecer sus órdenes",
+    "explanation": "Nadie puede negarse a lo que dice.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Jessica_Jones_(TV_series)"
+  },
+  {
+    "id": "h-jessica-jones-como-detective-privada",
+    "works": [
+      "Jessica Jones"
+    ],
+    "prompt": "En «Jessica Jones», ¿cómo se gana la vida Jessica?",
+    "options": [
+      "Como detective privada",
+      "Como abogada",
+      "Como camarera",
+      "Como periodista de radio"
+    ],
+    "answer": "Como detective privada",
+    "explanation": "Dirige Alias Investigations.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Jessica_Jones_(TV_series)"
+  },
+  {
+    "id": "h-luke-cage-harlem",
+    "works": [
+      "Luke Cage"
+    ],
+    "prompt": "En «Luke Cage», ¿qué barrio protege Luke Cage?",
+    "options": [
+      "Harlem",
+      "Hell's Kitchen",
+      "Queens",
+      "El Bronx"
+    ],
+    "answer": "Harlem",
+    "explanation": "La serie transcurre en Harlem.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Luke_Cage_(TV_series)"
+  },
+  {
+    "id": "h-luke-cage-cottonmouth",
+    "works": [
+      "Luke Cage"
+    ],
+    "prompt": "En «Luke Cage», ¿quién es el primer gran villano, dueño del club Harlem's Paradise?",
+    "options": [
+      "Cottonmouth",
+      "Diamondback",
+      "Bushmaster",
+      "Kingpin"
+    ],
+    "answer": "Cottonmouth",
+    "explanation": "Cornell Stokes dirige el club.",
+    "reasoning": true,
+    "tier": 3,
+    "source": "https://en.wikipedia.org/wiki/Luke_Cage_(TV_series)"
+  },
+  {
+    "id": "h-iron-fist-k-un-lun",
+    "works": [
+      "Iron Fist"
+    ],
+    "prompt": "En «Iron Fist», ¿en qué ciudad mística se entrenó Danny Rand?",
+    "options": [
+      "K'un-Lun",
+      "Ta Lo",
+      "Kamar-Taj",
+      "Talokan"
+    ],
+    "answer": "K'un-Lun",
+    "explanation": "Vuelve a Nueva York tras quince años.",
+    "reasoning": true,
+    "tier": 2,
+    "source": "https://en.wikipedia.org/wiki/Iron_Fist_(TV_series)"
   }
 ]

@@ -102,6 +102,7 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     for (let pass = 0; pass < 2; pass++) await db.exec(await readFile(new URL('../supabase/migrations/202612180036_profile_characters.sql', import.meta.url), 'utf8'))
     assert.equal((await sql('select count(*)::int as total from marvelleague.profile_characters'))[0].total, 156)
     assert.match((await sql("select prosrc from pg_proc where proname = 'ml_player_summary'"))[0].prosrc, /favoriteCharacter/)
+    for (let pass = 0; pass < 2; pass++) await db.exec(await readFile(new URL('../supabase/migrations/202612180037_new_character_questions.sql', import.meta.url), 'utf8'))
     const practiceBank = JSON.parse(await readFile(new URL('../src/content/quiz.json', import.meta.url),'utf8'))
     const dailyBank = await sql('select item from marvelleague.narrative_quiz_bank order by id')
     assert.deepEqual(dailyBank.map(row => row.item),practiceBank.sort((a,b) => a.id.localeCompare(b.id)))
