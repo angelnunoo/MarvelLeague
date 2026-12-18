@@ -293,7 +293,7 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 ## 18/12/2026 — Fases 4 a 6, opciones de la misma película y enlaces sin sesión de Vercel
 
 - Universo y los juegos de práctica usan las seis fases.
-- Las opciones falsas de reparto, citas y alineaciones salen de la película de la pregunta. Migración 038 (reparto diario) probada en local y **pendiente de aplicar en remoto**. Código sin publicar.
+- Las opciones falsas de reparto, citas y alineaciones salen de la película de la pregunta. Migración 038 (reparto diario) aplicada en remoto (268 filas, RLS activo, mode_pool actualizado) y código publicado; la web sirve el nuevo paquete.
 - Ejecutado: ESLint, build, Vitest, test:db y Playwright 76/76.
 - Vercel: protección de despliegues desactivada en marvelleague-app; las cuatro direcciones responden 200 sin sesión.
 - Queda `scripts/_cov.mjs`, archivo temporal sin usar y fuera de Git, para borrar a mano.
