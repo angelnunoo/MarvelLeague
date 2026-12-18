@@ -244,7 +244,7 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - La práctica arranca con la partida del día (cambia a medianoche de Madrid); «Volver a jugar» genera una extra. El reto puntuado y las salas siguen en servidor y son iguales para todos.
 - Comprobado en marvelleague-dev (solo lectura): 3 tareas pg_cron activas, 0 fallos, retos y Guesser preparados hasta el 25 de diciembre.
 - Rediseño: capa `vivid.css`, inicio con acceso a Mis películas y carrusel de personajes, minijuegos agrupados por género.
-- Verificado en local: ESLint y build correctos, 8/8 Vitest, integración PostgreSQL local 1/1, 74/74 Playwright. Sin publicar.
+- Verificado en local: ESLint y build correctos, 8/8 Vitest, integración PostgreSQL local 1/1, 74/74 Playwright.
 
 ## Preguntas, respuestas y aviso de resultado · 18 de diciembre
 
@@ -252,4 +252,9 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - Corregido: la frase «inevitable» es de Endgame; en «¿quién falta?» de Wakanda ya no salen como opción falsa otros defensores; «¿en qué título salen ambos?» excluye películas donde también aparecen; sucesos con sujeto y «Orgocorp»; fichas de apariciones y equipo ampliadas; Grid no cuenta como «no humano» a quien no tiene especie registrada.
 - Aviso de acierto o fallo grande, en verde o rojo, en todos los minijuegos.
 - Revisión hecha a mano; no garantiza que no quede ningún error. El banco del reto diario en el servidor no se ha cambiado (requiere una migración nueva).
-- Verificado en local: ESLint, build, 8/8 Vitest, integración PostgreSQL local 1/1, 74/74 Playwright. Sin publicar.
+- Verificado en local: ESLint, build, 8/8 Vitest, integración PostgreSQL local 1/1, 74/74 Playwright.
+
+## Fotos de personajes · 18 de diciembre
+
+- 81 fotos aportadas por el usuario, recortadas a 400×400 en `public/personajes/`; se usan en retratos y portadas. Se retiran los créditos de Wikimedia de Universo.
+- Verificado en local: ESLint, build, 8/8 Vitest y 74/74 Playwright.

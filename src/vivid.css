@@ -63,3 +63,7 @@ main>h1{margin-bottom:16px}
   @keyframes verdict-shake{0%{opacity:0;transform:scale(.85)}30%{transform:translateX(-10px)}55%{transform:translateX(8px)}80%{transform:translateX(-4px)}}
 }
 .game-panel p.verdict,p.verdict{background:none;border:0;padding:0;margin:0;box-shadow:none}
+
+/* Fotos de personajes: mismo encuadre en toda la página. */
+.art img{object-position:center}
+.art-poster strong{z-index:3;left:0;right:0;bottom:0;padding:34px 8px 10px;text-align:center;background:linear-gradient(transparent,#000d 55%)}

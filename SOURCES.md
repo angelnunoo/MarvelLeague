@@ -34,3 +34,7 @@ Revisión de la ampliación del catálogo el 11 de diciembre de 2026. Las migrac
 ## Ilustraciones de personajes
 
 `src/avatars.ts` contiene dibujos originales generados con formas SVG para este proyecto; no copian arte oficial ni usan imágenes externas.
+
+## Fotos de personajes
+
+`public/personajes/` contiene 81 imágenes aportadas por el propietario del proyecto, recortadas a 400×400. Parecen material promocional y fotogramas de las películas: su origen y licencia no están verificados. Sustituyen a las fotos de Wikimedia Commons de `src/content/art.json`, que ya no se muestran.
