@@ -1,482 +1,206 @@
 {
  "iron-man": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/RobertDowneyJr-byPhilipRomano7_%28cropped%29.jpg/330px-RobertDowneyJr-byPhilipRomano7_%28cropped%29.jpg",
-  "author": "PhilipRomano",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:RobertDowneyJr-byPhilipRomano7_(cropped).jpg"
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Ironman%2C_batman_displays_%2814236186194%29.jpg/330px-Ironman%2C_batman_displays_%2814236186194%29.jpg",
+  "author": "RyC - Behind The Lens from San Francisco, United States of America",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ironman,_batman_displays_(14236186194).jpg"
  },
  "hulk": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Ed_Norton_and_Shauna_Robertson_TIFF_2025_%28cropped%29.jpg/330px-Ed_Norton_and_Shauna_Robertson_TIFF_2025_%28cropped%29.jpg",
-  "author": "Max Surprenant",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Ed_Norton_and_Shauna_Robertson_TIFF_2025_(cropped).jpg"
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Denis_Bourez_-_Madame_Tussauds%2C_London_%288747024027%29.jpg/330px-Denis_Bourez_-_Madame_Tussauds%2C_London_%288747024027%29.jpg",
+  "author": "Denis Bourez from France",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Denis_Bourez_-_Madame_Tussauds,_London_(8747024027).jpg"
  },
  "black-widow": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Scarlett_Johansson-8588.jpg/330px-Scarlett_Johansson-8588.jpg",
-  "author": "Harald Krichel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Scarlett_Johansson-8588.jpg"
- },
- "thor": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Chris_Hemsworth_-_Crime_101.jpg/330px-Chris_Hemsworth_-_Crime_101.jpg",
-  "author": "Kevin Paul",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Chris_Hemsworth_-_Crime_101.jpg"
- },
- "loki": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Tom_Hiddleston_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-Tom_Hiddleston_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg",
-  "author": "Kevin Payravi",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Tom_Hiddleston_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg"
- },
- "hawkeye": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Jeremy_Renner_at_TIFF_2025_%28cropped%29.jpg/330px-Jeremy_Renner_at_TIFF_2025_%28cropped%29.jpg",
-  "author": "Max Surprenant",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Jeremy_Renner_at_TIFF_2025_(cropped).jpg"
- },
- "nick-fury": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/SamuelLJackson.jpg/330px-SamuelLJackson.jpg",
-  "author": "Philip Romano",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:SamuelLJackson.jpg"
- },
- "star-lord": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_%283x4_cropped%29.jpg/330px-Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_%283x4_cropped%29.jpg",
-  "author": "Dick Thomas Johnson from Tokyo, Japan",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_(3x4_cropped).jpg"
- },
- "gamora": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Zoe_Salda%C3%B1a_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-Zoe_Salda%C3%B1a_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg",
-  "author": "Kevin Payravi",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Zoe_Salda%C3%B1a_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg"
- },
- "rocket": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Bradley_Cooper_Is_This_Thing_On-41_%28cropped%29.jpg/330px-Bradley_Cooper_Is_This_Thing_On-41_%28cropped%29.jpg",
-  "author": "Bryan Berlin",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Bradley_Cooper_Is_This_Thing_On-41_(cropped).jpg"
- },
- "groot": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Vin_Diesel_by_Gage_Skidmore_2.jpg/330px-Vin_Diesel_by_Gage_Skidmore_2.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Vin_Diesel_by_Gage_Skidmore_2.jpg"
- },
- "drax": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Dave_Bautista_Photo_Op_GalaxyCon_Minneapolis_2019.jpg/330px-Dave_Bautista_Photo_Op_GalaxyCon_Minneapolis_2019.jpg",
-  "author": "Super Festivals",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Dave_Bautista_Photo_Op_GalaxyCon_Minneapolis_2019.jpg"
- },
- "doctor-strange": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Benedict_Cumberbatch-67555.jpg/330px-Benedict_Cumberbatch-67555.jpg",
-  "author": "Harald Krichel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Benedict_Cumberbatch-67555.jpg"
- },
- "black-panther": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Chadwick_Boseman_by_Gage_Skidmore_July_2017_%28cropped%29.jpg/330px-Chadwick_Boseman_by_Gage_Skidmore_July_2017_%28cropped%29.jpg",
-  "author": "Gage Skidmore",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Cosplay_of_Black_Widow_at_Brussels_Comic_Con_2019_%2832358605207%29.jpg/330px-Cosplay_of_Black_Widow_at_Brussels_Comic_Con_2019_%2832358605207%29.jpg",
+  "author": "Miguel Discart",
   "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Chadwick_Boseman_by_Gage_Skidmore_July_2017_(cropped).jpg"
- },
- "spider-man": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/TomHolland-byPhilipRomano.jpg/330px-TomHolland-byPhilipRomano.jpg",
-  "author": "PhilipRomano",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:TomHolland-byPhilipRomano.jpg"
- },
- "captain-marvel": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Brie_Larson_at_29th_Critics%27_Choice_Awards_%28brightened%29.jpg/330px-Brie_Larson_at_29th_Critics%27_Choice_Awards_%28brightened%29.jpg",
-  "author": "The CW Network",
-  "license": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Brie_Larson_at_29th_Critics%27_Choice_Awards_(brightened).jpg"
- },
- "kate-bishop": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Hailee_Steinfeld_by_Gage_Skidmore.jpg/330px-Hailee_Steinfeld_by_Gage_Skidmore.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Hailee_Steinfeld_by_Gage_Skidmore.jpg"
- },
- "ms-marvel": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Iman_Vellani_2022_%282%29.png/330px-Iman_Vellani_2022_%282%29.png",
-  "author": "VOA Urdu",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Iman_Vellani_2022_(2).png"
- },
- "moon-knight": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Oscar_Isaac_at_82nd_Venice_International_Film_Festival-1_%28cropped%29.jpg/330px-Oscar_Isaac_at_82nd_Venice_International_Film_Festival-1_%28cropped%29.jpg",
-  "author": "LucaFazPhoto",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Oscar_Isaac_at_82nd_Venice_International_Film_Festival-1_(cropped).jpg"
- },
- "war-machine": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Terrence_Howard_-_Monte-Carlo.jpg/330px-Terrence_Howard_-_Monte-Carlo.jpg",
-  "author": "Frantogian",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Terrence_Howard_-_Monte-Carlo.jpg"
- },
- "pepper-potts": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Gwyneth_Paltrow_-_Marty_Supreme.jpg/330px-Gwyneth_Paltrow_-_Marty_Supreme.jpg",
-  "author": "Kevin Paul",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Gwyneth_Paltrow_-_Marty_Supreme.jpg"
- },
- "obadiah-stane": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Jeff_Bridges_by_Gage_Skidmore_4.jpg/330px-Jeff_Bridges_by_Gage_Skidmore_4.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Jeff_Bridges_by_Gage_Skidmore_4.jpg"
- },
- "phil-coulson": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ClarkGregg-byPhilipRomano.jpg/330px-ClarkGregg-byPhilipRomano.jpg",
-  "author": "PhilipRomano",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:ClarkGregg-byPhilipRomano.jpg"
- },
- "whiplash": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mickey_Rourke_10_December_2010_%28cropped%29.jpeg/330px-Mickey_Rourke_10_December_2010_%28cropped%29.jpeg",
-  "author": "Premier.gov.ru",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Mickey_Rourke_10_December_2010_(cropped).jpeg"
- },
- "red-skull": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Hugo_Weaving_2014.jpg/330px-Hugo_Weaving_2014.jpg",
-  "author": "Siebbi",
-  "license": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Hugo_Weaving_2014.jpg"
- },
- "winter-soldier": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Sebastian_Stan-64526.jpg/330px-Sebastian_Stan-64526.jpg",
-  "author": "Harald Krichel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Sebastian_Stan-64526.jpg"
- },
- "peggy-carter": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Hayley_Atwell_2025_%28crop%29.jpg/330px-Hayley_Atwell_2025_%28crop%29.jpg",
-  "author": "Harald Krichel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Hayley_Atwell_2025_(crop).jpg"
- },
- "odin": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Anthony_Hopkins_Red_Sea_Festival_2025_Portrait_%28cropped%29.jpg/330px-Anthony_Hopkins_Red_Sea_Festival_2025_Portrait_%28cropped%29.jpg",
-  "author": "Omar David Sandoval Sida",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Anthony_Hopkins_Red_Sea_Festival_2025_Portrait_(cropped).jpg"
- },
- "heimdall": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Idris_Elba_A_House_of_Dynamite-21_%28cropped%29.jpg/330px-Idris_Elba_A_House_of_Dynamite-21_%28cropped%29.jpg",
-  "author": "Bryan Berlin",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Idris_Elba_A_House_of_Dynamite-21_(cropped).jpg"
- },
- "aldrich-killian": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Guy_Pearce_at_the_83rd_Venice_FILM_festival-22-2.jpg/330px-Guy_Pearce_at_the_83rd_Venice_FILM_festival-22-2.jpg",
-  "author": "LucaFazPhoto",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Guy_Pearce_at_the_83rd_Venice_FILM_festival-22-2.jpg"
- },
- "malekith": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Christopher_Eccleston_Photo_Op_GalaxyCon_Louisville_2019.jpg/330px-Christopher_Eccleston_Photo_Op_GalaxyCon_Louisville_2019.jpg",
-  "author": "Super Festivals",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Christopher_Eccleston_Photo_Op_GalaxyCon_Louisville_2019.jpg"
- },
- "falcon": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Anthony_Mackie_on_the_Green_Carpet_at_the_2025_Zurich_Film_Festival_03_%28cropped%29.jpg/330px-Anthony_Mackie_on_the_Green_Carpet_at_the_2025_Zurich_Film_Festival_03_%28cropped%29.jpg",
-  "author": "Quejaytee",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Anthony_Mackie_on_the_Green_Carpet_at_the_2025_Zurich_Film_Festival_03_(cropped).jpg"
- },
- "sharon-carter": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Emily_VanCamp_at_Televerse_2026.jpg/330px-Emily_VanCamp_at_Televerse_2026.jpg",
-  "author": "Kevin Paul",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Emily_VanCamp_at_Televerse_2026.jpg"
- },
- "nebula": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Karen_Gillan_Photo_Op_GalaxyCon_Des_Moines_2025_%28cropped%29.jpg/330px-Karen_Gillan_Photo_Op_GalaxyCon_Des_Moines_2025_%28cropped%29.jpg",
-  "author": "Super Festivals",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Karen_Gillan_Photo_Op_GalaxyCon_Des_Moines_2025_(cropped).jpg"
- },
- "ronan": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Lee_Pace_at_Foundations_Season_3_press_day.jpg/330px-Lee_Pace_at_Foundations_Season_3_press_day.jpg",
-  "author": "Amy Martin Photography",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Lee_Pace_at_Foundations_Season_3_press_day.jpg"
- },
- "yondu": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Michael_Rooker_Photo_Op_GalaxyCon_Raleigh_2025.jpg/330px-Michael_Rooker_Photo_Op_GalaxyCon_Raleigh_2025.jpg",
-  "author": "Super Festivals",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Michael_Rooker_Photo_Op_GalaxyCon_Raleigh_2025.jpg"
- },
- "ultron": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/James_Spader_by_Gage_Skidmore.jpg/330px-James_Spader_by_Gage_Skidmore.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:James_Spader_by_Gage_Skidmore.jpg"
- },
- "vision": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/PaulBettany-byPhilipRomano.jpg/330px-PaulBettany-byPhilipRomano.jpg",
-  "author": "PhilipRomano",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:PaulBettany-byPhilipRomano.jpg"
- },
- "ant-man": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Paul_Rudd_at_the_2026_New_York_Film_Festival-003.jpg/330px-Paul_Rudd_at_the_2026_New_York_Film_Festival-003.jpg",
-  "author": "Bryan Berlin",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Paul_Rudd_at_the_2026_New_York_Film_Festival-003.jpg"
- },
- "hank-pym": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/59th_Karlovy_Vary_International_Film_Festival%2C_Michael_Douglas_09%28cropped%29.jpg/330px-59th_Karlovy_Vary_International_Film_Festival%2C_Michael_Douglas_09%28cropped%29.jpg",
-  "author": "User:Janbery",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:59th_Karlovy_Vary_International_Film_Festival,_Michael_Douglas_09(cropped).jpg"
- },
- "wasp": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Evangeline_Lilly_%2853390939662%29.jpg/330px-Evangeline_Lilly_%2853390939662%29.jpg",
-  "author": "Super Festivals from Ft. Lauderdale, USA",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Evangeline_Lilly_(53390939662).jpg"
- },
- "yellowjacket": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Corey_Stoll_by_Gage_Skidmore.jpg/330px-Corey_Stoll_by_Gage_Skidmore.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Corey_Stoll_by_Gage_Skidmore.jpg"
- },
- "zemo": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/MJK_68238_Daniel_Br%C3%BChl_%28Berlinale_2020%29.jpg/330px-MJK_68238_Daniel_Br%C3%BChl_%28Berlinale_2020%29.jpg",
-  "author": "Martin Kraft",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:MJK_68238_Daniel_Br%C3%BChl_(Berlinale_2020).jpg"
- },
- "wong": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Benedict_Wong_2023_by_Peter_Guenzel_02.jpg/330px-Benedict_Wong_2023_by_Peter_Guenzel_02.jpg",
-  "author": "Peter Guenzel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Benedict_Wong_2023_by_Peter_Guenzel_02.jpg"
- },
- "ancient-one": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Tilda_Swinton_at_Berlinale_2025-2.jpg/330px-Tilda_Swinton_at_Berlinale_2025-2.jpg",
-  "author": "Elena Ternovaja",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Tilda_Swinton_at_Berlinale_2025-2.jpg"
- },
- "mordo": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Chiwetel_Ejiofor_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-Chiwetel_Ejiofor_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg",
-  "author": "Kevin Payravi",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Chiwetel_Ejiofor_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg"
- },
- "kaecilius": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mads_Mikkelsen_at_82nd_Venice_International_Film_Festival_%28cropped2%29.jpg/330px-Mads_Mikkelsen_at_82nd_Venice_International_Film_Festival_%28cropped2%29.jpg",
-  "author": "LucaFazPhoto",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Mads_Mikkelsen_at_82nd_Venice_International_Film_Festival_(cropped2).jpg"
- },
- "mantis": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Pom_Klementieff_at_the_2025_Cannes_Film_Festival_02.jpg/330px-Pom_Klementieff_at_the_2025_Cannes_Film_Festival_02.jpg",
-  "author": "Gabriel Hutchinson",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Pom_Klementieff_at_the_2025_Cannes_Film_Festival_02.jpg"
- },
- "ego": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Kurt_Russell_by_Gage_Skidmore_2.jpg/330px-Kurt_Russell_by_Gage_Skidmore_2.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Kurt_Russell_by_Gage_Skidmore_2.jpg"
- },
- "vulture": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Michael_Keaton-63916_%28cropped%29.jpg/330px-Michael_Keaton-63916_%28cropped%29.jpg",
-  "author": "Harald Krichel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Michael_Keaton-63916_(cropped).jpg"
- },
- "mj": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Zendaya-byPhilipRomano.jpg/330px-Zendaya-byPhilipRomano.jpg",
-  "author": "PhilipRomano",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Zendaya-byPhilipRomano.jpg"
- },
- "ned-leeds": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Jacob_Batalon_%2828035642754%29_%28cropped%29.jpg/330px-Jacob_Batalon_%2828035642754%29_%28cropped%29.jpg",
-  "author": "Gage Skidmore from Peoria, AZ, United States of America",
-  "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Jacob_Batalon_(28035642754)_(cropped).jpg"
- },
- "hela": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Cate_Blanchett-63298_%28cropped_2%29.jpg/330px-Cate_Blanchett-63298_%28cropped_2%29.jpg",
-  "author": "Harald Krichel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Cate_Blanchett-63298_(cropped_2).jpg"
- },
- "valkyrie": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/TessaThompson-byPhilipRomano.jpg/330px-TessaThompson-byPhilipRomano.jpg",
-  "author": "PhilipRomanoPhoto",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:TessaThompson-byPhilipRomano.jpg"
- },
- "korg": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Taika_Waititi_at_Venice_Film_Festival_2026-4.jpg/330px-Taika_Waititi_at_Venice_Film_Festival_2026-4.jpg",
-  "author": "CaseyJNewell",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Taika_Waititi_at_Venice_Film_Festival_2026-4.jpg"
- },
- "grandmaster": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Jeff_Goldblum_by_Gage_Skidmore_3.jpg/330px-Jeff_Goldblum_by_Gage_Skidmore_3.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Jeff_Goldblum_by_Gage_Skidmore_3.jpg"
- },
- "shuri": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Letitia_Wright_at_2025_SXSW_London_%28cropped%29.jpg/330px-Letitia_Wright_at_2025_SXSW_London_%28cropped%29.jpg",
-  "author": "Duk3L1xon",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Letitia_Wright_at_2025_SXSW_London_(cropped).jpg"
- },
- "okoye": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Danai_Gurira_2024_%28cropped%29.jpg/330px-Danai_Gurira_2024_%28cropped%29.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Danai_Gurira_2024_(cropped).jpg"
- },
- "nakia": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/LupitaNyongo-byPhilipRomano3.jpg/330px-LupitaNyongo-byPhilipRomano3.jpg",
-  "author": "PhilipRomano",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:LupitaNyongo-byPhilipRomano3.jpg"
- },
- "killmonger": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Michael_B_Jordan_-_Sinners_%28cropped%29.jpg/330px-Michael_B_Jordan_-_Sinners_%28cropped%29.jpg",
-  "author": "Kevin Paul",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Michael_B_Jordan_-_Sinners_(cropped).jpg"
- },
- "mbaku": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Winston_duke_%2849562238976%29.jpg/330px-Winston_duke_%2849562238976%29.jpg",
-  "author": "Zach Catanzareti Photo",
-  "license": "CC BY 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Winston_duke_(49562238976).jpg"
- },
- "ulysses-klaue": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Andy_Serkis_at_MEGACON_Orlando_2025.png/330px-Andy_Serkis_at_MEGACON_Orlando_2025.png",
-  "author": "Fandomuniverse",
-  "license": "CC0",
-  "source": "https://commons.wikimedia.org/wiki/File:Andy_Serkis_at_MEGACON_Orlando_2025.png"
- },
- "ghost": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Hannah_John-Kamen_Ant-Man_%26_The_Wasp_premiere.jpg/330px-Hannah_John-Kamen_Ant-Man_%26_The_Wasp_premiere.jpg",
-  "author": "joyparris",
-  "license": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Hannah_John-Kamen_Ant-Man_%26_The_Wasp_premiere.jpg"
- },
- "yon-rogg": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Jude_Law-7806_%28cropped%29.jpg/330px-Jude_Law-7806_%28cropped%29.jpg",
-  "author": "Harald Krichel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Jude_Law-7806_(cropped).jpg"
- },
- "mysterio": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Jake_Gyllenhaal_2019_by_Glenn_Francis.jpg/330px-Jake_Gyllenhaal_2019_by_Glenn_Francis.jpg",
-  "author": "Toglenn",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Jake_Gyllenhaal_2019_by_Glenn_Francis.jpg"
- },
- "yelena": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Florence_Pugh_2026.jpg/330px-Florence_Pugh_2026.jpg",
-  "author": "Marlene Landu",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Florence_Pugh_2026.jpg"
- },
- "red-guardian": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/David_Harbour_2025.jpg/330px-David_Harbour_2025.jpg",
-  "author": "PelucheEn ElEstuche",
-  "license": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:David_Harbour_2025.jpg"
- },
- "taskmaster": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Olga-Kurylenko.jpg/330px-Olga-Kurylenko.jpg",
-  "author": "Gilzetbase",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Olga-Kurylenko.jpg"
- },
- "shang-chi": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Simu_Liu_by_Gage_Skidmore_2.jpg/330px-Simu_Liu_by_Gage_Skidmore_2.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Simu_Liu_by_Gage_Skidmore_2.jpg"
- },
- "katy": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Awkwafina_by_Gage_Skidmore.jpg/330px-Awkwafina_by_Gage_Skidmore.jpg",
-  "author": "Gage Skidmore",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Awkwafina_by_Gage_Skidmore.jpg"
- },
- "sersi": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Gemma_Chan_at_the_2026_Berlin_International_Film_Festival-69949_%28cropped%29.jpg/330px-Gemma_Chan_at_the_2026_Berlin_International_Film_Festival-69949_%28cropped%29.jpg",
-  "author": "Harald Krichel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Gemma_Chan_at_the_2026_Berlin_International_Film_Festival-69949_(cropped).jpg"
- },
- "ikaris": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Richard_Madden_%2848462874707%29_%28cropped%29.jpg/330px-Richard_Madden_%2848462874707%29_%28cropped%29.jpg",
-  "author": "Gage Skidmore from Peoria, AZ, United States of America",
-  "license": "CC BY-SA 2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Richard_Madden_(48462874707)_(cropped).jpg"
- },
- "thena": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Angelina_Jolie-643531_%28cropped%29.jpg/330px-Angelina_Jolie-643531_%28cropped%29.jpg",
-  "author": "Harald Krichel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Angelina_Jolie-643531_(cropped).jpg"
- },
- "namor": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Tenoch_Huerta_2024.jpg/330px-Tenoch_Huerta_2024.jpg",
-  "author": "Kevin Payravi",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Tenoch_Huerta_2024.jpg"
- },
- "ironheart": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/DominiqueThorn-byPhilipRomano.jpg/330px-DominiqueThorn-byPhilipRomano.jpg",
-  "author": "PhilipRomanoPhoto",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:DominiqueThorn-byPhilipRomano.jpg"
- },
- "america-chavez": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Xochitl_Gomez_%282022%29.jpg/330px-Xochitl_Gomez_%282022%29.jpg",
-  "author": "4DX",
-  "license": "CC BY 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Xochitl_Gomez_(2022).jpg"
- },
- "gorr": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Christian_Bale-7837.jpg/330px-Christian_Bale-7837.jpg",
-  "author": "Harald Krichel",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Christian_Bale-7837.jpg"
- },
- "adam-warlock": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Will_Poulter_Sundance_2026_%28cropped2%29.jpg/330px-Will_Poulter_Sundance_2026_%28cropped2%29.jpg",
-  "author": "Janeirohy",
-  "license": "CC BY 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Will_Poulter_Sundance_2026_(cropped2).jpg"
- },
- "high-evolutionary": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Chukwudi_Iwuji_2022.jpg/330px-Chukwudi_Iwuji_2022.jpg",
-  "author": "Chettingbo",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Chukwudi_Iwuji_2022.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Black_Widow_at_Brussels_Comic_Con_2019_(32358605207).jpg"
  },
  "captain-america": {
-  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Chris_Evans_in_2019.jpg/330px-Chris_Evans_in_2019.jpg",
-  "author": "United States House of Representatives - Office of Don Young",
-  "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Chris_Evans_in_2019.jpg"
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Captain_America_Cosplayer.jpg/330px-Captain_America_Cosplayer.jpg",
+  "author": "Chris Favero",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Captain_America_Cosplayer.jpg"
+ },
+ "thor": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Thor_et_Loky%2C_Marvel_Avengers_Campus%2C_Disney_Adventure_World%2C_Disneyland_Paris.jpg/330px-Thor_et_Loky%2C_Marvel_Avengers_Campus%2C_Disney_Adventure_World%2C_Disneyland_Paris.jpg",
+  "author": "Florent Abel",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Thor_et_Loky,_Marvel_Avengers_Campus,_Disney_Adventure_World,_Disneyland_Paris.jpg"
+ },
+ "loki": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Loki_cosplayer_%2812164622403%29.jpg/330px-Loki_cosplayer_%2812164622403%29.jpg",
+  "author": "Gage Skidmore from Peoria, AZ, United States of America",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Loki_cosplayer_(12164622403).jpg"
+ },
+ "hawkeye": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Cosplay_of_Classic_Hawkeye_at_MegaCon_2009.jpg/330px-Cosplay_of_Classic_Hawkeye_at_MegaCon_2009.jpg",
+  "author": "Dan Catchpole",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Classic_Hawkeye_at_MegaCon_2009.jpg"
+ },
+ "nick-fury": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Cosplay_of_Nick_Fury_from_the_Avengers_at_Japan_Expo_2022%2C_Day_3_%2852428411006%29.jpg/330px-Cosplay_of_Nick_Fury_from_the_Avengers_at_Japan_Expo_2022%2C_Day_3_%2852428411006%29.jpg",
+  "author": "Kiri Karma",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Nick_Fury_from_the_Avengers_at_Japan_Expo_2022,_Day_3_(52428411006).jpg"
+ },
+ "star-lord": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/RTX_2015_-_Star-Lord_cosplay_%2820445907645%29.jpg/330px-RTX_2015_-_Star-Lord_cosplay_%2820445907645%29.jpg",
+  "author": "Daniel Benavides from Austin, TX",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:RTX_2015_-_Star-Lord_cosplay_(20445907645).jpg"
+ },
+ "drax": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/SDCC_2015_-_Drax_the_Destroyer_%2818974525464%29.jpg/330px-SDCC_2015_-_Drax_the_Destroyer_%2818974525464%29.jpg",
+  "author": "Mooshuu from San Diego",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SDCC_2015_-_Drax_the_Destroyer_(18974525464).jpg"
+ },
+ "doctor-strange": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cosplay_of_Doctor_Strange_at_Brussels_Comic_Con_2019_%2840335647583%29.jpg/330px-Cosplay_of_Doctor_Strange_at_Brussels_Comic_Con_2019_%2840335647583%29.jpg",
+  "author": "Miguel Discart",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Doctor_Strange_at_Brussels_Comic_Con_2019_(40335647583).jpg"
+ },
+ "black-panther": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Cosplay_of_Black_Panther_at_Brussels_Comic_Con_2019_%2846581909864%29.jpg/330px-Cosplay_of_Black_Panther_at_Brussels_Comic_Con_2019_%2846581909864%29.jpg",
+  "author": "Miguel Discart",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Black_Panther_at_Brussels_Comic_Con_2019_(46581909864).jpg"
+ },
+ "spider-man": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Cosplay_of_Spider-Man_at_Brussels_Comic_Con_2019_%2840335908293%29.jpg/330px-Cosplay_of_Spider-Man_at_Brussels_Comic_Con_2019_%2840335908293%29.jpg",
+  "author": "Miguel Discart",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Spider-Man_at_Brussels_Comic_Con_2019_(40335908293).jpg"
+ },
+ "captain-marvel": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Cosplay_of_Captain_Marvel_at_Brussels_Comic_Con_2019_%2846385673495%29.jpg/330px-Cosplay_of_Captain_Marvel_at_Brussels_Comic_Con_2019_%2846385673495%29.jpg",
+  "author": "Miguel Discart",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Captain_Marvel_at_Brussels_Comic_Con_2019_(46385673495).jpg"
+ },
+ "kate-bishop": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/DragonCon_2011_-_Marvel_Photoshoot_Kate_Bishop_Cosplayer.jpg/330px-DragonCon_2011_-_Marvel_Photoshoot_Kate_Bishop_Cosplayer.jpg",
+  "author": "Kyle Nishioka",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:DragonCon_2011_-_Marvel_Photoshoot_Kate_Bishop_Cosplayer.jpg"
+ },
+ "moon-knight": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/SDCC_2017_-_Moon_Knight_Cosplay_%2836015059731%29.jpg/330px-SDCC_2017_-_Moon_Knight_Cosplay_%2836015059731%29.jpg",
+  "author": "William Tung from USA",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SDCC_2017_-_Moon_Knight_Cosplay_(36015059731).jpg"
+ },
+ "war-machine": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Cosplay_of_War_Machine_at_Japan_Expo_2016_%2828111856550%29.jpg/330px-Cosplay_of_War_Machine_at_Japan_Expo_2016_%2828111856550%29.jpg",
+  "author": "Miguel Discart",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_War_Machine_at_Japan_Expo_2016_(28111856550).jpg"
+ },
+ "whiplash": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Long_Beach_Comic_%26_Horror_Con_2011_-_female_Whiplash_%286301177905%29.jpg/330px-Long_Beach_Comic_%26_Horror_Con_2011_-_female_Whiplash_%286301177905%29.jpg",
+  "author": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Long_Beach_Comic_%26_Horror_Con_2011_-_female_Whiplash_(6301177905).jpg"
+ },
+ "red-skull": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Cosplay_of_the_Red_Skull_from_Captain_America_at_Japan_Expo_2016_%2828192305472%29.jpg/330px-Cosplay_of_the_Red_Skull_from_Captain_America_at_Japan_Expo_2016_%2828192305472%29.jpg",
+  "author": "Miguel Discart",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_the_Red_Skull_from_Captain_America_at_Japan_Expo_2016_(28192305472).jpg"
+ },
+ "peggy-carter": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/2014_Dragon_Con_Cosplay_-_Agent_Peggy_Carter_%2815120745681%29.jpg/330px-2014_Dragon_Con_Cosplay_-_Agent_Peggy_Carter_%2815120745681%29.jpg",
+  "author": "Amy from United States",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2014_Dragon_Con_Cosplay_-_Agent_Peggy_Carter_(15120745681).jpg"
+ },
+ "nebula": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Nebula_GOTG_Cosplay_at_Brussels_Comic_Con_2023-05-21.jpg/330px-Nebula_GOTG_Cosplay_at_Brussels_Comic_Con_2023-05-21.jpg",
+  "author": "Miguel Discart",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nebula_GOTG_Cosplay_at_Brussels_Comic_Con_2023-05-21.jpg"
+ },
+ "ronan": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/New_York_Comic_Con_2014_-_Ronan_the_Accuser_%2815499498096%29.jpg/330px-New_York_Comic_Con_2014_-_Ronan_the_Accuser_%2815499498096%29.jpg",
+  "author": "Richie S from Brooklyn, NY, United States",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:New_York_Comic_Con_2014_-_Ronan_the_Accuser_(15499498096).jpg"
+ },
+ "yondu": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Cosplay_of_Yondu_at_Brussels_Comic_Con_2019_%2833424521358%29.jpg/330px-Cosplay_of_Yondu_at_Brussels_Comic_Con_2019_%2833424521358%29.jpg",
+  "author": "Miguel Discart",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_of_Yondu_at_Brussels_Comic_Con_2019_(33424521358).jpg"
+ },
+ "ultron": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Cosplay_Ultron_Dragon_Con_2013.jpg/330px-Cosplay_Ultron_Dragon_Con_2013.jpg",
+  "author": "Pat Loika",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosplay_Ultron_Dragon_Con_2013.jpg"
+ },
+ "vision": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Dragon_Con_2015_-_Vision_%2821914705011%29_%28cropped%29.jpg/330px-Dragon_Con_2015_-_Vision_%2821914705011%29_%28cropped%29.jpg",
+  "author": "Terry Robinson",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dragon_Con_2015_-_Vision_(21914705011)_(cropped).jpg"
+ },
+ "yellowjacket": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/2015_Boston_Comic_Con_Cosplay_of_Marvel%27s_Yellowjacket.jpg/330px-2015_Boston_Comic_Con_Cosplay_of_Marvel%27s_Yellowjacket.jpg",
+  "author": "LostplanetKD73",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:2015_Boston_Comic_Con_Cosplay_of_Marvel%27s_Yellowjacket.jpg"
+ },
+ "zemo": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/C2E2_2015_-_Baron_Zemo_%2816683966284%29.jpg/330px-C2E2_2015_-_Baron_Zemo_%2816683966284%29.jpg",
+  "author": "GabboT",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:C2E2_2015_-_Baron_Zemo_(16683966284).jpg"
+ },
+ "ancient-one": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Playlab_Animation_Studio%2C_Inc._2026-05-24_Tatak_Pinoy_Proudly_Pilipino_03.jpg/330px-Playlab_Animation_Studio%2C_Inc._2026-05-24_Tatak_Pinoy_Proudly_Pilipino_03.jpg",
+  "author": "P1898",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Playlab_Animation_Studio,_Inc._2026-05-24_Tatak_Pinoy_Proudly_Pilipino_03.jpg"
+ },
+ "mantis": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/San_Diego_Comic-Con_2018_-_Mantis_cosplay.jpg/330px-San_Diego_Comic-Con_2018_-_Mantis_cosplay.jpg",
+  "author": "William Tung",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:San_Diego_Comic-Con_2018_-_Mantis_cosplay.jpg"
+ },
+ "vulture": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Vulture_Cosplay_at_the_2021_New_York_Comic_Con.jpg/330px-Vulture_Cosplay_at_the_2021_New_York_Comic_Con.jpg",
+  "author": "LostplanetKD73",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vulture_Cosplay_at_the_2021_New_York_Comic_Con.jpg"
+ },
+ "shuri": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/2018-03-17_17-28-13_ILCE-6500_DSC06409_DxO_%2841254063404%29.jpg/330px-2018-03-17_17-28-13_ILCE-6500_DSC06409_DxO_%2841254063404%29.jpg",
+  "author": "Miguel Discart",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2018-03-17_17-28-13_ILCE-6500_DSC06409_DxO_(41254063404).jpg"
+ },
+ "okoye": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/New_York_Comic_Con_2018_-_Okoye_cosplay_%2860484%29.jpg/330px-New_York_Comic_Con_2018_-_Okoye_cosplay_%2860484%29.jpg",
+  "author": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:New_York_Comic_Con_2018_-_Okoye_cosplay_(60484).jpg"
+ },
+ "mysterio": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/SDCC_2018_Cosplay_of_Mysterio.jpg/330px-SDCC_2018_Cosplay_of_Mysterio.jpg",
+  "author": "William Tung",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SDCC_2018_Cosplay_of_Mysterio.jpg"
+ },
+ "red-guardian": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Japan_Expo_2023_-_Red_Guardian_cosplay_%2853055915901%29.jpg/330px-Japan_Expo_2023_-_Red_Guardian_cosplay_%2853055915901%29.jpg",
+  "author": "Miguel Discart",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Japan_Expo_2023_-_Red_Guardian_cosplay_(53055915901).jpg"
  }
 }

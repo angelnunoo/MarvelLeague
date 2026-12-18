@@ -38,7 +38,7 @@ export function Universe() {
       <div><h2>{sheet.name}</h2><p>{sheet.alias} · Interpretado por {sheet.actor}</p>
         <p>{sheet.species} · {sheet.role} · Debut en {sheet.debut} ({sheet.year})</p>
         <p>Aparece en: {sheet.works.join(' · ')}</p>
-        {photoOf(sheet.id) && <small>Foto del intérprete: {photoOf(sheet.id)!.author} · <a href={photoOf(sheet.id)!.source} target="_blank" rel="noreferrer">{photoOf(sheet.id)!.license}</a></small>}
+        {photoOf(sheet.id) && <small>Foto de cosplay o figura: {photoOf(sheet.id)!.author} · <a href={photoOf(sheet.id)!.source} target="_blank" rel="noreferrer">{photoOf(sheet.id)!.license}</a></small>}
         <button onClick={() => setOpen(undefined)}>Cerrar ficha</button></div>
     </section>}
     <h2>Personajes · {shownCharacters.length}</h2>
@@ -48,9 +48,9 @@ export function Universe() {
     <h2>Películas y series · {shownWorks.length}</h2>
     <ul className="posters">{shownWorks.map(item => <li key={item.title}><Art title={item.title} />
       <small>{item.kind === 'film' ? 'Película' : 'Serie'} · Fase {item.phase}</small></li>)}</ul>
-    <details className="panel credits"><summary>Créditos de las fotos</summary>
-      <p>Fotos de los intérpretes publicadas en Wikimedia Commons con licencia libre. Los carteles y las imágenes de los personajes son arte original porque no hay licencia libre para el material oficial.</p>
-      <ul>{photoCredits().map(item => <li key={item.id}>{item.actor}: {item.author} · <a href={item.source} target="_blank" rel="noreferrer">{item.license}</a></li>)}</ul>
+    <details className="panel credits"><summary>Créditos de las imágenes</summary>
+      <p>Fotos de cosplay, figuras y trajes de cada personaje publicadas en Wikimedia Commons con licencia libre. No son imágenes oficiales. Los carteles y los personajes sin foto usan arte original.</p>
+      <ul>{photoCredits().map(item => <li key={item.id}>{item.name}: {item.author} · <a href={item.source} target="_blank" rel="noreferrer">{item.license}</a></li>)}</ul>
     </details>
     {!shownWorks.length && !shownCharacters.length && <p role="status">Nada coincide con la búsqueda y el filtro actual.</p>}
   </>

@@ -226,3 +226,8 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - Universo muestra la foto con su autor y licencia en cada ficha, y la lista completa en «Créditos de las fotos». Si una foto no carga, queda el retrato original con iniciales.
 - Películas y series siguen con carteles originales: no existen carteles oficiales con licencia libre. Origen y criterio en SOURCES.md.
 - ESLint, build, 8 Vitest y 72 Playwright pasan. Publicado en `main` a petición del propietario.
+
+## Alta sin correo e imágenes de personajes · 18 de diciembre de 2026
+
+- A petición del propietario se desactivó «Confirm email» en `marvelleague-dev` (`mailer_autoconfirm: true`, verificado en la API pública). El alta deja la sesión iniciada y guardada en el navegador. No se ha creado ninguna cuenta de prueba. La recuperación de contraseña sigue dependiendo del correo.
+- Las fotos de intérpretes se sustituyeron por 34 imágenes de los personajes (cosplay y figuras con licencia libre), revisadas una a una. Los 47 restantes usan iniciales; Commons respondió «demasiado ocupado» en parte de las búsquedas, así que no se agotaron todos.
