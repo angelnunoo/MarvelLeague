@@ -99,6 +99,9 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
       console.log(`Reto ampliado ${mode.game}: ${mode.distinct_days} días distintos de 365.`)
     }
     for (let pass = 0; pass < 2; pass++) await db.exec(await readFile(new URL('../supabase/migrations/202612180035_hard_questions.sql', import.meta.url), 'utf8'))
+    for (let pass = 0; pass < 2; pass++) await db.exec(await readFile(new URL('../supabase/migrations/202612180036_profile_characters.sql', import.meta.url), 'utf8'))
+    assert.equal((await sql('select count(*)::int as total from marvelleague.profile_characters'))[0].total, 156)
+    assert.match((await sql("select prosrc from pg_proc where proname = 'ml_player_summary'"))[0].prosrc, /favoriteCharacter/)
     const practiceBank = JSON.parse(await readFile(new URL('../src/content/quiz.json', import.meta.url),'utf8'))
     const dailyBank = await sql('select item from marvelleague.narrative_quiz_bank order by id')
     assert.deepEqual(dailyBank.map(row => row.item),practiceBank.sort((a,b) => a.id.localeCompare(b.id)))
@@ -198,7 +201,7 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     const [leader] = await sql('select * from public.ml_ranking()')
     assert.equal(leader.handle, 'Beta')
     assert.equal(Number(leader.points), 1000)
-    assert.deepEqual(await sql('select public.ml_player_summary() as summary'), [{ summary: { handle: 'Beta', points: 2000, completedToday: true, friends: 0 } }])
+    assert.deepEqual(await sql('select public.ml_player_summary() as summary'), [{ summary: { handle: 'Beta', displayName: 'Beta', favoriteCharacter: null, points: 2000, completedToday: true, friends: 0 } }])
     await assume(ids[0], 'aal2')
     const [{ secondToken }] = await sql('select public.ml_create_invite() as "secondToken"')
     await assume(ids[2])
@@ -504,7 +507,7 @@ test('PostgreSQL: roles, invitación, MFA, reto reproducible y puntuación únic
     const previous = await own()
     const customization = {
       handle: 'NovaBeta', display_name: 'Piloto Nova', bio: 'Mi equipo', avatar: 'shield', cover: 'cosmic',
-      accent: 'teal', avatar_image: null, cover_image: null, show_cover: false, favorite_character: 'thor', favorite_film: 'Thor',
+      accent: 'teal', avatar_image: null, cover_image: null, show_cover: false, favorite_character: 'thanos', favorite_film: 'Thor',
       favorite_series: 'Loki', favorite_games: ['quiz','guesser'],
       title_reward: 'first-game', frame_reward: 'first-game', badges: ['first-game'],
       share_with_friends: true, activity_friends: false, stats_friends: false, duels_friends: false,

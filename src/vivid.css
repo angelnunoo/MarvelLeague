@@ -101,3 +101,38 @@ main>h1{margin-bottom:16px}
 .team-tiles strong{display:flex;flex-direction:column;align-items:center;gap:6px}
 .team-tiles strong .art{width:64px;height:64px;border-radius:50%}
 .story h2{white-space:pre-line}
+
+/* Universo: fichas y carteles que se pueden tocar. */
+.portraits a,.posters a{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:center;text-align:center;color:inherit;text-decoration:none;font-size:.78rem;font-weight:700}
+.portraits a .art,.posters a .art{width:100%}
+.portraits a:hover .art,.posters a:hover .art{outline:3px solid var(--gold);outline-offset:-3px}
+.character-sheet{grid-template-columns:minmax(150px,280px) 1fr;align-items:start;padding:22px}
+.character-sheet h2{font-size:2.1rem;margin:0}
+.sheet-alias{color:var(--gold);font-weight:800;margin:4px 0 12px}
+.sheet-facts{display:flex;flex-wrap:wrap;gap:8px}
+.sheet-facts span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.8rem}
+.sheet-bio{font-size:1.05rem;line-height:1.65}
+.title-sheet{grid-template-columns:minmax(90px,150px) 1fr;align-items:start;padding:18px}
+@media(max-width:640px){.character-sheet{grid-template-columns:1fr}.character-sheet>.art{max-width:240px;justify-self:center}}
+
+/* Cabecera con nombre y favorito. */
+.identity .art{width:34px;height:34px;border:2px solid var(--gold);border-radius:50%}
+.identity-text{display:grid;line-height:1.2;text-align:left;max-width:150px}
+.identity-text>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.identity-text small{color:var(--gold);font-size:.7rem}
+/* Elegir personaje favorito viéndolo en grande. */
+.favorite-picker{border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0;scroll-margin-top:12px}
+.favorite-preview{display:grid;grid-template-columns:minmax(140px,240px) 1fr;gap:18px;align-items:start;margin-bottom:14px;scroll-margin-top:80px;padding:14px;border:2px solid var(--gold);border-radius:16px;background:#0f0b1c}
+.favorite-preview>.art{width:100%}
+.favorite-preview h4{font-size:1.6rem;margin:4px 0}
+.favorite-preview .identity{width:max-content;max-width:100%}
+.favorite-preview button{margin:6px 8px 0 0}
+.favorite-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;max-height:520px;overflow-y:auto;margin-top:10px;padding:4px}
+.favorite-grid button{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;justify-items:center;align-content:start;padding:8px;border:2px solid transparent;border-radius:14px;background:#ffffff0a;color:inherit;font-size:.78rem;font-weight:700;content-visibility:auto;contain-intrinsic-size:112px 140px}
+.favorite-grid button[hidden]{display:none}
+.favorite-grid button:hover,.favorite-grid button[aria-pressed=true]{border-color:var(--gold)}
+.favorite-grid .art{width:100%}
+@media(max-width:640px){.favorite-preview{grid-template-columns:1fr}.favorite-preview>.art{max-width:220px;justify-self:center}.identity-text{max-width:92px}}
+.universe-search label:not(.game-toggle){display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:12px}
+.universe-search input[type=search],.universe-search select{width:100%;min-width:0;max-width:100%}
+.universe-search input[type=search]{border:1px solid var(--line);border-radius:10px;background:#140f1f;color:inherit;padding:10px 12px}

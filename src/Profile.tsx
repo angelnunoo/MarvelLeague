@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { Moon, Shield, Sparkles, Zap } from 'lucide-react'
-import { characters, works } from './content/catalogue'
+import { works } from './content/catalogue'
+import { roster } from './content/roster'
+import { FavoritePicker } from './FavoritePicker'
 import { films } from './films'
 import { catalog, playable } from './catalog'
 import { Collection, type RewardsState } from './Rewards'
@@ -76,7 +78,7 @@ async function prepareImage(file: File, kind: 'avatarImage' | 'coverImage') {
   } finally { image.close() }
 }
 
-export function Profile({ handle, startEditing = false, onSaved }: { handle?: string; startEditing?: boolean; onSaved?: (handle: string) => void }) {
+export function Profile({ handle, startEditing = false, onSaved }: { handle?: string; startEditing?: boolean; onSaved?: (handle: string, name: string, favorite: string | null) => void }) {
   const [profile, setProfile] = useState<ProfileData>()
   const [draft, setDraft] = useState<Style>()
   const [section, setSection] = useState<Section>('summary')
@@ -161,7 +163,7 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
       setProfile(data)
       setDraft(undefined)
       setMessage('Perfil guardado.')
-      onSaved?.(data.handle)
+      onSaved?.(data.handle, data.displayName ?? data.handle, data.favoriteCharacter ?? null)
     } finally { saving.current = false; setPending(false) }
   }
 
@@ -187,7 +189,7 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
   const options = cosmeticChoices.filter(reward => rewards?.earned.includes(reward))
   const nextMilestone = rewards?.milestones?.filter(item => item.progress < item.goal)
     .sort((a, b) => b.progress / b.goal - a.progress / a.goal)[0]
-  const favouriteCharacter = characters.find(item => item.id === display.favoriteCharacter)
+  const favouriteCharacter = roster.find(item => item.id === display.favoriteCharacter)
   const busy = pending || preparingImage
 
   // Una foto de personaje o un cartel se guardan como cualquier imagen subida, ya reducidos.
@@ -201,7 +203,7 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
 
   function surprise() {
     const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)]
-    const hero = pick(characters)
+    const hero = pick(roster)
     setDraft(previous => previous && { ...previous, favoriteCharacter: hero.id, accent: pick(Object.keys(accents) as Style['accent'][]),
       cover: pick(Object.keys(covers) as Style['cover'][]), showCover: true, favoriteFilm: pick(filmChoices),
       favoriteSeries: pick(works.filter(item => item.kind === 'series')).title })
@@ -259,10 +261,10 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
     {draft && <form className="panel profile-form" onSubmit={submit}>
       <h3>Editar perfil</h3>
       <button type="button" className="secondary profile-span" disabled={busy} onClick={surprise}>🎲 Sorpréndeme con un estilo</button>
-      <details className="profile-span"><summary>Elegir un personaje como avatar</summary>
-        <div className="profile-picker">{characters.map(item => <button key={item.id} type="button" disabled={busy} aria-label={'Avatar de ' + item.name}
-          onClick={() => void pickImage(photoOf(item.id)!, 'avatarImage')}><Art id={item.id} title={item.name} shape="portrait" decorative /></button>)}</div>
-      </details>
+      <FavoritePicker name={draft.displayName.trim() || draft.handle} current={draft.favoriteCharacter} busy={busy} onChoose={(id, asAvatar) => {
+        change('favoriteCharacter', id)
+        if (id && asAvatar) void pickImage(photoOf(id)!, 'avatarImage')
+      }} />
       <details className="profile-span"><summary>Elegir un cartel como portada</summary>
         <div className="profile-picker posters-picker">{[...films.map(film => String(film[0])), ...works.map(item => item.title)].filter(posterOf).map(title =>
           <button key={title} type="button" disabled={busy} aria-label={'Portada de ' + title}
@@ -293,9 +295,6 @@ export function Profile({ handle, startEditing = false, onSaved }: { handle?: st
       }} /></label>{draft.coverImage && <button type="button" disabled={busy} onClick={() => change('coverImage',null)}>Quitar imagen de portada</button>}</div>
       <label>Color de acento<select value={draft.accent} onChange={event => change('accent',event.target.value as Style['accent'])}>
         {Object.entries(accentLabels).map(([id,label]) => <option value={id} key={id}>{label}</option>)}
-      </select></label>
-      <label>Personaje favorito<select value={draft.favoriteCharacter ?? ''} onChange={event => change('favoriteCharacter',event.target.value || null)}>
-        <option value="">Sin elegir</option>{characters.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
       </select></label>
       <label>Película favorita<select value={draft.favoriteFilm ?? ''} onChange={event => change('favoriteFilm',event.target.value || null)}>
         <option value="">Sin elegir</option>{filmChoices.map(title => <option key={title}>{title}</option>)}

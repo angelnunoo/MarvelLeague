@@ -45,3 +45,7 @@ Revisión de la ampliación del catálogo el 11 de diciembre de 2026. Las migrac
 
 ## Preguntas difíciles (18 de diciembre)
 - Redactadas para el proyecto. `scripts/add-hard-questions.mjs` exige que un término clave aparezca en el artículo de Wikipedia en inglés de la obra (URL guardada en cada pregunta). No revisa la respuesta completa.
+
+## Fichas de personajes (18 de diciembre)
+- Fotos nuevas: carpeta local aportada por la persona propietaria, recortadas a 400×400.
+- Intérpretes, biografías y apariciones de `src/content/roster.ts`: redactadas para el proyecto a partir de conocimiento general, sin verificación automática contra una fuente.

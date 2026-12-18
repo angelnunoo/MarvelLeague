@@ -278,3 +278,10 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - Nueva redacción de verdadero/falso, antes o después y reparto.
 - Migración 202612180035 aplicada en marvelleague-dev (333 preguntas, 210 nuevas); web publicada (dc7cb1b).
 - Ejecutado: ESLint, build, 8/8 Vitest, test:db 1/1. Playwright: 73/74 en la última pasada y las dos inestables, repetidas aparte.
+
+## 156 personajes, fichas y perfil · 18 de diciembre
+- 75 personajes nuevos con foto, intérprete, minibiografía y apariciones (Universo y favorito del perfil; los minijuegos siguen con 81).
+- Universo: ficha propia por personaje y «quién sale en» cada película o serie.
+- Logo y favicon nuevos, vista previa del favorito y cabecera con nombre y personaje.
+- Migración 202612180036 pendiente de aplicar en Supabase.
+- Ejecutado: ESLint, build, Vitest, test:db 1/1 y Playwright 76/76.

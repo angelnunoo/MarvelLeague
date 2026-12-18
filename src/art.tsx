@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Activity, BookOpen, Brain, Clapperboard, Clock3, Crosshair, Dices, Film, Flame, Grid2X2, Heart, Image, Layers, Link2, MapPin, MessageSquareQuote, Puzzle, Rocket, Search, Shield, Skull, Smile, Star, Swords, Timer, UsersRound, type LucideIcon } from 'lucide-react'
-import { characters } from './content/catalogue'
+import { roster } from './content/roster'
 import { avatarSvg } from './avatars'
 import { posterOf } from './content/posters'
 
-const idByName = new Map(characters.map(item => [item.name, item.id]))
-const known = new Set<string>(characters.map(item => item.id))
+const idByName = new Map(roster.map(item => [item.name, item.id]))
+const known = new Set<string>(roster.map(item => item.id))
 /** Foto de un personaje (por identificador o por nombre). Todas miden 400×400; ver SOURCES.md. */
 export const photoOf = (key: string): string | undefined => {
   const id = known.has(key) ? key : idByName.get(key)

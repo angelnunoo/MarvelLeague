@@ -24,6 +24,7 @@ import { MyFilms } from './MyFilms'
 import { savedWatched } from './SpoilerSettings'
 import { characters } from './content/catalogue'
 import { Today, gameName } from './Today'
+import { IdentityChip } from './IdentityChip'
 import { Universe } from './Universe'
 import { Art, gameLook } from './art'
 import { Profile } from './Profile'
@@ -134,6 +135,8 @@ function App() {
   const user = session?.user.id
   const currentSummary = summary?.user === user && summary?.revision === revision ? summary : undefined
   const player = currentSummary?.player ?? null
+  // La cabecera conserva el último nombre y favorito mientras se vuelve a pedir el resumen.
+  const me = summary?.user === user ? summary?.player : undefined
   const refreshPlayer = (openEditor = false) => {
     if (openEditor) setNewProfile(true)
     setRevision(value => value + 1)
@@ -147,6 +150,7 @@ function App() {
     return () => { active = false }
   }, [user, route, revision])
   const game = catalog.find(([id]) => route === `juego/${id}`)
+  const universePath = /^universo(?:\/(.+))?$/.exec(route)?.[1] ?? (route === 'universo' ? '' : undefined)
   const friendHandle = /^perfil\/([A-Za-z0-9_]{3,24})$/.exec(route)?.[1]
   const roomMode = game?.[0] === 'last-standing' || game?.[0] === 'boss-battle' ? game[0] : undefined
   const chatHandle = /^chat\/([A-Za-z0-9_]{3,24})$/.exec(route)?.[1]
@@ -189,7 +193,7 @@ function App() {
       <div className="sidebar-footer"><Shield size={17} /> Proyecto de fans independiente</div>
     </aside>
     <div className="page">
-      <header className="top"><div className="top-label"><img src="/mark.svg" width="27" height="27" alt="" /> <span>MARVELLEAGUE</span></div><a href="#cuenta" className="identity"><UserRound size={16} /><span>{session ? 'Mi cuenta' : 'Invitado'}</span><ChevronRight size={14} /></a></header>
+      <header className="top"><div className="top-label"><img src="/mark.svg" width="27" height="27" alt="" /> <span>MARVELLEAGUE</span></div><a href="#cuenta" className="identity"><IdentityChip name={session ? me?.displayName || me?.handle || 'Mi cuenta' : 'Invitado'} favorite={session ? me?.favoriteCharacter : null} /><ChevronRight size={14} /></a></header>
       <main id="contenido" tabIndex={-1}>
         {!online && <p className="network" role="alert">Sin conexión. Puedes seguir practicando. Las partidas de liga necesitan conexión.</p>}
         {home && <>
@@ -228,7 +232,7 @@ function App() {
         </section>}
         {game && playable.has(game[0]) && <><a href="#juegos" className="back"><ArrowLeft size={17} /> Minijuegos</a><h1>{game[1]}</h1><p className="intro">{game[2]} · {roomMode ? 'Sala privada' : 'Práctica'}</p>{roomMode ? session ? <Rooms key={session.user.id + roomMode} playerId={session.user.id} initialMode={roomMode} /> : <section className="panel game-panel"><p>Inicia sesión para jugar en una sala privada.</p><a className="primary" href="#cuenta">Ir a mi cuenta</a></section> : <Practice key={game[0]} game={game[0] as GameId} />}</>}
         {route === 'mis-peliculas' && <><h1>Mis películas</h1><MyFilms /></>}
-        {route === 'universo' && <><h1>Universo</h1><Universe /></>}
+        {universePath !== undefined && <><h1>Universo</h1><Universe path={universePath} /></>}
         {(route === 'diario' || dailyGame) && <><div className="section-title"><h1>Hoy</h1><Countdown /></div>{session ? <>
           {dailyGame ? <><a href="#diario" className="back"><ArrowLeft size={17} /> Retos de hoy</a><Daily key={session.user.id + dailyGame} initial={dailyGame} /></>
             : <><Today key={session.user.id} /><Daily key={'daily:' + session.user.id} /></>}
@@ -263,14 +267,14 @@ function App() {
         {route === 'cuenta' && <><h1>Mi cuenta</h1>{callbackPending ? <p role="status">Validando enlace de acceso…</p> : <>
           {callbackMessage && <p className="panel" role="status">{callbackMessage}</p>}
           {session?.user.email?.toLowerCase() === 'angelnuunoo@gmail.com' && !recovery && <a className="secondary hint-button" href="#admin">Panel de administración</a>}
-          {session && player && !recovery && <Profile key={'profile:' + session.user.id} startEditing={newProfile} onSaved={handle => {
+          {session && player && !recovery && <Profile key={'profile:' + session.user.id} startEditing={newProfile} onSaved={(handle, name, favorite) => {
             setNewProfile(false)
-            setSummary(previous => previous?.player ? { ...previous, player: { ...previous.player, handle } } : previous)
+            setSummary(previous => previous?.player ? { ...previous, player: { ...previous.player, handle, displayName: name, favoriteCharacter: favorite } } : previous)
           }} />}
           <Account session={session} recovery={recovery} finishRecovery={finishRecovery} player={player} profileLoading={!currentSummary} profileError={currentSummary?.error} refreshPlayer={refreshPlayer} />
           {session && !recovery && <SecuritySettings key={'security:' + session.user.id} />}
         </>}</>}
-        {!dailyGame && !chatHandle && !friendHandle && !friendsTab && !linkedRoom && !challengeHandle && !comparisonHandle && !showCatalog && !(game && playable.has(game[0])) && !['mis-peliculas', 'universo', 'diario', 'clasificacion', 'cuenta', 'salas', 'admin', 'alianzas', 'torneos'].includes(route) && <section className="panel"><h1>Página no disponible</h1><a className="primary" href="#inicio">Volver a inicio</a></section>}
+        {universePath === undefined && !dailyGame && !chatHandle && !friendHandle && !friendsTab && !linkedRoom && !challengeHandle && !comparisonHandle && !showCatalog && !(game && playable.has(game[0])) && !['mis-peliculas', 'diario', 'clasificacion', 'cuenta', 'salas', 'admin', 'alianzas', 'torneos'].includes(route) && <section className="panel"><h1>Página no disponible</h1><a className="primary" href="#inicio">Volver a inicio</a></section>}
         <footer><p><a href="#universo">Personajes, películas y series</a> · <a href="#mis-peliculas">Mis películas</a></p><p>MarvelLeague · Proyecto de fans independiente</p><Install /></footer>
       </main>
     </div>

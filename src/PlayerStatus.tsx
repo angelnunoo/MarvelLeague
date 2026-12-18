@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import { Trophy, UsersRound, Zap } from 'lucide-react'
 
-export type PlayerSummary = { handle: string; points: number; completedToday: boolean; friends: number }
+export type PlayerSummary = { handle: string; points: number; completedToday: boolean; friends: number; displayName?: string; favoriteCharacter?: string | null }
 
 export function PlayerStatus({ player }: { player: PlayerSummary }) {
   const [daily,setDaily] = useState<{total:number;done:number}>()
