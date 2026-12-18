@@ -276,5 +276,5 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - Grid, Draft y Guesser eligen personaje tocando su foto.
 - 210 preguntas narrativas difíciles nuevas (333 en total), que salen antes que las fáciles; fuera las de fase.
 - Nueva redacción de verdadero/falso, antes o después y reparto.
-- Migración 202612180035 para el reto diario, pendiente de aplicar en Supabase.
+- Migración 202612180035 aplicada en marvelleague-dev (333 preguntas, 210 nuevas); web publicada (dc7cb1b).
 - Ejecutado: ESLint, build, 8/8 Vitest, test:db 1/1. Playwright: 73/74 en la última pasada y las dos inestables, repetidas aparte.
