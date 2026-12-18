@@ -266,3 +266,8 @@ Cambios locales en la rama `contenido-y-diseno`, sin publicar.
 - Retos entre amigos: prueba de base de datos con un duelo completo (invitar, aceptar, 5 rondas, resultado y comparativa).
 - Ejecutado: ESLint sin avisos, build, 8/8 Vitest, test:db 1/1 y 74/74 Playwright.
 - Sin probar: un reto con dos cuentas reales en la web publicada.
+
+## Inicio de sesión · 18 de diciembre
+- Fallo revisado en los registros de Supabase: contraseña incorrecta en una cuenta ya existente.
+- Casilla «Mostrar contraseña» y aviso en español cuando el correo ya tiene cuenta.
+- Ejecutado: ESLint, build y 74/74 Playwright.

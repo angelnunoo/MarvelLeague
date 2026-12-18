@@ -20,6 +20,7 @@ export function Account({ session, recovery, finishRecovery, player, profileLoad
   const [message, setMessage] = useState('')
   const [pending, setPending] = useState(false)
   const inFlight = useRef(false)
+  const [showPassword, setShowPassword] = useState(false)
   const [sendAfter, setSendAfter] = useState(() => Number(sessionStorage.getItem(emailCooldownKey)) || 0)
   const emailForm = !session && !recovery && mode === 'reset'
   useEffect(() => {
@@ -84,6 +85,9 @@ export function Account({ session, recovery, finishRecovery, player, profileLoad
           : 'No se pudo procesar la recuperación por correo. Inténtalo más tarde o contacta con la administración del grupo.')
       } else if (isAuthError(error) && error.code === 'email_not_confirmed') {
         setMessage('Confirma tu correo con el enlace que te enviamos antes de iniciar sesión.')
+      } else if (isAuthError(error) && error.code === 'user_already_exists') {
+        setMode('login')
+        setMessage('Ese correo ya tiene cuenta. Inicia sesión con su contraseña.')
       } else if (isAuthError(error) && error.code === 'invalid_credentials') {
         setMessage('El correo o la contraseña no son correctos.')
       } else {
@@ -106,7 +110,8 @@ export function Account({ session, recovery, finishRecovery, player, profileLoad
     </>}
     {!waitingForProfile && (!session || recovery || !player) && <form onSubmit={submit}>
       {!session && !recovery && <label>Correo electrónico<input name="email" type="email" required autoComplete="email" /></label>}
-      {(recovery || (!session && (mode === 'login' || mode === 'register'))) && <label>{recovery ? 'Nueva contraseña' : 'Contraseña'}<input name="password" type="password" required minLength={mode === 'register' || recovery ? 8 : undefined} autoComplete={recovery || mode === 'register' ? 'new-password' : 'current-password'} /></label>}
+      {(recovery || (!session && (mode === 'login' || mode === 'register'))) && <label>{recovery ? 'Nueva contraseña' : 'Contraseña'}<input name="password" type={showPassword ? 'text' : 'password'} required minLength={mode === 'register' || recovery ? 8 : undefined} autoComplete={recovery || mode === 'register' ? 'new-password' : 'current-password'} /></label>}
+      {(recovery || (!session && mode !== 'reset')) && <label className="game-toggle"><input type="checkbox" checked={showPassword} onChange={event => setShowPassword(event.target.checked)} />Mostrar contraseña</label>}
       {!recovery && (session || mode === 'register') && <>
         <label>Nombre de usuario<input name="handle" required pattern="[A-Za-z0-9_]{3,24}" autoComplete="username" /></label>
       </>}
